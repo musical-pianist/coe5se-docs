@@ -214,7 +214,7 @@ In a monster, magic item or ritual, declare the affliction above the line, or in
     #!@cureoneaff "Marsh Fever" 100
 
     newritual "Gift of the Nine"
-    descr "Sauron gives one of the Nine Rings to one of his own, who begins to fade."
+    descr "Sauron gives one of the Nine Rings to one of his servants, who begins to fade."
     level 3
     choosefxtarg 0
     #!@afftarg "Fading"
@@ -256,7 +256,7 @@ In a monster, magic item or ritual, declare the affliction above the line, or in
     cureoneaff "Marsh Fever" 100
 
     newritual "Gift of the Nine"
-    descr "Sauron gives one of the Nine Rings to one of his own, who begins to fade."
+    descr "Sauron gives one of the Nine Rings to one of his servants, who begins to fade."
     level 3
     choosefxtarg 0
     afftarg "Fading"

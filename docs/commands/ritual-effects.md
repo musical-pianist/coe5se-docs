@@ -10,7 +10,7 @@ Give your rituals additional effects not supported by the base game.
 These go after `newritual` or `selectritual`. To cap a summoning string's dice at their highest roll, use [`noexplode`](noexplode.md). To raise only the corpses of a type, use the ritual commands on [Corpses](corpses.md). To teach a ritual by its name, use [`gainrit`](monster-names.md#gainrit).
 
 !!! info "More in the game's manual"
-    The game's own ritual commands are in Illwinter's official modding manual, under ["Ritual Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=33).
+    The game's ritual commands are in Illwinter's official modding manual, under ["Ritual Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=33).
 
 ### randomequip { #randomequip .command data-toc-label="randomequip" data-added="2.7" }
 
@@ -69,7 +69,7 @@ Gives the caster a random magic item, like the game's Create Artifact.
     randartifact fire
     ```
 
-### castermaxcast <value> <span class="new-badge">New</span> { #castermaxcast .command data-toc-label="castermaxcast" data-added="3.4" }
+### castermaxcast <value> { #castermaxcast .command data-toc-label="castermaxcast" data-added="3.4" }
 
 Ritual cannot be cast more than this number of times per commander. Unlike `forgetcurrit`, the commander keeps the ritual greyed out, and a mastery ritual that teaches it again doesn't reset his count.
 

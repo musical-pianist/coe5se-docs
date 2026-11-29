@@ -52,7 +52,7 @@ CoE5 draws Forest (`2`) and Enchanted Forest (`8`) in four versions based on eac
 
 Vanilla uses **25 sprites** across all five versions, and **you do not need all 25 to build a mod**. One sprite pack and one plain `terrainscatter` line is enough. Even three sprites look lush in-game because CoE5 randomizes every tree's height from 0.75x to 1.25x and, at vanilla's shade of `50`, brightness from 50% to 100% across each square.
 
-With [`terrainscatter`](terrain-scatter.md#terrainscatter), there is no fixed default count: every line sets its own `count` (trees per square) and its `size`, `sway`, and `shade` as whole percentages, so warm, snow, cold, and dead forests can each use vanilla's numbers or whatever values you want.
+With [`terrainscatter`](terrain-scatter.md#terrainscatter), there is no fixed default count: every line sets its `count` (trees per square) and its `size`, `sway`, and `shade` as whole percentages, so warm, snow, cold, and dead forests can each use vanilla's numbers or whatever values you want.
 
 ??? note "Full list of vanilla tree sprites in `tree.trs` <span class="new-badge">New</span>"
     `terrainscatter` can replace the pieces on any terrain (vanilla or custom) by adding lines inside its `selectterr` block. `--dumptrees` extracts the first five Forest and Dead Forest groups below (25 sprites total):
@@ -320,7 +320,7 @@ invisible
 </figure>
 </div>
 
-Every `terrainscatter` line sets its own count, size, sway, and shade, so warm, snow, cold, and dead forests can each use different numbers. You can also stack multiple lines in one `selectterr` block (up to the [per-terrain and per-square caps](limits.md#terrain-scatter)) to layer undergrowth, clear a circle in the middle with [`clearcenter`](terrain-scatter.md#terrainscatter), or place one still centerpiece with [`terraincenter`](terrain-scatter.md#terraincenter).
+Every `terrainscatter` line sets its count, size, sway, and shade, so warm, snow, cold, and dead forests can each use different numbers. You can also stack multiple lines in one `selectterr` block (up to the [per-terrain and per-square caps](limits.md#terrain-scatter)) to layer undergrowth, clear a circle in the middle with [`clearcenter`](terrain-scatter.md#terrainscatter), or place one still centerpiece with [`terraincenter`](terrain-scatter.md#terraincenter).
 
 ## 5. Optional: Snow, cold, and dead versions { #versions }
 
@@ -329,7 +329,7 @@ Most mods stop at one plain `terrainscatter` line above. With only a plain line 
 - Winter snow squares and cold squares draw that same line (same sprites, count, size, sway, and shade). Cold squares stay at your line's `size` unless you add a `cold` version with a taller size like `75`.
 - Dead Forest (`36`) keeps vanilla bare trees.
 
-If you are building a full map overhaul and want distinct Winter, cold, or dead trees, declare a sprite pack for each version and put `snow`, `cold`, or `snowcold` version lines under the plain `terrainscatter` line they replace. Each version line applies to the nearest plain line above it on that terrain and sets its own count, size, sway, and shade. On a snowy cold square, CoE5SE tries `snowcold`, then `cold`, then `snow`, then the plain line; on snow ground it tries `snow`, then the plain line, and on a cold square `cold`, then the plain line. Dead Forest (`36`) is its own terrain, so replace it in its own `selectterr 36` block. Within one mod, all lines on a terrain add up; if several mods put scatter lines on the same terrain, the mod latest in the load order wins.
+If you are building a full map overhaul and want distinct Winter, cold, or dead trees, declare a sprite pack for each version and put `snow`, `cold`, or `snowcold` version lines under the plain `terrainscatter` line they replace. Each version line applies to the nearest plain line above it on that terrain and sets its count, size, sway, and shade. On a snowy cold square, CoE5SE tries `snowcold`, then `cold`, then `snow`, then the plain line; on snow ground it tries `snow`, then the plain line, and on a cold square `cold`, then the plain line. Dead Forest (`36`) is its terrain, so replace it in its `selectterr 36` block. Within one mod, all lines on a terrain add up; if several mods put scatter lines on the same terrain, the mod latest in the load order wins.
 
 ```c5m title="PackForest/PackForest.c5m"
 icon "./banner.png"

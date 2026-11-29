@@ -12,13 +12,13 @@ They go right after the `addunitrec`, `addmercrec` or `addcomrec` they change. A
 Give offers the conditions vanilla recruitment lists use and no vanilla command sets ([offer conditions](#offer-conditions)), and give any terrain recruitment offers for every class ([Terrain Recruitment](#terrain-recruitment)).
 
 !!! info "More in the game's manual"
-    The game's own recruitment commands are in Illwinter's official modding manual, under ["Class Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=27).
+    The game's recruitment commands are in Illwinter's official modding manual, under ["Class Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=27).
 
 ## Offer bonuses
 
 ### templerec &lt;amount&gt; [&lt;cap&gt;] { #templerec .command data-toc-label="templerec" data-added="2.10" }
 
-The game's `templerec` adds a fixed amount for each temple the player owns, set by the offer's own chance, up to 5 temples:
+The game's `templerec` adds a fixed amount for each temple the player owns, set by the offer's chance, up to 5 temples:
 
 | Offer's chance | Each temple adds | 5 temples add |
 | --- | --- | --- |
@@ -208,7 +208,7 @@ With CoE5SE you set the amount.
 A `-` limiter, `humancost 999` or a priest level the offer needs sets the chance to 0 after `templerec`, `libraryrec` and `atavirec` count, so it wipes their bonus. A `$` line counts later, in its place among the `reclimiter` lines, so it lifts that 0, unless a `-` line below it sets 0 again.
 
 !!! tip "For players without CoE5SE"
-    Their game reads the command without the numbers and uses its own table.
+    Their game reads the command without the numbers and uses its table.
 
 ## Offer conditions { #offer-conditions }
 

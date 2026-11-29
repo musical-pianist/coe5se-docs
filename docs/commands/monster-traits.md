@@ -243,7 +243,7 @@ Applies a custom tag to the monster so weapons and spells can match it with [`on
 
 ## Item slots
 
-### itemslots "&lt;item type&gt;" &lt;count&gt; <span class="new-badge">New</span> { #itemslots .command data-toc-label="itemslots" data-added="3.4" }
+### itemslots "&lt;item type&gt;" &lt;count&gt; { #itemslots .command data-toc-label="itemslots" data-added="3.4" }
 
 Sets how many equipment slots of an item type the monster has. The first `itemslots` line replaces the monster's vanilla slots completely, so declare a line for every slot type you want it to keep. `copystats` and `clearspec` affect this. **Monsters only.**
 
@@ -292,7 +292,7 @@ On a monster with no damaging melee weapon, the first weapon item does nothing (
     itemslots 1 2
     ```
 
-### keepweapons <span class="new-badge">New</span> { #keepweapons .command data-toc-label="keepweapons" data-added="3.4" }
+### keepweapons { #keepweapons .command data-toc-label="keepweapons" data-added="3.4" }
 
 Makes every equipped weapon item after the first add a new attack instead of replacing one of the monster's damaging melee weapons. `copystats` and `clearspec` affect this. **Monsters only.**
 

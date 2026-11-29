@@ -5,17 +5,17 @@ status: new
 
 # Terrain Scatter
 
-Give any terrain your own trees, reeds or rocks, drawn on its squares the way the game draws Forest's trees: scattered over the square, swaying in the wind, with their own snow and cold versions. Name the pictures in a sprite pack, then scatter the pack on a terrain with `terrainscatter` lines in its `selectterr` block. [Limits](limits.md#terrain-scatter).
+Give any terrain your trees, reeds or rocks, drawn on its squares the way the game draws Forest's trees: scattered over the square, swaying in the wind, with their snow and cold versions. Name the pictures in a sprite pack, then scatter the pack on a terrain with `terrainscatter` lines in its `selectterr` block. [Limits](limits.md#terrain-scatter).
 
 - **Pictures:** a .tga or .png in your mod's folder, named as `"./<file>"`, with transparency as in a `spr` picture. Paint the piece standing centred on the bottom row, with clear sides. CoE5SE cuts the clear edges and fits each picture to 64 x 64, or to 128 x 128 when a side is over 64, scaled down when it is bigger, never up.
-- **Which lines draw:** a terrain with lines draws only them, in place of the game's own pieces; its ground stays. When several mods have lines on one terrain, the mod latest in the load order draws it.
+- **Which lines draw:** a terrain with lines draws only them, in place of the game's pieces; its ground stays. When several mods have lines on one terrain, the mod latest in the load order draws it.
 
 !!! info "More in the game's manual"
     Making a terrain with `selectterr` is in Illwinter's official modding manual, under ["Terrain Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=30).
 
 ## The starter mod
 
-Launch CoE5 once with the `--dumptrees` command-line option (in Steam: **Properties → Launch Options**). CoE5SE writes the game's Forest and Dead Forest trees from `tree.trs` as a mod, `TreeStarter`, in `coe5se_trees` in the game's user folder: a folder of pictures for each version, a sheet `trees.tga` of every tree with its number, and a `.c5m` whose lines draw Forest, Enchanted Forest and Dead Forest with the game's own numbers. Copy its folder into your mods directory, enable it, and paint over its pictures. A later launch with `--dumptrees` writes only the files that aren't there.
+Launch CoE5 once with the `--dumptrees` command-line option (in Steam: **Properties → Launch Options**). CoE5SE writes the game's Forest and Dead Forest trees from `tree.trs` as a mod, `TreeStarter`, in `coe5se_trees` in the game's user folder: a folder of pictures for each version, a sheet `trees.tga` of every tree with its number, and a `.c5m` whose lines draw Forest, Enchanted Forest and Dead Forest with the game's numbers. Copy its folder into your mods directory, enable it, and paint over its pictures. A later launch with `--dumptrees` writes only the files that aren't there.
 
 ### newspritepack "&lt;name&gt;" <span class="new-badge">New</span> { #newspritepack .command data-toc-label="newspritepack" data-added="3.10" }
 
@@ -167,7 +167,7 @@ Lets Call of the Wild spawn its animals on squares of this terrain the way it do
 
 ### hotconvert &lt;terrain nbr&gt; <span class="new-badge">New</span> { #hotconvert .command data-toc-label="hotconvert" data-added="3.10" }
 
-Turns squares of this terrain into the given terrain when their temperature is above 65 (above 100, the game's own change to Desert runs instead), at (temperature - 65)% a month, as heat turns Forest into Savanna. On Plain, this runs before Plain's own change to Savanna or Desert. When several mods give a terrain `hotconvert`, the mod latest in the load order decides.
+Turns squares of this terrain into the given terrain when their temperature is above 65 (above 100, the game's change to Desert runs instead), at (temperature - 65)% a month, as heat turns Forest into Savanna. On Plain, this runs before Plain's change to Savanna or Desert. When several mods give a terrain `hotconvert`, the mod latest in the load order decides.
 
 - **terrain nbr:** The terrain number heat turns the square into, as `destroyto` takes.
 

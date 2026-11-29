@@ -2,7 +2,7 @@
 
 # Spell Modifiers
 
-Give your spells the limits and effects vanilla spells have: a slow cast, no casting at sea, Burn Forest for whoever knows it. Each modifier goes on its own line in a [spell](spells.md). Spells that make the army of whoever knows them heal faster are on [Army Healing](army-healing.md).
+Give your spells the limits and effects vanilla spells have: a slow cast, no casting at sea, Burn Forest for whoever knows it. Each modifier goes on a separate line in a [spell](spells.md). Spells that make the army of whoever knows them heal faster are on [Army Healing](army-healing.md).
 
 ### slowcast { #slowcast .command data-toc-label="slowcast" data-added="1.2" }
 

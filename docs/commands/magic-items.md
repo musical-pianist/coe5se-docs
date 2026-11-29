@@ -260,11 +260,12 @@ Cures afflictions on the user when activated, like the Elixir of Health. Every f
     cureoneaff 100
     ```
 
-### newspell1 &lt;nbr&gt; { #newspell1 .command data-toc-label="newspell1, newspell2, newspell3" data-added="3.3" }
+### newspell1 &lt;nbr&gt; ["&lt;path&gt;"] { #newspell1 .command data-toc-label="newspell1, newspell2, newspell3" data-added="3.3" }
 
-Teaches the user random unknown level 1 combat spells from the magic path of the user's first spell, like Spell Scroll Level 1. `newspell2` and `newspell3` do the same for level 2 and level 3 spells. A unit that knows no spells learns nothing.
+Teaches the user random unknown level 1 combat spells from the path given, or from the path of the user's first spell weapon, like Spell Scroll Level 1. `newspell2` and `newspell3` do the same for level 2 and level 3 spells. A unit with no spell weapon learns nothing. The user casts a learned spell only with its path at the spell's level or higher.
 
-- **nbr:** Number of spells to teach. Takes a count rather than a magic path, unlike the ritual commands.
+- **nbr:** Number of spells to teach (optional before a path, defaults to `1`). Takes a count rather than a path number, unlike the ritual commands.
+- **path:** The name of a game path, or of one made with [`newspellpath`](spell-paths.md#newspellpath) (optional).
 
 === ".c5m"
 
@@ -280,6 +281,12 @@ Teaches the user random unknown level 1 combat spells from the magic path of the
     newspell3 1
     ```
 
+    Or from a named path:
+
+    ```c5m
+    #!@newspell2 1 "Pyromancy"
+    ```
+
 === ".c5se"
 
     ```c5se
@@ -292,6 +299,12 @@ Teaches the user random unknown level 1 combat spells from the magic path of the
     newspell1 1
     newspell2 1
     newspell3 1
+    ```
+
+    Or from a named path:
+
+    ```c5se
+    newspell2 1 "Pyromancy"
     ```
 
 ### usereveal &lt;terrain nbr&gt; { #usereveal .command data-toc-label="usereveal" data-added="3.3" }

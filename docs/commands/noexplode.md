@@ -53,7 +53,7 @@ Caps the damage die of the weapon whose block it's in, after `newweapon` or `sel
 
 <!-- vale CoE5SE.Reports = NO -->
 !!! warning "Put it right under its addstring"
-    Each `noexplode` under a ritual changes the last `addstring` above it in that block, so put one right under each string it's for. With no `addstring` above it in the block, it changes nothing (logged in `coe5mod.log`), even on a vanilla ritual with its own string, and your players' summons still explode.
+    Each `noexplode` under a ritual changes the last `addstring` above it in that block, so put one right under each string it's for. With no `addstring` above it in the block, it changes nothing (logged in `coe5mod.log`), even on a vanilla ritual with its string, and your players' summons still explode.
 <!-- vale CoE5SE.Reports = YES -->
 
 !!! tip "For players without CoE5SE"
@@ -229,7 +229,7 @@ The spell's number sets the die, and the weapon carries `noexplode`.
 
 ### One string of several { #example-strings }
 
-Each `addstring` keeps its own rule, so one roll of this ritual can stay capped and the other can explode.
+Each `addstring` keeps its rule, so one roll of this ritual can stay capped and the other can explode.
 
 === ".c5m"
 

@@ -2,7 +2,7 @@
 
 # Army Healing
 
-Make the units of an army heal faster between turns while one of them knows a spell, holds a magic item, or is a monster with these commands. Vanilla Heal does this for every unit that heals, and Healing Words for humans & hoburghers. The unit that knows it doesn't need to cast it. Each command goes on its own line in a [spell](spells.md), a monster or a magic item.
+Make the units of an army heal faster between turns while one of them knows a spell, holds a magic item, or is a monster with these commands. Vanilla Heal does this for every unit that heals, and Healing Words for humans & hoburghers. The unit that knows it doesn't need to cast it. Each command goes on a separate line in a [spell](spells.md), a monster or a magic item.
 
 ### heal&lt;trait&gt;army [bypassnoheal] { #heal-trait-army .command data-toc-label="heal&lt;trait&gt;army" data-added="3.0" }
 
