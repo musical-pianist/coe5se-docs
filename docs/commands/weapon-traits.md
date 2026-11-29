@@ -21,7 +21,10 @@ These commands match any vanilla monster trait, movement, or ability command (sp
     Trait names are case-sensitive. An unrecognized trait (like `onlyaffects trolls`) is ignored and logged in `coe5mod.log`. The mod still loads without error, and the weapon behaves as if that line were not there.
 <!-- vale CoE5SE.Reports = YES -->
 
-### onlyaffects &lt;trait&gt; { #onlyaffects .command data-toc-label="onlyaffects" data-added="2.5" }
+### onlyaffects &lt;trait&gt; { #onlyaffects .command data-toc-label="onlyaffects" data-added="2.5" data-where="weapon" }
+
+**Declared in:** [Weapon](where-commands-work.md#weapon) only
+{: .declared-in }
 
 Restricts the weapon so it affects only units with this trait, like vanilla `affectundead`. Every other unit takes no damage and no effect.
 
@@ -51,7 +54,10 @@ Restricts the weapon so it affects only units with this trait, like vanilla `aff
     onlyaffects tag "Nazgul"
     ```
 
-### doesntaffect &lt;trait&gt; { #doesntaffect .command data-toc-label="doesntaffect" data-added="2.5" }
+### doesntaffect &lt;trait&gt; { #doesntaffect .command data-toc-label="doesntaffect" data-added="2.5" data-where="weapon" }
+
+**Declared in:** [Weapon](where-commands-work.md#weapon) only
+{: .declared-in }
 
 Prevents the weapon from affecting units with this trait, like vanilla `inanimate`. If a unit matches both `onlyaffects` and `doesntaffect`, it is unaffected.
 
@@ -81,7 +87,10 @@ Prevents the weapon from affecting units with this trait, like vanilla `inanimat
     doesntaffect tag "Nazgul"
     ```
 
-### doubledmgvs &lt;trait&gt; { #doubledmgvs .command data-toc-label="doubledmgvs" data-added="2.5" }
+### doubledmgvs &lt;trait&gt; { #doubledmgvs .command data-toc-label="doubledmgvs" data-added="2.5" data-where="weapon" }
+
+**Declared in:** [Weapon](where-commands-work.md#weapon) only
+{: .declared-in }
 
 Doubles the weapon's damage against units with this trait, like vanilla `stonekill`. Stacks with vanilla `holykill`, `undkill`, or `stonekill` on the same weapon.
 
@@ -113,7 +122,10 @@ Doubles the weapon's damage against units with this trait, like vanilla `stoneki
 
 ## Beam width
 
-### beamwidth &lt;width&gt; [lines] { #beamwidth .command data-toc-label="beamwidth" data-added="3.0" }
+### beamwidth &lt;width&gt; [lines] { #beamwidth .command data-toc-label="beamwidth" data-added="3.0" data-where="weapon" }
+
+**Declared in:** [Weapon](where-commands-work.md#weapon) only
+{: .declared-in }
 
 Widens a beam weapon beyond vanilla's one-square width, for breaths and beam spells that sweep multiple lanes. Works only on beam areas (`aoe` `10xx` or `50xx` in ["Weapon Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=6)) and has no effect on other `aoe` types.
 
@@ -159,7 +171,10 @@ Like vanilla beams, side lanes hit friendly units unless the weapon has `onlyene
 
 ## Weapon and spell visuals
 
-### lookcolor [smoke] &lt;red&gt; &lt;green&gt; &lt;blue&gt; <span class="new-badge">New</span> { #lookcolor .command data-toc-label="lookcolor" data-added="3.5" }
+### lookcolor [smoke] &lt;red&gt; &lt;green&gt; &lt;blue&gt; <span class="new-badge">New</span> { #lookcolor .command data-toc-label="lookcolor" data-added="3.5" data-where="weapon" }
+
+**Declared in:** [Weapon](where-commands-work.md#weapon) only
+{: .declared-in }
 
 Tints the weapon's strike `look`, including its smoke particles. Dark colors barely show except on smoke. `clearwspec` leaves colors unchanged.
 
@@ -190,7 +205,10 @@ Tints the weapon's strike `look`, including its smoke particles. Dark colors bar
     lookcolor smoke 70 110 70
     ```
 
-### flylookcolor [smoke] &lt;red&gt; &lt;green&gt; &lt;blue&gt; <span class="new-badge">New</span> { #flylookcolor .command data-toc-label="flylookcolor" data-added="3.5" }
+### flylookcolor [smoke] &lt;red&gt; &lt;green&gt; &lt;blue&gt; <span class="new-badge">New</span> { #flylookcolor .command data-toc-label="flylookcolor" data-added="3.5" data-where="weapon" }
+
+**Declared in:** [Weapon](where-commands-work.md#weapon) only
+{: .declared-in }
 
 Tints the weapon's flight `flylook`, including its smoke particles. With `flymode 1`, the flying sprite keeps normal colors while its trail takes the tint. `clearwspec` leaves colors unchanged.
 
@@ -223,7 +241,10 @@ Tints the weapon's flight `flylook`, including its smoke particles. With `flymod
 
 ## Kill transforms
 
-### reanimate [&lt;type&gt;] "&lt;monster&gt;" { #reanimate .command data-toc-label="reanimate" data-added="3.2" }
+### reanimate [&lt;type&gt;] "&lt;monster&gt;" { #reanimate .command data-toc-label="reanimate" data-added="3.2" data-where="weapon" }
+
+**Declared in:** [Weapon](where-commands-work.md#weapon) only
+{: .declared-in }
 
 Turns victims killed by the weapon into this monster instead of a Soulless. Like vanilla `reanimate`, it skips undead, tiny, ethereal, and inanimate victims, and the victim still leaves a corpse. A `clearwspec` line below it removes custom `reanimate` rules.
 
@@ -244,7 +265,10 @@ Turns victims killed by the weapon into this monster instead of a Soulless. Like
     reanimate human "Wraith"
     ```
 
-### mutate "&lt;monster&gt;" { #mutate .command data-toc-label="mutate" data-added="3.2" }
+### mutate "&lt;monster&gt;" { #mutate .command data-toc-label="mutate" data-added="3.2" data-where="weapon" }
+
+**Declared in:** [Weapon](where-commands-work.md#weapon) only
+{: .declared-in }
 
 Turns victims killed by the weapon into this monster instead of the monster after the killer in the monster list. Like vanilla `mutate`, it skips inanimate and ethereal victims. A second `mutate` line replaces the first, and a `clearwspec` line below it removes custom `mutate` rules.
 
@@ -261,6 +285,18 @@ Turns victims killed by the weapon into this monster instead of the monster afte
     ```c5se
     mutate "Goblin"
     ```
+
+## Other commands for weapons { #other-commands }
+
+Commands from other pages that work after `newweapon` or `selectweapon`.
+
+<!-- vale Microsoft.Negative = NO -->
+
+| Command | Page | On a weapon |
+| --- | --- | --- |
+| [`noexplode`](noexplode.md#noexplode) | Exploding Dice | Caps the weapon's damage die. A spell, a monster's attack and a magic item get it through their weapon. |
+
+<!-- vale Microsoft.Negative = YES -->
 
 ## Example weapons { #example }
 

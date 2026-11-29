@@ -38,6 +38,7 @@ extra_css:
 extra_javascript:
   - javascripts/collapse_toc_sections.js
   - javascripts/mod_explorer.js
+  - javascripts/where_commands.js
 validation:
   anchors: warn
 markdown_extensions:
@@ -90,15 +91,16 @@ nav:
       - Spell Modding:
           - Spells: commands/spells.md
           - Spell Modifiers: commands/spell-modifiers.md
-          - Army Healing: commands/army-healing.md
           - Spell Paths: commands/spell-paths.md
       - Event Modding:
           - Event Logic: commands/events.md
       - Across Sections:
+          - Army Healing: commands/army-healing.md
           - Corpses: commands/corpses.md
           - Afflictions: commands/afflictions.md
           - Exploding Dice: commands/noexplode.md
           - Monsters and Rituals by Name: commands/monster-names.md
+      - Where Commands Work: commands/where-commands-work.md
       - Limits: commands/limits.md
   - Lua:
       - Overview: lua/index.md

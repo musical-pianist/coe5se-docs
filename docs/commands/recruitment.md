@@ -16,7 +16,10 @@ Give offers the conditions vanilla recruitment lists use and no vanilla command 
 
 ## Offer bonuses
 
-### templerec &lt;amount&gt; [&lt;cap&gt;] { #templerec .command data-toc-label="templerec" data-added="2.10" }
+### templerec &lt;amount&gt; [&lt;cap&gt;] { #templerec .command data-toc-label="templerec" data-added="2.10" data-where="class terrain" }
+
+**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+{: .declared-in }
 
 The game's `templerec` adds a fixed amount for each temple the player owns, set by the offer's chance, up to 5 temples:
 
@@ -63,7 +66,10 @@ With CoE5SE you set the amount, and every temple counts.
     templerec 4    # 8 temples at 38%
     ```
 
-### libraryrec &lt;amount&gt; [&lt;cap&gt;] { #libraryrec .command data-toc-label="libraryrec" data-added="2.10" }
+### libraryrec &lt;amount&gt; [&lt;cap&gt;] { #libraryrec .command data-toc-label="libraryrec" data-added="2.10" data-where="class terrain" }
+
+**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+{: .declared-in }
 
 The game's `libraryrec` adds a fixed amount for each library level on the squares the player owns, up to 10 levels:
 
@@ -110,7 +116,10 @@ With CoE5SE you set the amount, and every level counts.
     libraryrec 3 15    # 20 library levels at 48%
     ```
 
-### atavirec &lt;amount&gt; [&lt;cap&gt;] { #atavirec .command data-toc-label="atavirec" data-added="2.10" }
+### atavirec &lt;amount&gt; [&lt;cap&gt;] { #atavirec .command data-toc-label="atavirec" data-added="2.10" data-where="class terrain" }
+
+**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+{: .declared-in }
 
 The game's `atavirec` adds a fixed amount for each Atavi Tribe Village the player owns, with no limit:
 
@@ -157,7 +166,10 @@ With CoE5SE you set the amount.
     atavirec 6    # 4 Atavi villages at 34%
     ```
 
-### reclimiter "$&lt;monster&gt;" &lt;amount&gt; [&lt;cap&gt;] { #reclimiter .command data-toc-label="reclimiter" data-added="2.10" }
+### reclimiter "$&lt;monster&gt;" &lt;amount&gt; [&lt;cap&gt;] { #reclimiter .command data-toc-label="reclimiter" data-added="2.10" data-where="class terrain" }
+
+**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+{: .declared-in }
 
 The game's `reclimiter` with a `$` adds a fixed amount for each unit of that monster the player has, anywhere, with no limit:
 
@@ -218,7 +230,10 @@ Declare these commands right after `addunitrec`, `addmercrec` or `addcomrec`, in
 Bad arguments, or a `towerrec` line that cannot apply, do nothing (logged in `coe5mod.log`).
 <!-- vale CoE5SE.Reports = YES -->
 
-### humanrec <span class="new-badge">New</span> { #humanrec .command data-toc-label="humanrec" data-added="3.9" }
+### humanrec <span class="new-badge">New</span> { #humanrec .command data-toc-label="humanrec" data-added="3.9" data-where="class terrain" }
+
+**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+{: .declared-in }
 
 Marks the previous entry in the recruitment list as human recruitment, like Castle's Heavy Infantry and Desert Palace's Desert Warrior. Multiplies the offer's gold price by the recruiting player's class's `humancost` divided by 100 (100 when unset). A class with `humancost 999` or higher, like the Kobold King or Dryad Queen, gets a 0% chance.
 
@@ -238,7 +253,10 @@ Marks the previous entry in the recruitment list as human recruitment, like Cast
     humanrec
     ```
 
-### nogathererrec <span class="new-badge">New</span> { #nogathererrec .command data-toc-label="nogathererrec" data-added="3.9" }
+### nogathererrec <span class="new-badge">New</span> { #nogathererrec .command data-toc-label="nogathererrec" data-added="3.9" data-where="class terrain" }
+
+**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+{: .declared-in }
 
 The previous entry in the recruitment list gains twice its chance, up to 10%, while no living commander of the player gathers a special resource. A commander with a gathering `power` or a `gather` command counts as a gatherer, a priest or a Necromancer included, as in the apprentices' offers.
 
@@ -256,7 +274,10 @@ The previous entry in the recruitment list gains twice its chance, up to 10%, wh
     nogathererrec
     ```
 
-### priestrec &lt;level&gt; <span class="new-badge">New</span> { #priestrec .command data-toc-label="priestrec" data-added="3.9" }
+### priestrec &lt;level&gt; <span class="new-badge">New</span> { #priestrec .command data-toc-label="priestrec" data-added="3.9" data-where="class terrain" }
+
+**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+{: .declared-in }
 
 Requires the player's class or a living unit they own to have this priest level or higher (`power 25`), like the Voice of El's Temple Guard and Templar. Otherwise the previous entry in the recruitment list gets a 0% chance. A later `priestrec` on the same offer replaces an earlier one.
 
@@ -276,7 +297,10 @@ Requires the player's class or a living unit they own to have this priest level 
     priestrec 2
     ```
 
-### towerrec <span class="new-badge">New</span> { #towerrec .command data-toc-label="towerrec" data-added="3.9" }
+### towerrec <span class="new-badge">New</span> { #towerrec .command data-toc-label="towerrec" data-added="3.9" data-where="class" }
+
+**Declared in:** [Class](where-commands-work.md#class) only
+{: .declared-in }
 
 After `recterr -81` to `-84`, the previous entry in the recruitment list can also be recruited at towers once the player owns a location of that gem. Class lists only, like the Kobold King's kobolds: the offer uses `-88` to `-91` ("ruby locations and towers", in ["Monster Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=24)).
 

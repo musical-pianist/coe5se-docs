@@ -9,7 +9,10 @@ These go in the `.c5m` right at the beginning along with the other usual mod ope
 !!! info "More in the CoE5 manual"
     `icon`, `description`, `modprio`, and vanilla's other mod info commands are documented under ["Mod Info"](https://www.illwinter.com/coe5/coe5modding.pdf#page=4).
 
-### needs_script_extender { #needs-script-extender .command data-toc-label="needs_script_extender" data-added="2.10" }
+### needs_script_extender { #needs-script-extender .command data-toc-label="needs_script_extender" data-added="2.10" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
 
 This is ignored by the Script Extender yet would be seen by the vanilla game and fail to load the mod. You can put it anywhere, but I suggest right after `icon` and `description` in every mod that needs CoE5SE.
 
@@ -19,7 +22,10 @@ This is ignored by the Script Extender yet would be seen by the vanilla game and
     needs_script_extender
     ```
 
-### requires &lt;ModName&gt; { #requires .command data-toc-label="requires" data-added="1.0" }
+### requires &lt;ModName&gt; { #requires .command data-toc-label="requires" data-added="1.0" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
 
 Ensure another mod's DLLs and Lua scripts load before yours. This is useful when you are making a mod on top of another mod or as a "core" and various additions mod strategy. If that mod is not enabled, yours still loads without it. To control `.c5m` or `.c5se` content load order, use vanilla `modprio` instead. Write `requires` on a plain `.c5m` line, since CoE5SE does not read `#!@requires`.
 
@@ -31,7 +37,10 @@ Ensure another mod's DLLs and Lua scripts load before yours. This is useful when
     requires MiddleEarth
     ```
 
-### personalmod { #personalmod .command data-toc-label="personalmod" data-added="3.0" }
+### personalmod { #personalmod .command data-toc-label="personalmod" data-added="3.0" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
 
 Marks your mod as a personal mod in LAN games, so each player can enable or skip it independently. Use this for client-side UI, custom hotkeys, or a [translation mod](languages.md#another-mod). Its Lua script runs only for players who have the mod enabled and can perform any action that player could perform manually in-game. If a host has it enabled, it runs for the host's screens only. See [LAN Games](../lua/lan-games.md#personal-mods) for read and write rules.
 
@@ -53,7 +62,10 @@ Declare `personalmod` alone on a line in your `.c5se` or on a `#!@` line in your
     personalmod
     ```
 
-### nomultiplayer { #nomultiplayer .command data-toc-label="nomultiplayer" data-added="3.0" }
+### nomultiplayer { #nomultiplayer .command data-toc-label="nomultiplayer" data-added="3.0" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
 
 Turns off the entire mod (scripts and content) during LAN games on every machine, so other players do not need it installed. Useful for single-player utilities like a restart button or game presets. The mod turns back on once the LAN game ends. See [LAN Games](../lua/lan-games.md#no-multiplayer-mods) for details.
 

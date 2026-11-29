@@ -21,7 +21,10 @@ CoE5SE evaluates branches from top to bottom inside an event:
 
 ## Branching commands
 
-### if { #if .command data-toc-label="if" data-added="2.8" }
+### if { #if .command data-toc-label="if" data-added="2.8" data-where="event" }
+
+**Declared in:** [Event](where-commands-work.md#event) only
+{: .declared-in }
 
 Starts the branches of an event. Triggers placed above `if` must pass before any branch is tested. If they fail, no branch runs, `else` included.
 
@@ -45,7 +48,10 @@ Declare at most one `if` per event, before any actions (`setvar`, `message`, and
     if
     ```
 
-### or { #or .command data-toc-label="or" data-added="2.4" }
+### or { #or .command data-toc-label="or" data-added="2.4" data-where="event" }
+
+**Declared in:** [Event](where-commands-work.md#event) only
+{: .declared-in }
 
 Starts an alternative group of triggers. The section passes if every trigger in any one group passes. Declare `or` between triggers, before the branch's first action (or above `if`).
 
@@ -71,7 +77,10 @@ In a `playerevent`, the first group that passes locks in the event's target squa
     +hasitem -2 "Ring of Shadows"
     ```
 
-### elseif { #elseif .command data-toc-label="elseif" data-added="2.4" }
+### elseif { #elseif .command data-toc-label="elseif" data-added="2.4" data-where="event" }
+
+**Declared in:** [Event](where-commands-work.md#event) only
+{: .declared-in }
 
 Starts the next branch, with triggers followed by actions. Runs only if no earlier branch ran.
 
@@ -93,7 +102,10 @@ Starts the next branch, with triggers followed by actions. Runs only if no earli
     +hasitem -2 "Eye of the Night"
     ```
 
-### else { #else .command data-toc-label="else" data-added="2.4" }
+### else { #else .command data-toc-label="else" data-added="2.4" data-where="event" }
+
+**Declared in:** [Event](where-commands-work.md#event) only
+{: .declared-in }
 
 Starts the fallback branch, with no triggers. Its actions run whenever no earlier branch matched.
 
@@ -206,6 +218,26 @@ flowchart TD
 
 !!! tip "For players without CoE5SE"
     Put the default branch first, and start each later branch with a trigger the first branch rules out. In a `.c5m`, vanilla CoE5 ignores `#!@` lines and reads straight down, stopping at the first trigger that fails. That way it runs the first branch cleanly and skips the rest.
+
+## Other commands for events { #other-commands }
+
+Commands from other pages that work inside a `playerevent` or `squareevent`.
+
+<!-- vale Microsoft.Negative = NO -->
+
+| Command | Page | In an event |
+| --- | --- | --- |
+| [`+setting`](mod-settings.md#setting) | Mod Settings | Requires the setting to be enabled (or bound to a key, for a `key` setting) for the event to run. `-setting` checks the opposite. Declare inside an event in your `.c5se` or `.c5m`. Naming an undeclared setting fails the event. |
+| [`+plane`](planes.md#planereq), [`-plane`](planes.md#planereq), [`randloc`](planes.md#planereq), [`+minterrains`](planes.md#planereq), [`-minterrains`](planes.md#planereq), [`+minunits`](planes.md#planereq), [`-minunits`](planes.md#planereq) | Planes | Takes the plane's name where vanilla takes its number. |
+| [`squareowner`](factions.md#names), [`armyowner`](factions.md#names), [`player`](factions.md#names), [`class`](factions.md#names), [`humanplayer`](factions.md#names), [`aiplayer`](factions.md#names), [`hascom`](factions.md#names), [`hascomhere`](factions.md#names), [`ownsloc`](factions.md#names), [`ownsloctarg`](factions.md#names), [`hasunit`](factions.md#names), [`hasunithere`](factions.md#names), [`hasitem`](factions.md#names), [`hasitemhere`](factions.md#names), [`hasaffunithere`](factions.md#names), [`minunits`](factions.md#names), [`minunitshere`](factions.md#names) | Factions | Takes the faction's name where vanilla takes the player number. |
+| [`newunits`](factions.md#names), [`playercolor`](factions.md#names), [`addresources`](factions.md#names), [`message`](factions.md#names), [`promoteunits`](factions.md#names), [`reveal`](factions.md#names), [`changeowner`](factions.md#names) | Factions | Takes the faction's name where vanilla takes the player number. |
+| [`putcorpses`](corpses.md#putcorpses) | Corpses | Creates corpses of the given type on the event's target square, or on every matched square of a `squareevent`. |
+| [`+mincorpses`](corpses.md#mincorpses), [`removecorpses`](corpses.md#mincorpses) | Corpses | With a type: +mincorpses, -mincorpses and removecorpses count and take only that type. |
+| [`makeaff "<name>"`](afflictions.md#by-string) | Afflictions | Gives the affliction to the target unit. |
+| [`cureoneaff "<name>"`](afflictions.md#by-string) | Afflictions | Cures it on the target unit. |
+| [`+hasaffunithere <player> "<name>"`](afflictions.md#by-string) | Afflictions | True if player has a unit in the current square that has the affliction. Also sets target unit (player `-1` = any player). |
+
+<!-- vale Microsoft.Negative = YES -->
 
 ## Example event { #example }
 

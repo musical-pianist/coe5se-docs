@@ -14,7 +14,10 @@ A faction is `newfaction`, followed by the commands on this page that shape the 
 
 ## Declaring a faction
 
-### newfaction "&lt;name&gt;" { #newfaction .command data-toc-label="newfaction" data-added="2.10" }
+### newfaction "&lt;name&gt;" { #newfaction .command data-toc-label="newfaction" data-added="2.10" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
 
 Creates a faction. Its name appears anywhere CoE5 displays a player or faction name.
 
@@ -32,7 +35,10 @@ Creates a faction. Its name appears anywhere CoE5 displays a player or faction n
     newfaction "Host of Mordor"
     ```
 
-### factionlike "&lt;faction&gt;" { #factionlike .command data-toc-label="factionlike" data-added="2.10" }
+### factionlike "&lt;faction&gt;" { #factionlike .command data-toc-label="factionlike" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Clones a vanilla faction's rules as a starting template. Any command you omit keeps the cloned preset's behavior, while your faction remains a separate faction from the vanilla one.
 
@@ -50,7 +56,10 @@ Clones a vanilla faction's rules as a starting template. Any command you omit ke
     factionlike "Inferno"
     ```
 
-### factioncolor &lt;red&gt; &lt;green&gt; &lt;blue&gt; { #factioncolor .command data-toc-label="factioncolor" data-added="2.10" }
+### factioncolor &lt;red&gt; &lt;green&gt; &lt;blue&gt; { #factioncolor .command data-toc-label="factioncolor" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Sets the faction's map color.
 
@@ -68,7 +77,10 @@ Sets the faction's map color.
     factioncolor 150 30 10
     ```
 
-### factionhome "&lt;plane&gt;" { #factionhome .command data-toc-label="factionhome" data-added="2.10" }
+### factionhome "&lt;plane&gt;" { #factionhome .command data-toc-label="factionhome" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Sets the faction's home plane, where its citadel spawns, restored gateway exits, and waiting wanderers operate.
 
@@ -96,7 +108,10 @@ These three commands control what territory and armies the faction starts with d
 - Use `factionunits` to spawn new armies on free squares of any plane.
 - Use `factionpopulateterrain` to take over Independents already placed on matching terrain.
 
-### factionpopulate on|off { #factionpopulate .command data-toc-label="factionpopulate" data-added="2.10" }
+### factionpopulate on|off { #factionpopulate .command data-toc-label="factionpopulate" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Makes the independents owned by the faction. You usually want this.
 
@@ -114,7 +129,10 @@ Applies only when `factionhome` is a custom plane. Vanilla planes keep their van
     factionpopulate on
     ```
 
-### factionunits "&lt;monster&gt;" &lt;count&gt; &lt;chance&gt; [&lt;terrain&gt;] ["&lt;plane&gt;"] { #factionunits .command data-toc-label="factionunits" data-added="2.10" }
+### factionunits "&lt;monster&gt;" &lt;count&gt; &lt;chance&gt; [&lt;terrain&gt;] ["&lt;plane&gt;"] { #factionunits .command data-toc-label="factionunits" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 The faction places owned units on a plane at world generation, and owns each square it places them on.
 
@@ -136,7 +154,10 @@ The faction places owned units on a plane at world generation, and owns each squ
     factionunits "Ghost" 1 3 -1 "Elysium"
     ```
 
-### factionpopulateterrain &lt;terrain&gt; ["&lt;plane&gt;"] { #factionpopulateterrain .command data-toc-label="factionpopulateterrain" data-added="2.10" }
+### factionpopulateterrain &lt;terrain&gt; ["&lt;plane&gt;"] { #factionpopulateterrain .command data-toc-label="factionpopulateterrain" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Independents already placed during world generation (a previous step) are then owned by the faction, along with their squares.
 
@@ -185,7 +206,10 @@ Independents already placed during world generation (a previous step) are then o
 
 ## Spawns
 
-### factionactive always|never|portals &lt;n&gt; { #factionactive .command data-toc-label="factionactive" data-added="2.10" }
+### factionactive always|never|portals &lt;n&gt; { #factionactive .command data-toc-label="factionactive" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Sets when the faction is active. An active faction runs its citadel spawns and releases wanderers held by `factionwandergate`.
 
@@ -204,7 +228,10 @@ Sets when the faction is active. An active faction runs its citadel spawns and r
     factionactive portals 1
     ```
 
-### factionspawnsite owncitadel|monument ["&lt;plane&gt;"]|none { #factionspawnsite .command data-toc-label="factionspawnsite" data-added="2.10" }
+### factionspawnsite owncitadel|monument ["&lt;plane&gt;"]|none { #factionspawnsite .command data-toc-label="factionspawnsite" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Sets where the faction spawns units from its `factionspawn` table.
 
@@ -224,7 +251,10 @@ Sets where the faction spawns units from its `factionspawn` table.
     factionspawnsite owncitadel
     ```
 
-### factionfuel "&lt;monster&gt;" { #factionfuel .command data-toc-label="factionfuel" data-added="2.10" }
+### factionfuel "&lt;monster&gt;" { #factionfuel .command data-toc-label="factionfuel" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Sets the monster consumed at spawn sites to fund `factionspawn` entries and gathered by `factiongather` carriers, like the Inferno uses Sinners.
 
@@ -242,7 +272,10 @@ Sets the monster consumed at spawn sites to fund `factionspawn` entries and gath
     factionfuel "Sinner"
     ```
 
-### factionspawn &lt;min&gt; &lt;use&gt; &lt;chance&gt; "&lt;group&gt;" [magma|ice|waste] { #factionspawn .command data-toc-label="factionspawn" data-added="2.10" }
+### factionspawn &lt;min&gt; &lt;use&gt; &lt;chance&gt; "&lt;group&gt;" [magma|ice|waste] { #factionspawn .command data-toc-label="factionspawn" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Adds an entry to the faction's spawn table, checked on the faction's turn. At each site, only the first entry whose fuel, terrain, and chance checks pass will spawn, so list larger or higher-priority spawns first. The first `factionspawn` in a block replaces the cloned preset's spawn table.
 
@@ -306,7 +339,10 @@ Adds an entry to the faction's spawn table, checked on the faction's turn. At ea
 
 ## Wanderers
 
-### factionwander "&lt;word&gt;" { #factionwander .command data-toc-label="factionwander" data-added="2.10" }
+### factionwander "&lt;word&gt;" { #factionwander .command data-toc-label="factionwander" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Sets which vanilla wander command this faction's commanders follow on their turn.
 
@@ -324,7 +360,10 @@ Sets which vanilla wander command this faction's commanders follow on their turn
     factionwander "infwander"
     ```
 
-### factionwandergate on|off { #factionwandergate .command data-toc-label="factionwandergate" data-added="2.10" }
+### factionwandergate on|off { #factionwandergate .command data-toc-label="factionwandergate" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Holds the faction's wanderers on the home plane until the faction becomes active, like the Inferno's wanderers. Applies when `factionwander` is `"infwander"` or `"celwander"`. With `"indwander"`, the Independents' gate rule applies instead.
 
@@ -344,7 +383,10 @@ Only factions cloned from `"Inferno"` or `"Celestial"` update this gate's active
 
 ## Monuments, like Hades
 
-### factionmonument "&lt;monster&gt;"|none { #factionmonument .command data-toc-label="factionmonument" data-added="2.10" }
+### factionmonument "&lt;monster&gt;"|none { #factionmonument .command data-toc-label="factionmonument" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Sets the monster that counts as this faction's monument (for `factionspawnsite monument`, `factionmonumentrule`, `factionplaneshift`, and `factionloyalty`), like Hades' Monument of Hades.
 
@@ -362,7 +404,10 @@ Sets the monster that counts as this faction's monument (for `factionspawnsite m
     factionmonument "Monument of Hades"
     ```
 
-### factionmonumentrule on|off { #factionmonumentrule .command data-toc-label="factionmonumentrule" data-added="2.10" }
+### factionmonumentrule on|off { #factionmonumentrule .command data-toc-label="factionmonumentrule" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Prevents any player from claiming rulership of Elysium while this faction has a monument standing on Elysium, like the Monument of Hades.
 
@@ -378,7 +423,10 @@ Prevents any player from claiming rulership of Elysium while this faction has a 
     factionmonumentrule on
     ```
 
-### factionmonumentevent &lt;month&gt; &lt;chance&gt; "&lt;plane&gt;" &lt;terrain&gt; "&lt;monster&gt;" ["&lt;news&gt;"]|none { #factionmonumentevent .command data-toc-label="factionmonumentevent" data-added="2.10" }
+### factionmonumentevent &lt;month&gt; &lt;chance&gt; "&lt;plane&gt;" &lt;terrain&gt; "&lt;monster&gt;" ["&lt;news&gt;"]|none { #factionmonumentevent .command data-toc-label="factionmonumentevent" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Periodically founds the faction's monument on a square owned by Independents, like Hades founds the Monument of Hades. The Independents' units on that square transfer to this faction. Because the event does not stop after the first founding, set `chance` to control how often it can trigger (Hades uses `8`).
 
@@ -401,7 +449,10 @@ Periodically founds the faction's monument on a square owned by Independents, li
     factionmonumentevent 24 8 "Elysium" 38 "Unfinished Monument" "%s has raised the Stone of Erech. The Dead gather to it."
     ```
 
-### factionplaneshift "&lt;monster&gt;" &lt;percent&gt; &lt;each&gt;|none { #factionplaneshift .command data-toc-label="factionplaneshift" data-added="2.10" }
+### factionplaneshift "&lt;monster&gt;" &lt;percent&gt; &lt;each&gt;|none { #factionplaneshift .command data-toc-label="factionplaneshift" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 While the faction's monument stands, moves units of this monster from the home plane to the matching coordinates on Elysium, like Hades shifts Dispossessed Spirits.
 
@@ -421,7 +472,10 @@ While the faction's monument stands, moves units of this monster from the home p
     factionplaneshift "Dispossessed Spirit" 8 50
     ```
 
-### factionloyalty "&lt;monster&gt;"|none { #factionloyalty .command data-toc-label="factionloyalty" data-added="2.10" }
+### factionloyalty "&lt;monster&gt;"|none { #factionloyalty .command data-toc-label="factionloyalty" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 While the faction's monument stands, transfers every unit of this monster on the monument's plane to this faction, like Hades claims Dispossessed Spirits.
 
@@ -473,7 +527,10 @@ While the faction's monument stands, transfers every unit of this monster on the
 
 ## Gateways, like the Inferno
 
-### factiongather &lt;ability&gt;|none { #factiongather .command data-toc-label="factiongather" data-added="2.10" }
+### factiongather &lt;ability&gt;|none { #factiongather .command data-toc-label="factiongather" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Makes faction units with the given ability gather `factionfuel` units from settlements on Elysium and carry them back to the home plane.
 
@@ -491,7 +548,10 @@ Makes faction units with the given ability gather `factionfuel` units from settl
     factiongather 1224
     ```
 
-### factiongateway &lt;fuel&gt; &lt;ruin&gt; &lt;gate&gt; &lt;exit&gt; ["&lt;news&gt;"]|none { #factiongateway .command data-toc-label="factiongateway" data-added="2.10" }
+### factiongateway &lt;fuel&gt; &lt;ruin&gt; &lt;gate&gt; &lt;exit&gt; ["&lt;news&gt;"]|none { #factiongateway .command data-toc-label="factiongateway" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Lets the faction's carriers restore a ruined gateway terrain on Elysium into an open portal leading to the home plane. If multiple factions target the same ruin terrain, whichever restores a ruin first claims it.
 
@@ -537,7 +597,10 @@ Lets the faction's carriers restore a ruined gateway terrain on Elysium into an 
 
 ## Game rules
 
-### factiontithe on|off { #factiontithe .command data-toc-label="factiontithe" data-added="2.10" }
+### factiontithe on|off { #factiontithe .command data-toc-label="factiontithe" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Sends the gold of the faction's squares to the Tithe of El. You usually want this if you are doing El things.
 
@@ -553,7 +616,10 @@ Sends the gold of the faction's squares to the Tithe of El. You usually want thi
     factiontithe on
     ```
 
-### factionworldevents on|off { #factionworldevents .command data-toc-label="factionworldevents" data-added="2.10" }
+### factionworldevents on|off { #factionworldevents .command data-toc-label="factionworldevents" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Allows vanilla independent world events (such as Bandit King, Brigand Lair, and meteors) to target this faction's squares and armies.
 
@@ -569,7 +635,10 @@ Allows vanilla independent world events (such as Bandit King, Brigand Lair, and 
     factionworldevents off
     ```
 
-### factionconquest independent|normal { #factionconquest .command data-toc-label="factionconquest" data-added="2.10" }
+### factionconquest independent|normal { #factionconquest .command data-toc-label="factionconquest" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Sets which conquest rule applies when a player takes one of the faction's squares:
 
@@ -588,7 +657,10 @@ Sets which conquest rule applies when a player takes one of the faction's square
     factionconquest normal
     ```
 
-### factionstatue on|off { #factionstatue .command data-toc-label="factionstatue" data-added="2.10" }
+### factionstatue on|off { #factionstatue .command data-toc-label="factionstatue" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Marks the faction as a city faction like the Empire, so the Imperial Statue event and city-seeking wanderers count its squares.
 
@@ -604,7 +676,10 @@ Marks the faction as a city faction like the Empire, so the Imperial Statue even
     factionstatue off
     ```
 
-### factionhorrors on|off { #factionhorrors .command data-toc-label="factionhorrors" data-added="2.10" }
+### factionhorrors on|off { #factionhorrors .command data-toc-label="factionhorrors" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Gives this faction an equal share of Horror spawns triggered on horror-marked units alongside vanilla Horrors (and any other faction with `factionhorrors on`).
 
@@ -620,7 +695,10 @@ Gives this faction an equal share of Horror spawns triggered on horror-marked un
     factionhorrors off
     ```
 
-### factionavoid "&lt;faction&gt;" &lt;percent&gt;|none { #factionavoid .command data-toc-label="factionavoid" data-added="2.10" }
+### factionavoid "&lt;faction&gt;" &lt;percent&gt;|none { #factionavoid .command data-toc-label="factionavoid" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Controls how likely this faction's armies are to step onto another faction's armies. The first `factionavoid` in a block replaces the cloned preset's avoidance list.
 
@@ -639,7 +717,10 @@ Controls how likely this faction's armies are to step onto another faction's arm
     factionavoid "Empire" 25
     ```
 
-### factioncaravan &lt;month&gt; &lt;chance&gt; "&lt;plane&gt;" &lt;terrain&gt; ["&lt;group&gt;"] ["&lt;news&gt;"]|none { #factioncaravan .command data-toc-label="factioncaravan" data-added="2.10" }
+### factioncaravan &lt;month&gt; &lt;chance&gt; "&lt;plane&gt;" &lt;terrain&gt; ["&lt;group&gt;"] ["&lt;news&gt;"]|none { #factioncaravan .command data-toc-label="factioncaravan" data-added="2.10" data-where="faction" }
+
+**Declared in:** [Faction](where-commands-work.md#faction) only
+{: .declared-in }
 
 Spawns a periodic caravan for this faction alongside the vanilla caravan. In an Agricultural society, a second draw runs at double chance.
 
@@ -678,12 +759,12 @@ Spawns a periodic caravan for this faction alongside the vanilla caravan. In an 
 
 CoE5SE assigns each custom faction a player slot at game start. Vanilla commands that take a player number first also accept any custom or vanilla faction by string:
 
-| Category | Supported commands |
+| Command | Declared in |
 | --- | --- |
-| Rituals | `setplayer`, `failplayer`, `promplayer` |
-| Monsters | `wanderattack`, `revertowner` |
-| Event triggers (`+` / `-`) | `squareowner`, `armyowner`, `player`, `class`, `humanplayer`, `aiplayer`, `hascom`, `hascomhere`, `ownsloc`, `ownsloctarg`, `hasunit`, `hasunithere`, `hasitem`, `hasitemhere`, `hasaffunithere`, `minunits`, `minunitshere` |
-| Event actions | `newunits`, `playercolor`, `addresources`, `message`, `promoteunits`, `reveal`, `changeowner` |
+| `setplayer`, `failplayer`, `promplayer` | Ritual |
+| `wanderattack`, `revertowner` | Monster |
+| `squareowner`, `armyowner`, `player`, `class`, `humanplayer`, `aiplayer`, `hascom`, `hascomhere`, `ownsloc`, `ownsloctarg`, `hasunit`, `hasunithere`, `hasitem`, `hasitemhere`, `hasaffunithere`, `minunits`, `minunitshere` | Event (`+` or `-` trigger) |
+| `newunits`, `playercolor`, `addresources`, `message`, `promoteunits`, `reveal`, `changeowner` | Event (action) |
 
 === ".c5m"
 

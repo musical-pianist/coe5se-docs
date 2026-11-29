@@ -7,7 +7,7 @@ status: new
 
 Give monsters extra traits like Small, Combat Caster, or Hates, customize equipment slots, group alternate forms into one unique monster, or resize battlefield tokens up to 12 x 12 squares. You can also strip individual traits without clearing the rest.
 
-Declare these after `newmonster`, `selectmonster`, `newitem`, or `selectitem`. Entries marked **Monsters only** do not work on items. Adding `0` after a trait removes it (for example, `small 0`). CoE5SE also supports `0` on these vanilla traits:
+Declare these after `newmonster` or `selectmonster`. Commands that also work on magic items list **Magic item** under **Declared in**. Adding `0` after a trait removes it from the monster or magic item (for example, `small 0`); the same `0` removes a flag from a weapon, terrain, or ritual. CoE5SE also supports `0` on these vanilla traits:
 
 ??? note "Vanilla traits"
 
@@ -20,9 +20,24 @@ To set the corpse a monster leaves, use `corpsetype` on [Corpses](corpses.md). T
 
 ## Combat and behavior traits
 
-### small { #small .command data-toc-label="small" data-added="2.3" }
+### small { #small .command data-toc-label="small" data-added="2.3" data-where="monster item" }
 
-Makes the unit small, like vanilla Goblins. A Soulless raised from it becomes a Little Soulless.
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
+
+Makes the unit small, like vanilla Goblins.
+
+<div class="places" markdown>
+
+**Monster**
+
+A humanoid monster leaves a `small` corpse; a monster slain and raised as a Soulless in battle becomes a Little Soulless.
+
+**Magic item**
+
+A humanoid holder leaves a `small` corpse, but a holder slain and raised as a Soulless in battle does not become a Little Soulless.
+
+</div>
 
 === ".c5m"
 
@@ -52,7 +67,10 @@ Makes the unit small, like vanilla Goblins. A Soulless raised from it becomes a 
     small 0
     ```
 
-### combatcaster { #combatcaster .command data-toc-label="combatcaster" data-added="2.3" }
+### combatcaster { #combatcaster .command data-toc-label="combatcaster" data-added="2.3" data-where="monster item" }
+
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
 
 Makes the unit a Combat Caster, like vanilla Paladins.
 
@@ -84,7 +102,10 @@ Makes the unit a Combat Caster, like vanilla Paladins.
     combatcaster 0
     ```
 
-### hates "&lt;kind&gt;" { #hates .command data-toc-label="hates" data-added="2.11" }
+### hates "&lt;kind&gt;" { #hates .command data-toc-label="hates" data-added="2.11" data-where="monster item" }
+
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
 
 Makes the unit hate a kind. Each turn, it has a 15% chance to kill one unit on its square that is `hated` as that kind. Only units on the same team can die this way, making `hates` a drawback to mixing both kinds in one army rather than a weapon.
 
@@ -137,7 +158,10 @@ Makes the unit hate a kind. Each turn, it has a 15% chance to kill one unit on i
     hates 0
     ```
 
-### hated "&lt;kind&gt;" { #hated .command data-toc-label="hated" data-added="2.11" }
+### hated "&lt;kind&gt;" { #hated .command data-toc-label="hated" data-added="2.11" data-where="monster item" }
+
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
 
 Marks the unit as hated as that kind, so friendly units on the same square with matching `hates` may kill it. Vanilla Cultists are hated as `"witches & cultists"`, and Fire Elementals as `"fire beings"`.
 
@@ -173,9 +197,24 @@ Marks the unit as hated as that kind, so friendly units on the same square with 
 
 ## Custom tags
 
-### tag "&lt;name&gt;" { #tag .command data-toc-label="tag" data-added="2.12" }
+### tag "&lt;name&gt;" { #tag .command data-toc-label="tag" data-added="2.12" data-where="monster item" }
 
-Applies a custom tag to the monster so weapons and spells can match it with [`onlyaffects`](weapon-traits.md#onlyaffects), [`doesntaffect`](weapon-traits.md#doesntaffect), [`doubledmgvs`](weapon-traits.md#doubledmgvs), or [`healarmy`](army-healing.md#healarmy). A monster can hold multiple tags. `copystats` and `clearspec` affect these. Separate from vanilla numbered `montag`. After `newitem` or `selectitem`, it tags the magic item instead, for [`randitemloc`](ritual-effects.md#randitemloc).
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
+
+Applies a custom tag that other commands match. A monster or a magic item can hold multiple tags. `copystats` and `clearspec` affect these. Separate from vanilla numbered `montag`.
+
+<div class="places" markdown>
+
+**Monster**
+
+Tags the monster for [`onlyaffects`](weapon-traits.md#onlyaffects), [`doesntaffect`](weapon-traits.md#doesntaffect), [`doubledmgvs`](weapon-traits.md#doubledmgvs), and [`healarmy`](army-healing.md#healarmy).
+
+**Magic item**
+
+Tags the magic item itself, not the unit holding it, for [`randitemloc`](ritual-effects.md#randitemloc).
+
+</div>
 
 - **name:** Tag name in double quotes ([length limit](limits.md#monster-traits)), shared across all mods. Case-sensitive. Append `0` (`tag "Nazgul" 0`) to remove the tag.
 
@@ -243,9 +282,12 @@ Applies a custom tag to the monster so weapons and spells can match it with [`on
 
 ## Item slots
 
-### itemslots "&lt;item type&gt;" &lt;count&gt; { #itemslots .command data-toc-label="itemslots" data-added="3.4" }
+### itemslots "&lt;item type&gt;" &lt;count&gt; { #itemslots .command data-toc-label="itemslots" data-added="3.4" data-where="monster" }
 
-Sets how many equipment slots of an item type the monster has. The first `itemslots` line replaces the monster's vanilla slots completely, so declare a line for every slot type you want it to keep. `copystats` and `clearspec` affect this. **Monsters only.**
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
+
+Sets how many equipment slots of an item type the monster has. The first `itemslots` line replaces the monster's vanilla slots completely, so declare a line for every slot type you want it to keep. `copystats` and `clearspec` affect this.
 
 Weapon items follow this order in battle:
 
@@ -292,9 +334,12 @@ On a monster with no damaging melee weapon, the first weapon item does nothing (
     itemslots 1 2
     ```
 
-### keepweapons { #keepweapons .command data-toc-label="keepweapons" data-added="3.4" }
+### keepweapons { #keepweapons .command data-toc-label="keepweapons" data-added="3.4" data-where="monster" }
 
-Makes every equipped weapon item after the first add a new attack instead of replacing one of the monster's damaging melee weapons. `copystats` and `clearspec` affect this. **Monsters only.**
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
+
+Makes every equipped weapon item after the first add a new attack instead of replacing one of the monster's damaging melee weapons. `copystats` and `clearspec` affect this.
 
 === ".c5m"
 
@@ -326,9 +371,12 @@ Makes every equipped weapon item after the first add a new attack instead of rep
 
 ## Unique groups
 
-### uniquegroup "&lt;name&gt;" <span class="new-badge">New</span> { #uniquegroup .command data-toc-label="uniquegroup" data-added="3.6" }
+### uniquegroup "&lt;name&gt;" <span class="new-badge">New</span> { #uniquegroup .command data-toc-label="uniquegroup" data-added="3.6" data-where="monster" }
 
-Like vanilla `unique`, but every monster with the same group name counts as one unique monster: there can only be one of the group in the entire world. `copystats` and `clearspec` affect this. **Monsters only.**
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
+
+Like vanilla `unique`, but every monster with the same group name counts as one unique monster: there can only be one of the group in the entire world. `copystats` and `clearspec` affect this.
 
 Switch a living unit between forms in the group with a ritual's `transformtarg` or `promotion`. As with vanilla `unique`, recruiting, summoning, or spawning another member via events moves the living unit to the new square under the new owner. It then transforms into the new form and loses its items, experience, and afflictions.
 
@@ -360,9 +408,12 @@ Monsters in a group do not need a separate `unique` line, though keeping `unique
 
 ## Battlefield size
 
-### battlesize &lt;width&gt; &lt;height&gt; <span class="new-badge">New</span> { #battlesize .command data-toc-label="battlesize" data-added="3.7" }
+### battlesize &lt;width&gt; &lt;height&gt; <span class="new-badge">New</span> { #battlesize .command data-toc-label="battlesize" data-added="3.7" data-where="monster" }
 
-Like `size2x2`, but sets the monster's battlefield footprint to `width` x `height` squares. Overrides the token size from `size1x1`, `size2x2`, `huge`, or the sprite. Use `battlesize 0` to remove it. `copystats` and `clearspec` affect this. **Monsters only.**
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
+
+Like `size2x2`, but sets the monster's battlefield footprint to `width` x `height` squares. Overrides the token size from `size1x1`, `size2x2`, `huge`, or the sprite. Use `battlesize 0` to remove it. `copystats` and `clearspec` affect this.
 
 Any footprint of 9 squares or more (such as 3 x 3 or 5 x 2) automatically gives the monster `huge` after the mod pass, so `huge 0` or `clearmove` cannot remove it. Footprints under 9 squares keep any `huge` you declare.
 
@@ -388,6 +439,36 @@ Size the sprite at 64 px per square (for example, 192 x 256 for a 3 x 4 token; s
     selectmonster "Treebeard"
     battlesize 3 4
     ```
+
+## Other commands for monsters { #other-commands }
+
+Commands from other pages that work after `newmonster` or `selectmonster`.
+
+<!-- vale Microsoft.Negative = NO -->
+
+| Command | Page | On a monster |
+| --- | --- | --- |
+| [`killres`](immunities.md#killres), [`polymorphres`](immunities.md#polymorphres), [`petrifyres`](immunities.md#petrifyres), [`feebleres`](immunities.md#feebleres) | Immunities | Gives the monster the immunity. |
+| [`fixedname`](commander-names.md#fixedname) | Commander Names | Gives every commander of this monster this name. Goes after newmonster or selectmonster. |
+| [`growkills`](growth.md#growkills) | Growth | Like growtime, but the unit grows after this many kills since it last grew; with growtime or growxp, whichever comes first. 0 takes it off. |
+| [`growxp`](growth.md#growxp) | Growth | Makes the unit grow after this much XP since it last grew; with growtime or growkills, whichever comes first. 0 takes it off. |
+| [`growoffs`](growth.md#growoffs) | Growth | Adds a monster the unit may grow into, with this chance out of 100, weighted against the monster's other growoffs lines. |
+| [`transportland`](vehicles.md#transportland) | Vehicles | Makes the monster carry its army on land, as a ship at sea; vanilla transport sets its places. 0 takes it off. |
+| [`transportair`](vehicles.md#transportair) | Vehicles | Like transportland, in the Sky and over water; with transportland too, a flying monster takes its army over water and into the Sky. |
+| [`transportmap`](vehicles.md#transportmap) | Vehicles | Gives the monster a deck in battle: this battle map's objects, which its army boards, as vanilla ships do at sea. |
+| [`transportheart`](vehicles.md#transportheart) | Vehicles | Names the deck's object the monster is lost with, as a ship sinks with its hull. Needs transportmap. |
+| [`transportterrain`](vehicles.md#transportterrain) | Vehicles | Lets the monster's owner recruit on its square as if it held a citadel of this terrain, once a month. |
+| [`planeshape`](planes.md#planeshape) | Planes | Makes this monster turn into the named monster on that plane, as elysiumshape does on Elysium. |
+| [`wanderattack`](factions.md#names), [`revertowner`](factions.md#names) | Factions | Takes the faction's name where vanilla takes the player number. |
+| [`spellweapon`](spell-paths.md#spellweapon) | Spell Paths | Takes a path's name in double quotes where vanilla takes its number. Put the line in the .c5se or on a #!@ line. |
+| [`spellweaponbonus`](spell-paths.md#spellweapon), [`spellweapon50`](spell-paths.md#spellweapon), [`spellweapon50s`](spell-paths.md#spellweapon), [`spellweaponsingle`](spell-paths.md#spellweapon) | Spell Paths | Takes the path's name where vanilla takes its number. |
+| [`heal<trait>army`](army-healing.md#heal-trait-army) | Army Healing | This monster heals units with the trait in its army between turns, with no path level needed. |
+| [`healarmy`](army-healing.md#healarmy) | Army Healing | This monster heals units with the trait in its army between turns, with no path level needed. |
+| [`corpsetype`](corpses.md#corpsekind) | Corpses | Sets the corpse the active monster leaves when it dies, whatever its traits. |
+| [`affres "<name>" <chance>`](afflictions.md#by-string) | Afflictions | Chance of not receiving the affliction, 0 to 1000. At 100 or more the unit never receives it. The chances of a unit's monster and its items add up. |
+| [`spawnoffs`](monster-names.md#spawnoffs) and the rest | Monsters and Rituals by Name | Takes a monster's name in double quotes where vanilla takes an offset. The monster must exist before this line. |
+
+<!-- vale Microsoft.Negative = YES -->
 
 ## Example monsters { #example }
 

@@ -9,7 +9,10 @@ Each spell needs [`newspell`](#newspell), [`path`](#path), [`level`](#level) and
 !!! warning "Add new spells at the end of your file"
     A spell added above your existing ones jumbles the spells units know in your players' old saves.
 
-### newspell "&lt;name&gt;" { #newspell .command data-toc-label="newspell" data-added="1.2" }
+### newspell "&lt;name&gt;" { #newspell .command data-toc-label="newspell" data-added="1.2" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
 
 Creates a spell.
 
@@ -27,7 +30,10 @@ Creates a spell.
     newspell "Gandalf's Light"
     ```
 
-### path "&lt;name&gt;" | &lt;nbr&gt; { #path .command data-toc-label="path" data-added="1.2" }
+### path "&lt;name&gt;" | &lt;nbr&gt; { #path .command data-toc-label="path" data-added="1.2" data-where="spell" }
+
+**Declared in:** [Spell](where-commands-work.md#spell) only
+{: .declared-in }
 
 Sets the spell's magic path.
 
@@ -74,7 +80,10 @@ Sets the spell's magic path.
     path "Lore of the Istari"
     ```
 
-### level &lt;level&gt; { #level .command data-toc-label="level" data-added="1.2" }
+### level &lt;level&gt; { #level .command data-toc-label="level" data-added="1.2" data-where="spell ritual" }
+
+**Declared in:** [Spell](where-commands-work.md#spell), [Ritual](where-commands-work.md#ritual) (vanilla command)
+{: .declared-in }
 
 Sets the spell's level. Inside a spell only; elsewhere `level` is the game's ritual level.
 
@@ -92,7 +101,10 @@ Sets the spell's level. Inside a spell only; elsewhere `level` is the game's rit
     level 2
     ```
 
-### weapon &lt;dmg&gt; "&lt;weapon&gt;" | &lt;nbr&gt; { #weapon .command data-toc-label="weapon" data-added="1.2" }
+### weapon &lt;dmg&gt; "&lt;weapon&gt;" | &lt;nbr&gt; { #weapon .command data-toc-label="weapon" data-added="1.2" data-where="spell" }
+
+**Declared in:** [Spell](where-commands-work.md#spell) only
+{: .declared-in }
 
 Sets the weapon the spell casts and its damage, as `meleeweapon` does for a monster.
 
@@ -127,6 +139,24 @@ Sets the weapon the spell casts and its damage, as `meleeweapon` does for a mons
     ```c5se
     weapon 15 54
     ```
+
+## Other commands for spells { #other-commands }
+
+Commands from other pages that work after `newspell`.
+
+<!-- vale Microsoft.Negative = NO -->
+
+| Command | Page | In a spell |
+| --- | --- | --- |
+| [`slowcast`](spell-modifiers.md#slowcast) | Spell Modifiers | Makes the spell take 2 combat rounds to cast. |
+| [`notsea`](spell-modifiers.md#notsea) | Spell Modifiers | Stops units casting the spell at sea. |
+| [`notunderground`](spell-modifiers.md#notunderground) | Spell Modifiers | Stops units casting the spell underground. |
+| [`prioritylearn`](spell-modifiers.md#prioritylearn) | Spell Modifiers | A unit that starts with spells learns this one before the others of its path and level. |
+| [`burnforest`](spell-modifiers.md#burnforest) | Spell Modifiers | Inside a newspell block: the caster has Burn Forest while it knows the spell. |
+| [`heal<trait>army`](army-healing.md#heal-trait-army) | Army Healing | A unit that knows the spell, with a path level reaching the spell's level, heals units with the trait in its army between turns. |
+| [`healarmy`](army-healing.md#healarmy) | Army Healing | A unit that knows the spell, with a path level reaching the spell's level, heals units with the trait in its army between turns. |
+
+<!-- vale Microsoft.Negative = YES -->
 
 ### Example spell { #example }
 

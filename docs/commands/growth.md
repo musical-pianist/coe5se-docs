@@ -16,7 +16,10 @@ A number outside its range, or a `growoffs` that names the monster itself or no 
 !!! info "More in the CoE5 manual"
     Vanilla growth is in Illwinter's official modding manual, under ["Monster Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=14).
 
-### growkills &lt;nbr&gt; <span class="new-badge">New</span> { #growkills .command data-toc-label="growkills" data-added="3.6" }
+### growkills &lt;nbr&gt; <span class="new-badge">New</span> { #growkills .command data-toc-label="growkills" data-added="3.6" data-where="monster" }
+
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
 
 Like `growtime`, but the unit grows after this many kills since it last grew. With `growtime` or `growxp` too, it grows at whichever comes first.
 
@@ -34,7 +37,10 @@ Like `growtime`, but the unit grows after this many kills since it last grew. Wi
     growkills 10
     ```
 
-### growxp &lt;nbr&gt; <span class="new-badge">New</span> { #growxp .command data-toc-label="growxp" data-added="3.6" }
+### growxp &lt;nbr&gt; <span class="new-badge">New</span> { #growxp .command data-toc-label="growxp" data-added="3.6" data-where="monster" }
+
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
 
 Like `growkills`, for XP. Every unit but a mindless one gains 1 XP each month and more in battle, so a mindless unit never grows by XP.
 
@@ -52,7 +58,10 @@ Like `growkills`, for XP. Every unit but a mindless one gains 1 XP each month an
     growxp 20
     ```
 
-### growoffs "&lt;monster&gt;" &lt;chance&gt; <span class="new-badge">New</span> { #growoffs .command data-toc-label="growoffs" data-added="3.6" }
+### growoffs "&lt;monster&gt;" &lt;chance&gt; <span class="new-badge">New</span> { #growoffs .command data-toc-label="growoffs" data-added="3.6" data-where="monster" }
+
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
 
 Adds a monster the unit may grow into, with a chance out of 100 against the monster's other `growoffs` lines. A `growoffs` with no chance is vanilla's: it replaces the lines before it, and the unit always grows into that monster.
 

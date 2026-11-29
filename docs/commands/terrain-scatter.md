@@ -17,7 +17,10 @@ Give any terrain your trees, reeds or rocks, drawn on its squares the way the ga
 
 Launch CoE5 once with the `--dumptrees` command-line option (in Steam: **Properties → Launch Options**). CoE5SE writes the game's Forest and Dead Forest trees from `tree.trs` as a mod, `TreeStarter`, in `coe5se_trees` in the game's user folder: a folder of pictures for each version, a sheet `trees.tga` of every tree with its number, and a `.c5m` whose lines draw Forest, Enchanted Forest and Dead Forest with the game's numbers. Copy its folder into your mods directory, enable it, and paint over its pictures. A later launch with `--dumptrees` writes only the files that aren't there.
 
-### newspritepack "&lt;name&gt;" <span class="new-badge">New</span> { #newspritepack .command data-toc-label="newspritepack" data-added="3.10" }
+### newspritepack "&lt;name&gt;" <span class="new-badge">New</span> { #newspritepack .command data-toc-label="newspritepack" data-added="3.10" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
 
 Starts a sprite pack: the pictures named by the `spr "./<file>"` lines right under it, one file or folder a line. A folder ends in `/` and gives every .tga and .png in it. The pack ends at the first line with another command. Declare it above the `terrainscatter` and `terraincenter` lines that use it.
 
@@ -51,7 +54,10 @@ Starts a sprite pack: the pictures named by the `spr "./<file>"` lines right und
     spr "./dead/tree.tga"
     ```
 
-### terrainscatter "&lt;pack&gt;" &lt;count&gt; &lt;size&gt; &lt;sway&gt; &lt;shade&gt; [clearcenter &lt;radius&gt;] [version] <span class="new-badge">New</span> { #terrainscatter .command data-toc-label="terrainscatter" data-added="3.10" }
+### terrainscatter "&lt;pack&gt;" &lt;count&gt; &lt;size&gt; &lt;sway&gt; &lt;shade&gt; [clearcenter &lt;radius&gt;] [version] <span class="new-badge">New</span> { #terrainscatter .command data-toc-label="terrainscatter" data-added="3.10" data-where="terrain" }
+
+**Declared in:** [Terrain](where-commands-work.md#terrain) only
+{: .declared-in }
 
 Scatters the pack's pictures over each square of the terrain selected with `selectterr`, each piece one of the pack's pictures. Forest's trees are `40 50 100 50`.
 
@@ -99,7 +105,10 @@ Scatters the pack's pictures over each square of the terrain selected with `sele
     terrainscatter "Mallorn" 15 75 100 50 clearcenter 40
     ```
 
-### terraincenter "&lt;pack&gt;" &lt;size&gt; [version] <span class="new-badge">New</span> { #terraincenter .command data-toc-label="terraincenter" data-added="3.10" }
+### terraincenter "&lt;pack&gt;" &lt;size&gt; [version] <span class="new-badge">New</span> { #terraincenter .command data-toc-label="terraincenter" data-added="3.10" data-where="terrain" }
+
+**Declared in:** [Terrain](where-commands-work.md#terrain) only
+{: .declared-in }
 
 Draws one piece of the pack standing in the middle of each square of the terrain, still, as the game draws its towers.
 
@@ -129,7 +138,10 @@ Vanilla ties three forest mechanics directly to Forest's terrain number (2), so 
 
 CoE5SE also applies a terrain's vanilla `destroyto` when a square is chopped (Chop & Burn), drained of lifeforce, or withered in Hades, as the game already does when it burns or is ruined.
 
-### heartclaim <span class="new-badge">New</span> { #heartclaim .command data-toc-label="heartclaim" data-added="3.10" }
+### heartclaim <span class="new-badge">New</span> { #heartclaim .command data-toc-label="heartclaim" data-added="3.10" data-where="terrain" }
+
+**Declared in:** [Terrain](where-commands-work.md#terrain) only
+{: .declared-in }
 
 Lets the Heart of the Forest claim squares of this terrain the way it claims Forest.
 
@@ -147,7 +159,10 @@ Lets the Heart of the Forest claim squares of this terrain the way it claims For
     heartclaim
     ```
 
-### wildspawn <span class="new-badge">New</span> { #wildspawn .command data-toc-label="wildspawn" data-added="3.10" }
+### wildspawn <span class="new-badge">New</span> { #wildspawn .command data-toc-label="wildspawn" data-added="3.10" data-where="terrain" }
+
+**Declared in:** [Terrain](where-commands-work.md#terrain) only
+{: .declared-in }
 
 Lets Call of the Wild spawn its animals on squares of this terrain the way it does on Forest and Ancient Forest.
 
@@ -165,7 +180,10 @@ Lets Call of the Wild spawn its animals on squares of this terrain the way it do
     wildspawn
     ```
 
-### hotconvert &lt;terrain nbr&gt; <span class="new-badge">New</span> { #hotconvert .command data-toc-label="hotconvert" data-added="3.10" }
+### hotconvert &lt;terrain nbr&gt; <span class="new-badge">New</span> { #hotconvert .command data-toc-label="hotconvert" data-added="3.10" data-where="terrain" }
+
+**Declared in:** [Terrain](where-commands-work.md#terrain) only
+{: .declared-in }
 
 Turns squares of this terrain into the given terrain when their temperature is above 65 (above 100, the game's change to Desert runs instead), at (temperature - 65)% a month, as heat turns Forest into Savanna. On Plain, this runs before Plain's change to Savanna or Desert. When several mods give a terrain `hotconvert`, the mod latest in the load order decides.
 
@@ -185,7 +203,10 @@ Turns squares of this terrain into the given terrain when their temperature is a
     hotconvert 36
     ```
 
-### fullforest <span class="new-badge">New</span> { #fullforest .command data-toc-label="fullforest" data-added="3.10" }
+### fullforest <span class="new-badge">New</span> { #fullforest .command data-toc-label="fullforest" data-added="3.10" data-where="terrain" }
+
+**Declared in:** [Terrain](where-commands-work.md#terrain) only
+{: .declared-in }
 
 Gives this terrain the `forest` flag, `heartclaim`, `wildspawn`, and `hotconvert 119` (Savanna). A `hotconvert` line after it sets a different terrain for heat to turn it into. Write `forest` in your `.c5m` and `#!@ fullforest` after it if you want the mod to load as a plain forest without CoE5SE.
 

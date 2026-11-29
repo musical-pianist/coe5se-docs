@@ -4,7 +4,10 @@
 
 Pick another mod's class by its name, and take the game's classes away from the players.
 
-### selectclass "&lt;class&gt;" { #selectclass .command data-toc-label="selectclass" data-added="2.10" }
+### selectclass "&lt;class&gt;" { #selectclass .command data-toc-label="selectclass" data-added="2.10" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
 
 Picks a class by string, as a mod's class number changes with the mods a player has on, since CoE5SE gives mods 50 more class slots.
 
@@ -24,7 +27,10 @@ A name no class has stops the game with its Mod Error at that line, naming the c
     selectclass "Stewards of Gondor"
     ```
 
-### aiclass 2 { #aiclass .command data-toc-label="aiclass" data-added="2.10" }
+### aiclass 2 { #aiclass .command data-toc-label="aiclass" data-added="2.10" data-where="class" }
+
+**Declared in:** [Class](where-commands-work.md#class) only
+{: .declared-in }
 
 Takes the class away from every player, human and AI: Choose Class leaves it out, and no Random player gets it. Goes after `newclass` or `selectclass`. Clear the game's classes out of a total rework with it, so no Baron or Senator turns up in Middle-earth.
 
@@ -47,6 +53,26 @@ Leave enough classes for every Random player. With "unique random players" on an
 
 !!! info "More in the game's manual"
     `aiclass` and the game's other class commands are in Illwinter's official modding manual, under ["Class Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=27).
+
+## Other commands for classes { #other-commands }
+
+Commands from other pages that work after `newclass` or `selectclass`.
+
+<!-- vale Microsoft.Negative = NO -->
+
+| Command | Page | In a class |
+| --- | --- | --- |
+| [`templerec`](recruitment.md#templerec) | Recruitment Bonuses | Sets the chance each temple adds; every temple counts, not vanilla's 5. |
+| [`libraryrec`](recruitment.md#libraryrec) | Recruitment Bonuses | Sets the chance each library level adds; every level counts, not vanilla's 10. |
+| [`atavirec`](recruitment.md#atavirec) | Recruitment Bonuses | Sets the chance each Atavi Tribe Village adds. |
+| [`reclimiter`](recruitment.md#reclimiter) | Recruitment Bonuses | Sets the chance each unit of the $ monster adds. |
+| [`humanrec`](recruitment.md#humanrec) | Recruitment Bonuses | Human recruitment: scales gold price by the player's class's humancost / 100; a class with humancost 999 or more never gets it. |
+| [`nogathererrec`](recruitment.md#nogathererrec) | Recruitment Bonuses | Adds twice the offer's chance, up to 10%, while none of the player's living commanders gathers a special resource. |
+| [`priestrec`](recruitment.md#priestrec) | Recruitment Bonuses | Sets the offer's chance to 0% unless the player's class or a living unit they own has at least this priest level. |
+| [`towerrec`](recruitment.md#towerrec) | Recruitment Bonuses | After recterr -81 to -84 in a class list: lets the offer also recruit at towers once the player owns that gem's location. |
+| [`startplane`](planes.md#planereq) | Planes | Takes the plane's name where vanilla takes its number. |
+
+<!-- vale Microsoft.Negative = YES -->
 
 ### Example { #example }
 

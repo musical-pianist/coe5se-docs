@@ -2,13 +2,34 @@
 
 # Army Healing
 
-Make the units of an army heal faster between turns while one of them knows a spell, holds a magic item, or is a monster with these commands. Vanilla Heal does this for every unit that heals, and Healing Words for humans & hoburghers. The unit that knows it doesn't need to cast it. Each command goes on a separate line in a [spell](spells.md), a monster or a magic item.
+Make the units of an army heal faster between turns while one of them knows a spell, holds a magic item, or is a monster with these commands. Vanilla Heal does this for every unit that heals, and Healing Words for humans & hoburghers. The unit that knows it doesn't need to cast it. Each command goes on a separate line in a [spell](spells.md), a monster or a magic item. Vanilla `heallivingarmy` and `healhumanarmy` work only in a spell.
 
-### heal&lt;trait&gt;army [bypassnoheal] { #heal-trait-army .command data-toc-label="heal&lt;trait&gt;army" data-added="3.0" }
+### heal&lt;trait&gt;army [bypassnoheal] { #heal-trait-army .command data-toc-label="heal&lt;trait&gt;army" data-added="3.0" data-where="spell monster item" }
 
-Makes the units with the trait in the caster's army heal half their maximum Hit Points a campaign turn, where they would heal a tenth. The caster must know the spell, with a path level that reaches the spell's level. On a monster or a magic item, a unit of that monster or a unit holding the item does it in the caster's place, with no path level. To heal the undead in battle too, declare a copy of the vanilla Heal weapon ("Weapon Data" in the [CoE5 Data thread](https://steamcommunity.com/app/1606340/discussions/1/3198114142283463845/)) with `affectundead` in place of `inanimate`. Name that weapon in the spell's `weapon` line.
+**Declared in:** [Spell](where-commands-work.md#spell), [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
 
-- **trait:** One of the [vanilla traits](#vanilla-traits), or an ability command (["Monster Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=14)), as [`onlyaffects`](weapon-traits.md#onlyaffects) takes it. `heallivingarmy` and `healhumanarmy` are vanilla's and take no `bypassnoheal`: for humans that never heal, write `healarmy human bypassnoheal`.
+Makes units with the trait in the army heal half their maximum Hit Points a campaign turn, where they would heal a tenth.
+
+<div class="places" markdown>
+
+**Spell**
+
+A unit that knows the spell, with a path level reaching the spell's level, heals units with the trait in its army between turns.
+
+**Monster**
+
+This monster heals units with the trait in its army between turns, with no path level needed.
+
+**Magic item**
+
+The holder heals units with the trait in its army between turns, with no path level needed.
+
+</div>
+
+To heal the undead in battle too, declare a copy of the vanilla Heal weapon ("Weapon Data" in the [CoE5 Data thread](https://steamcommunity.com/app/1606340/discussions/1/3198114142283463845/)) with `affectundead` in place of `inanimate`. Name that weapon in the spell's `weapon` line.
+
+- **trait:** One of the [vanilla traits](#vanilla-traits), or an ability command (["Monster Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=14)), as [`onlyaffects`](weapon-traits.md#onlyaffects) takes it. `heallivingarmy` and `healhumanarmy` are vanilla's: they work only in a spell, and take no `bypassnoheal`. For humans that never heal, write `healarmy human bypassnoheal`.
 - **bypassnoheal:** Also heals the units with the trait that have `noheal`, which otherwise never heal. Half the vanilla undead have `noheal`, the Longdead among them, so `healundeadarmy` heals them only with `bypassnoheal`.
 
 === ".c5m"
@@ -35,9 +56,13 @@ Makes the units with the trait in the caster's army heal half their maximum Hit 
     healanimalarmy
     ```
 
-### healarmy &lt;trait&gt; [bypassnoheal] { #healarmy .command data-toc-label="healarmy" data-added="3.0" }
+### healarmy &lt;trait&gt; [bypassnoheal] { #healarmy .command data-toc-label="healarmy" data-added="3.0" data-where="spell monster item" }
+
+**Declared in:** [Spell](where-commands-work.md#spell), [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
 
 Does everything [`heal<trait>army`](#heal-trait-army) does, and also takes custom [tags](monster-traits.md#tag).
+
 
 - **trait:** One of the [vanilla traits](#vanilla-traits), an ability command, or `tag "<name>"`, as [`onlyaffects`](weapon-traits.md#onlyaffects) takes it.
 - **bypassnoheal:** Also heals the units with the trait that have `noheal`, which otherwise never heal.
@@ -54,6 +79,13 @@ Does everything [`heal<trait>army`](#heal-trait-army) does, and also takes custo
     #!@healarmy tag "Nazgul" bypassnoheal
     ```
 
+    Or on a magic item:
+
+    ```c5m
+    newitem "Athelas"
+    #!@healarmy human
+    ```
+
 === ".c5se"
 
     ```c5se
@@ -64,6 +96,13 @@ Does everything [`heal<trait>army`](#heal-trait-army) does, and also takes custo
 
     ```c5se
     healarmy tag "Nazgul" bypassnoheal
+    ```
+
+    Or on a magic item:
+
+    ```c5se
+    newitem "Athelas"
+    healarmy human
     ```
 
 ### Example spells { #example }
@@ -134,8 +173,8 @@ Does everything [`heal<trait>army`](#heal-trait-army) does, and also takes custo
 
     | Trait | Note |
     | --- | --- |
-    | <span id="heallivingarmy"></span>`heallivingarmy` | Vanilla's: every unit that heals. Takes no `bypassnoheal`. |
-    | <span id="healhumanarmy"></span>`healhumanarmy` | Vanilla's: humans & hoburghers. Takes no `bypassnoheal`. |
+    | <span id="heallivingarmy"></span>`heallivingarmy` | Vanilla's: every unit that heals. Works only in a spell, and takes no `bypassnoheal`. |
+    | <span id="healhumanarmy"></span>`healhumanarmy` | Vanilla's: humans & hoburghers. Works only in a spell, and takes no `bypassnoheal`. |
     | `acutesenses` | |
     | `aggressive` | |
     | `allitemslots` | |

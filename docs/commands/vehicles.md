@@ -13,7 +13,10 @@ These go after `newmonster` or `selectmonster`, beside vanilla `transport`, whic
 !!! info "More in the CoE5 manual"
     Vanilla ships are in Illwinter's official modding manual, under ["Monster Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=14).
 
-### transportland <span class="new-badge">New</span> { #transportland .command data-toc-label="transportland" data-added="3.6" }
+### transportland <span class="new-badge">New</span> { #transportland .command data-toc-label="transportland" data-added="3.6" data-where="monster" }
+
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
 
 Makes the monster carry its army on land, as a ship does at sea. The army moves where the monster can and on its action points, as long as every unit carried is size 1 and they are no more than its `transport` value. Carried units start their next turn with full action points. Needs `transport`.
 
@@ -41,7 +44,10 @@ Makes the monster carry its army on land, as a ship does at sea. The army moves 
     transportland 0
     ```
 
-### transportair <span class="new-badge">New</span> { #transportair .command data-toc-label="transportair" data-added="3.6" }
+### transportair <span class="new-badge">New</span> { #transportair .command data-toc-label="transportair" data-added="3.6" data-where="monster" }
+
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
 
 Like `transportland`, in the Sky and over water. With `transportland` too, a flying monster takes its army from land over water and into the Sky. Carried units stay in the Sky while a carrier that flies and floats lives. Without one they fall as in vanilla, and over water they drown at the month's end.
 
@@ -57,7 +63,10 @@ Like `transportland`, in the Sky and over water. With `transportland` too, a fly
     transportair
     ```
 
-### transportmap "&lt;.coem&gt;" <span class="new-badge">New</span> { #transportmap .command data-toc-label="transportmap" data-added="3.6" }
+### transportmap "&lt;.coem&gt;" <span class="new-badge">New</span> { #transportmap .command data-toc-label="transportmap" data-added="3.6" data-where="monster" }
+
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
 
 Gives the monster a deck in battle, as a vanilla ship has at sea. Each one places the map's objects in front of its side, and the side's units board them. On a monster with vanilla `ship` the line does nothing, since vanilla gives it a ship's deck<!-- vale CoE5SE.Reports = NO --> (logged in `coe5mod.log`)<!-- vale CoE5SE.Reports = YES -->.
 
@@ -75,7 +84,10 @@ Gives the monster a deck in battle, as a vanilla ship has at sea. Each one place
     transportmap "orc_camp.coem"
     ```
 
-### transportheart "&lt;monster&gt;" <span class="new-badge">New</span> { #transportheart .command data-toc-label="transportheart" data-added="3.6" }
+### transportheart "&lt;monster&gt;" <span class="new-badge">New</span> { #transportheart .command data-toc-label="transportheart" data-added="3.6" data-where="monster" }
+
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
 
 Names the deck's object the monster is lost with, as a ship sinks with its hull. The monster stays off the field, as a ship does, and is also lost when its side loses. Needs `transportmap`.
 
@@ -93,7 +105,10 @@ Names the deck's object the monster is lost with, as a ship sinks with its hull.
     transportheart "Palisade Parapet"
     ```
 
-### transportterrain "&lt;terrain&gt;" <span class="new-badge">New</span> { #transportterrain .command data-toc-label="transportterrain" data-added="3.6" }
+### transportterrain "&lt;terrain&gt;" <span class="new-badge">New</span> { #transportterrain .command data-toc-label="transportterrain" data-added="3.6" data-where="monster" }
+
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
 
 Lets the monster's owner recruit on its square as if it held a citadel of that terrain: that terrain's recruitment offers, once a month for each vehicle.
 

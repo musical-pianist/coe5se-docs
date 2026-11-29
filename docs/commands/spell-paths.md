@@ -6,7 +6,10 @@ Add magic paths, and share them with other mods by name.
 
 A new path's number changes as players add or remove mods, so name it in double quotes instead: in a spell's [`path`](spells.md#path), and in [`spellweapon` and the rest](#spellweapon).
 
-### newspellpath "&lt;name&gt;" { #newspellpath .command data-toc-label="newspellpath" data-added="2.0" }
+### newspellpath "&lt;name&gt;" { #newspellpath .command data-toc-label="newspellpath" data-added="2.0" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
 
 Creates a magic path. If a path already has the name, the game's or another mod's, the mods share that path.
 
@@ -24,7 +27,10 @@ Creates a magic path. If a path already has the name, the game's or another mod'
     newspellpath "Lore of the Istari"
     ```
 
-### selectspellpath "&lt;name&gt;" | &lt;nbr&gt; { #selectspellpath .command data-toc-label="selectspellpath" data-added="2.0" }
+### selectspellpath "&lt;name&gt;" | &lt;nbr&gt; { #selectspellpath .command data-toc-label="selectspellpath" data-added="2.0" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
 
 Selects a path to rename, for every mod. Follow it with the game's `name` line.
 
@@ -63,9 +69,20 @@ Selects a path to rename, for every mod. Follow it with the game's `name` line.
     name "Manwe's Storm Magic"
     ```
 
-### spellweapon "&lt;path&gt;" &lt;level&gt; { #spellweapon .command data-toc-label="spellweapon and the rest" data-added="2.0" }
+### spellweapon "&lt;path&gt;" &lt;level&gt; { #spellweapon .command data-toc-label="spellweapon and the rest" data-added="2.0" data-where="monster" }
 
-Takes a path's name in double quotes where the game takes its number. The same works in `spellweaponbonus`, `spellweapon50`, `spellweapon50s`, `spellweaponsingle`, `pathboost`, `newspell1`, `newspell2` and `newspell3`. The game alone can't read the name: put these lines in the .c5se or on `#!@` lines.
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
+
+Takes a path's name in double quotes where the game takes its number. The game alone can't read the name: put these lines in the .c5se or on `#!@` lines.
+
+Other commands that take a path by string:
+
+| Command | Declared in |
+| --- | --- |
+| `spellweaponbonus`, `spellweapon50`, `spellweapon50s`, `spellweaponsingle` | Monster |
+| `pathboost` | Magic item |
+| `newspell1`, `newspell2`, `newspell3` | Ritual |
 
 === ".c5m"
 

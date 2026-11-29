@@ -4,9 +4,28 @@
 
 Cap a die at its highest roll, on any weapon your monsters, items and spells use, and on the dice of any summoning ritual. A vanilla die that lands on its highest face rolls again and adds the new roll. With `noexplode`, a die stops there, so `1d6` gives 1 to 6.
 
-### noexplode [parts | start | end] { #noexplode .command data-toc-label="noexplode" data-added="2.8" }
+### noexplode [parts | start | end] { #noexplode .command data-toc-label="noexplode" data-added="2.8" data-where="weapon ritual anywhere" }
 
-Caps the damage die of the weapon whose block it's in, after `newweapon` or `selectweapon`. A spell, a monster's attack and a magic item get it through their weapon. Under a ritual's `addstring`, it caps the dice in that string, for `summoning` and `farsummon`. A `clearwspec` below it takes it off a weapon.
+**Declared in:** [Weapon](where-commands-work.md#weapon), [Ritual](where-commands-work.md#ritual), [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
+
+Caps a die at its highest roll. A `clearwspec` below it takes it off a weapon.
+
+<div class="places" markdown>
+
+**Weapon**
+
+Caps the weapon's damage die. A spell, a monster's attack and a magic item get it through their weapon.
+
+**Ritual**
+
+Caps the dice in the `addstring` above it, for `summoning` and `farsummon`.
+
+**Anywhere**
+
+`noexplode start` and `noexplode end` cap every weapon and `addstring` between the two lines.
+
+</div>
 
 <!-- vale CoE5SE.Reports = NO -->
 - **parts:** Parts of the string above, by number, counted from 1 at each ` & `. Name more than one with spaces: `noexplode 1 3`. With no number, no die in the string explodes. A part needs dice (`2d6*Wight` has them, `c*Mound King` doesn't). A part without dice, or a number past the last part, makes the line change nothing (logged in `coe5mod.log`).

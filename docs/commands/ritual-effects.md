@@ -12,7 +12,10 @@ These go after `newritual` or `selectritual`. To cap a summoning string's dice a
 !!! info "More in the game's manual"
     The game's ritual commands are in Illwinter's official modding manual, under ["Ritual Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=33).
 
-### randomequip { #randomequip .command data-toc-label="randomequip" data-added="2.7" }
+### randomequip { #randomequip .command data-toc-label="randomequip" data-added="2.7" data-where="ritual" }
+
+**Declared in:** [Ritual](where-commands-work.md#ritual) only
+{: .declared-in }
 
 Gives the caster one item, picked at random from the ritual's `addstring "|<item>"` lines, like the game's Enter Soul Contract.
 
@@ -35,7 +38,10 @@ Gives the caster one item, picked at random from the ritual's `addstring "|<item
 !!! warning "Put the `|` lines first"
     If another `addstring` line comes before them, the ritual gives no item.
 
-### randartifact [group] { #randartifact .command data-toc-label="randartifact" data-added="2.7" }
+### randartifact [group] { #randartifact .command data-toc-label="randartifact" data-added="2.7" data-where="ritual" }
+
+**Declared in:** [Ritual](where-commands-work.md#ritual) only
+{: .declared-in }
 
 Gives the caster a random magic item, like the game's Create Artifact.
 
@@ -69,7 +75,10 @@ Gives the caster a random magic item, like the game's Create Artifact.
     randartifact fire
     ```
 
-### castermaxcast <value> { #castermaxcast .command data-toc-label="castermaxcast" data-added="3.4" }
+### castermaxcast <value> { #castermaxcast .command data-toc-label="castermaxcast" data-added="3.4" data-where="ritual" }
+
+**Declared in:** [Ritual](where-commands-work.md#ritual) only
+{: .declared-in }
 
 Ritual cannot be cast more than this number of times per commander. Unlike `forgetcurrit`, the commander keeps the ritual greyed out, and a mastery ritual that teaches it again doesn't reset his count.
 
@@ -87,7 +96,10 @@ Ritual cannot be cast more than this number of times per commander. Unlike `forg
     castermaxcast 1
     ```
 
-### randitemloc <item> <span class="new-badge">New</span> { #randitemloc .command data-toc-label="randitemloc" data-added="3.9" }
+### randitemloc <item> <span class="new-badge">New</span> { #randitemloc .command data-toc-label="randitemloc" data-added="3.9" data-where="ritual" }
+
+**Declared in:** [Ritual](where-commands-work.md#ritual) only
+{: .declared-in }
 
 Like `randterrloc`, but sets loc to a random square on active plane where this magic item is, lying on the ground or carried by a commander of an enemy player. Ritual fails when no such item is there. Windows only (for now).
 
@@ -135,7 +147,10 @@ Like `randterrloc`, but sets loc to a random square on active plane where this m
     scryloc 5
     ```
 
-### randnewitemloc <item> <span class="new-badge">New</span> { #randnewitemloc .command data-toc-label="randnewitemloc" data-added="3.9" }
+### randnewitemloc <item> <span class="new-badge">New</span> { #randnewitemloc .command data-toc-label="randnewitemloc" data-added="3.9" data-where="ritual" }
+
+**Declared in:** [Ritual](where-commands-work.md#ritual) only
+{: .declared-in }
 
 Like [`randitemloc`](#randitemloc), but tries to find a square the caster's player cannot see first.
 
@@ -155,7 +170,10 @@ Like [`randitemloc`](#randitemloc), but tries to find a square the caster's play
     scryloc 5
     ```
 
-### ritualmenu "<name>" <span class="new-badge">New</span> { #ritualmenu .command data-toc-label="ritualmenu" data-added="3.8" }
+### ritualmenu "<name>" <span class="new-badge">New</span> { #ritualmenu .command data-toc-label="ritualmenu" data-added="3.8" data-where="ritual" }
+
+**Declared in:** [Ritual](where-commands-work.md#ritual) only
+{: .declared-in }
 
 Puts the ritual in a menu, which the ritual screen shows as one line, `<name> ▸`. A click on the line opens the menu's rituals, each cast as if picked from the list.
 
@@ -190,6 +208,34 @@ When the commander knows only one of the menu's rituals, the ritual screen lists
     | `air` | 4 | Air themed |
     | `earth` | 8 | Earth themed |
     | `books` | 16 | Books & scrolls |
+
+## Other commands for rituals { #other-commands }
+
+Commands from other pages that work after `newritual` or `selectritual`.
+
+<!-- vale Microsoft.Negative = NO -->
+
+| Command | Page | In a ritual |
+| --- | --- | --- |
+| [`planereq`](planes.md#planereq) | Planes | Takes a plane's name in double quotes where vanilla takes its number. Put the line in the .c5se or on a #!@ line. |
+| [`noplanereq`](planes.md#planereq), [`setplane`](planes.md#planereq), [`planeloc`](planes.md#planereq), [`planeswap`](planes.md#planereq), [`aionlyplane`](planes.md#planereq) | Planes | Takes the plane's name where vanilla takes its number. |
+| [`setplayer`](factions.md#names), [`failplayer`](factions.md#names), [`promplayer`](factions.md#names) | Factions | Takes the faction's name where vanilla takes the player number. |
+| [`newspell1`](spell-paths.md#spellweapon), [`newspell2`](spell-paths.md#spellweapon), [`newspell3`](spell-paths.md#spellweapon) | Spell Paths | Takes the path's name where vanilla takes its number. |
+| [`raisecorpses`](corpses.md#raisecorpses) | Corpses | Like raisedead, but turns the corpses on the caster's square into this monster. A number after the name sets the max. |
+| [`raisedead`](corpses.md#raisedead), [`raiseanimals`](corpses.md#raisedead) | Corpses | With a type, Raise Dead will only use corpses of this type; same for raiseanimals. A number after the type sets the max. |
+| [`farraisedead`](corpses.md#farraisedead) | Corpses | Like raisedead, but at the ritual's target location, as farsummon is to summoning. A number after the type sets the max. |
+| [`farraiseanimals`](corpses.md#farraiseanimals) | Corpses | Like raiseanimals, but at the ritual's target location, as farraisedead. A number after the type sets the max. |
+| [`farraisecorpses`](corpses.md#farraisecorpses) | Corpses | Like raisecorpses, but at the ritual's target location, as farraisedead. A number after the name sets the max. |
+| [`maxraise`](corpses.md#maxraise) | Corpses | Ritual cannot create more than this number of units in one cast, from all its raisedead, raiseanimals and raisecorpses commands together, far forms included. |
+| [`needcorpses`](corpses.md#needcorpses) | Corpses | Ritual cannot be cast unless the caster's square has a corpse its raisedead, raiseanimals or raisecorpses commands can use. |
+| [`excludecorpses`](corpses.md#excludecorpses) | Corpses | raisedead, raiseanimals, raisecorpses and their far forms in this ritual will not use corpses of this type, except a raisecorpses naming it. |
+| [`putcorpses`](corpses.md#putcorpses) | Corpses | Creates corpses of the given type on the ritual's target square. |
+| [`afftarg "<name>"`](afflictions.md#by-string) | Afflictions | Gives the affliction to the target unit. |
+| [`cureoneaff "<name>" <chance>`](afflictions.md#by-string) | Afflictions | Has this chance of curing it on the target unit, 0 to 100. |
+| [`noexplode`](noexplode.md#noexplode) | Exploding Dice | Caps the dice in the `addstring` above it, for `summoning` and `farsummon`. |
+| [`gainrit`](monster-names.md#gainrit) | Monsters and Rituals by Name | Takes a ritual's name in double quotes where vanilla takes an offset. The ritual must exist before this line. |
+
+<!-- vale Microsoft.Negative = YES -->
 
 ### Example rituals { #example }
 

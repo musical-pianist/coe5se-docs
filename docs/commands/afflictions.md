@@ -10,7 +10,10 @@ Add afflictions to your mod, like the game's Diseased or Chest Wound. A unit's a
 !!! info "More in the game's manual"
     Vanilla affliction commands are in Illwinter's official modding manual, under ["Events"](https://www.illwinter.com/coe5/coe5modding.pdf#page=38) and ["Ritual Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=33).
 
-### newaffliction "&lt;name&gt;" <span class="new-badge">New</span> { #newaffliction .command data-toc-label="newaffliction" data-added="3.6" }
+### newaffliction "&lt;name&gt;" <span class="new-badge">New</span> { #newaffliction .command data-toc-label="newaffliction" data-added="3.6" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
 
 Creates an affliction. Its `descr` (the text the player reads by clicking it on the unit stats screen), `icon`, and `battleaff` follow it, then `end`.
 
@@ -36,7 +39,10 @@ A Lua script gives it its effect with `coe5.afflictionEffect` ([`coe5_calls.lua`
     end
     ```
 
-### battleaff <span class="new-badge">New</span> { #battleaff .command data-toc-label="battleaff" data-added="3.6" }
+### battleaff <span class="new-badge">New</span> { #battleaff .command data-toc-label="battleaff" data-added="3.6" data-where="affliction" }
+
+**Declared in:** [Affliction](where-commands-work.md#affliction) only
+{: .declared-in }
 
 Makes the affliction a battle affliction: `regeneration`, `fastheal`, the Elixir of Health and vanilla's other cures also heal it, after the unit's vanilla battle afflictions. A unit's vanilla `affres`, its chance of not receiving a battle affliction, also applies to it. Without `battleaff`, only `cureoneaff` with the affliction's name or a Lua script cures it.
 
@@ -52,7 +58,10 @@ Makes the affliction a battle affliction: `regeneration`, `fastheal`, the Elixir
     battleaff
     ```
 
-### icon &lt;nbr&gt; | "./&lt;file&gt;" <span class="new-badge">New</span> { #icon .command data-toc-label="icon" data-added="3.10" }
+### icon &lt;nbr&gt; | "./&lt;file&gt;" <span class="new-badge">New</span> { #icon .command data-toc-label="icon" data-added="3.10" data-where="affliction anywhere" }
+
+**Declared in:** [Affliction](where-commands-work.md#affliction), [Anywhere](where-commands-work.md#anywhere) (vanilla command)
+{: .declared-in }
 
 Sets the affliction's icon on the unit stats screen, inside a `newaffliction` block. Without `icon`, the affliction uses the Diseased icon.
 

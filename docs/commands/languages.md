@@ -206,7 +206,10 @@ Missing: "Once per game. Dunedain Rangers or Rohirrim Riders join Gandalf." (Ist
 
 ## The commands { #commands }
 
-### language "&lt;tag&gt;" ["&lt;name&gt;"] <span class="new-badge">New</span> { #language .command data-toc-label="language" data-added="3.6" }
+### language "&lt;tag&gt;" ["&lt;name&gt;"] <span class="new-badge">New</span> { #language .command data-toc-label="language" data-added="3.6" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
 
 Opens a block of translation lines for one language, ending at the next `language` line or the end of the file. Lines apply whenever a player selects that language in Mod Settings. A content-free translation mod with only one language tag (note that `pt` and `pt-BR` count as two) applies under **Default** as well.
 
@@ -229,7 +232,10 @@ Only lines listed in [What a block holds](#block) are valid inside a language bl
     translation "Hobbit Archer" "Hobbit-Bogenschütze"
     ```
 
-### fallbackfont "&lt;file&gt;" ["&lt;tag&gt;"] <span class="new-badge">New</span> { #fallbackfont .command data-toc-label="fallbackfont" data-added="3.6" }
+### fallbackfont "&lt;file&gt;" ["&lt;tag&gt;"] <span class="new-badge">New</span> { #fallbackfont .command data-toc-label="fallbackfont" data-added="3.6" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
 
 Adds a fallback font for characters the vanilla fonts lack, such as Chinese, Japanese, Korean, Thai, or emoji. Declare in your `.c5se`, an included file, or on a `#!@` line in your `.c5m`. Unlike vanilla `fontfile`, it leaves all vanilla fonts intact. Inside a `language` block, it applies only to that language.
 

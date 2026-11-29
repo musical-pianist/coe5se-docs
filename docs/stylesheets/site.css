@@ -415,3 +415,85 @@
 .md-typeset .mod-explorer__file--nested {
   padding-left: 2.4rem;
 }
+
+/* An entry's "Declared in" line, its first line, close under its heading (scripts/gen_docs_commands.py in the
+   CoE5SE sources writes it from the heading's where=). */
+.md-typeset h3 + p.declared-in {
+  margin-top: 0.3em;
+}
+
+.md-typeset p.declared-in {
+  margin-bottom: 0.6em;
+}
+
+/* An entry's lines per place: the places in a column down the left, each one's line beside it, so a reader
+   finds "Magic item" at the same edge on every entry. One column in a narrow window. */
+.md-typeset .places {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3em 1em;
+  margin: 0.6em 0 1em;
+  padding-left: 0.8em;
+  border-left: 0.1rem solid var(--coe5se-rule);
+}
+
+.md-typeset .places > p {
+  margin: 0;
+}
+
+@media screen and (max-width: 30em) {
+  .md-typeset .places {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .md-typeset .places > p:nth-child(even) {
+    margin-bottom: 0.5em;
+  }
+}
+
+/* Where Commands Work: the row of place buttons over the list (javascripts/where_commands.js). They are
+   square and grey, apart from the page's links, and the pressed one is filled. */
+.md-typeset .where-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em;
+  margin: 1em 0 0.6em;
+}
+
+.md-typeset .where-filter__label {
+  margin-right: 0.2em;
+  font-weight: 700;
+}
+
+.md-typeset .where-filter button {
+  padding: 0.1em 0.7em;
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 0.15rem;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.85em;
+  cursor: pointer;
+}
+
+.md-typeset .where-filter button:hover {
+  border-color: var(--md-accent-fg-color);
+}
+
+.md-typeset .where-filter button[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--md-default-fg-color);
+  color: var(--md-default-bg-color);
+  font-weight: 700;
+}
+
+.md-typeset .where-filter button:focus-visible {
+  outline: 0.1rem solid var(--md-accent-fg-color);
+  outline-offset: 0.1rem;
+}
+
+.md-typeset .where-filter + * tr[hidden] {
+  display: none;
+}

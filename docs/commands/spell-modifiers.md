@@ -4,7 +4,10 @@
 
 Give your spells the limits and effects vanilla spells have: a slow cast, no casting at sea, Burn Forest for whoever knows it. Each modifier goes on a separate line in a [spell](spells.md). Spells that make the army of whoever knows them heal faster are on [Army Healing](army-healing.md).
 
-### slowcast { #slowcast .command data-toc-label="slowcast" data-added="1.2" }
+### slowcast { #slowcast .command data-toc-label="slowcast" data-added="1.2" data-where="spell" }
+
+**Declared in:** [Spell](where-commands-work.md#spell) only
+{: .declared-in }
 
 Makes the spell take 2 combat rounds to cast.
 
@@ -20,7 +23,10 @@ Makes the spell take 2 combat rounds to cast.
     slowcast
     ```
 
-### notsea { #notsea .command data-toc-label="notsea" data-added="1.2" }
+### notsea { #notsea .command data-toc-label="notsea" data-added="1.2" data-where="spell" }
+
+**Declared in:** [Spell](where-commands-work.md#spell) only
+{: .declared-in }
 
 Stops units casting the spell at sea.
 
@@ -36,7 +42,10 @@ Stops units casting the spell at sea.
     notsea
     ```
 
-### notunderground { #notunderground .command data-toc-label="notunderground" data-added="1.2" }
+### notunderground { #notunderground .command data-toc-label="notunderground" data-added="1.2" data-where="spell" }
+
+**Declared in:** [Spell](where-commands-work.md#spell) only
+{: .declared-in }
 
 Stops units casting the spell underground.
 
@@ -52,7 +61,10 @@ Stops units casting the spell underground.
     notunderground
     ```
 
-### prioritylearn { #prioritylearn .command data-toc-label="prioritylearn" data-added="1.2" }
+### prioritylearn { #prioritylearn .command data-toc-label="prioritylearn" data-added="1.2" data-where="spell" }
+
+**Declared in:** [Spell](where-commands-work.md#spell) only
+{: .declared-in }
 
 Makes a unit that starts with spells learn this one before the others of its path and level.
 
@@ -68,7 +80,10 @@ Makes a unit that starts with spells learn this one before the others of its pat
     prioritylearn
     ```
 
-### burnforest { #burnforest .command data-toc-label="burnforest" data-added="1.2" }
+### burnforest { #burnforest .command data-toc-label="burnforest" data-added="1.2" data-where="spell monster item" }
+
+**Declared in:** [Spell](where-commands-work.md#spell), [Monster](where-commands-work.md#monster) (vanilla command), [Magic item](where-commands-work.md#magic-item) (vanilla command)
+{: .declared-in }
 
 Gives the caster Burn Forest while it knows the spell. Inside a spell only; elsewhere `burnforest` is the game's monster ability.
 

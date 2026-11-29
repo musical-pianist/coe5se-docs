@@ -38,7 +38,8 @@ def hover_text(word):
     if not entry:
         return None
     doc = entry.get("doc") or next((d.get("doc", "") for d in entry.get("docs", [])), "")
-    return f"{entry.get('signature', word)}\n{doc}".strip()
+    declared = f"\nDeclared in: {entry['declaredIn']}" if entry.get("declaredIn") else ""   # the places it works, as its entry opens
+    return f"{entry.get('signature', word)}\n{doc}{declared}".strip()
 
 
 def title_attribute(text):

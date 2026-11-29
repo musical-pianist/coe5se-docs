@@ -25,7 +25,10 @@ Adding a setting takes two steps: declare it so it appears on your mod's Mod Set
 
 Declare settings in your `.c5se`, or on `#!@` lines in your `.c5m`. Each setting block needs `newsetting`, one type ([`onoff`](#onoff), [`choice`](#choice), or [`key`](#key)), a `default`, and a `label`, in any order. See [Limits](limits.md#mod-settings) for text length and option caps.
 
-### newsetting &lt;name&gt; { #newsetting .command data-toc-label="newsetting" data-added="2.0" }
+### newsetting &lt;name&gt; { #newsetting .command data-toc-label="newsetting" data-added="2.0" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
 
 Declares a new setting.
 
@@ -43,7 +46,10 @@ Declares a new setting.
     newsetting eye_awakens
     ```
 
-### onoff { #onoff .command data-toc-label="onoff" data-added="2.0" }
+### onoff { #onoff .command data-toc-label="onoff" data-added="2.0" data-where="setting" }
+
+**Declared in:** [Setting](where-commands-work.md#setting) only
+{: .declared-in }
 
 Makes the setting an on/off checkbox. Events with `+setting <name>` run only while checked, and Lua reads `true` or `false`.
 
@@ -59,7 +65,10 @@ Makes the setting an on/off checkbox. Events with `+setting <name>` run only whi
     onoff
     ```
 
-### choice { #choice .command data-toc-label="choice" data-added="2.0" }
+### choice { #choice .command data-toc-label="choice" data-added="2.0" data-where="setting" }
+
+**Declared in:** [Setting](where-commands-work.md#setting) only
+{: .declared-in }
 
 Makes the setting a list of 2 to 8 radio options where the player picks one. Events with `+setting <name> <option>` run only while that option is selected, and Lua reads the option's number.
 
@@ -75,7 +84,10 @@ Makes the setting a list of 2 to 8 radio options where the player picks one. Eve
     choice
     ```
 
-### key { #key .command data-toc-label="key" data-added="2.0" }
+### key { #key .command data-toc-label="key" data-added="2.0" data-where="setting" }
+
+**Declared in:** [Setting](where-commands-work.md#setting) only
+{: .declared-in }
 
 Makes the setting a hotkey that players can bind to a keyboard key. Your Lua script reads the bound key with `coe5.setting` and assigns its action (for example, rebinding a game shortcut with `coe5.rebindKey`).
 
@@ -93,7 +105,10 @@ Makes the setting a hotkey that players can bind to a keyboard key. Your Lua scr
 
 ## Setting options and behavior
 
-### default &lt;value&gt; { #default .command data-toc-label="default" data-added="2.0" }
+### default &lt;value&gt; { #default .command data-toc-label="default" data-added="2.0" data-where="setting" }
+
+**Declared in:** [Setting](where-commands-work.md#setting) only
+{: .declared-in }
 
 Sets the setting's default value.
 
@@ -133,7 +148,10 @@ Sets the setting's default value.
     default "p"
     ```
 
-### label "&lt;text&gt;" { #label .command data-toc-label="label" data-added="2.0" }
+### label "&lt;text&gt;" { #label .command data-toc-label="label" data-added="2.0" data-where="setting" }
+
+**Declared in:** [Setting](where-commands-work.md#setting) only
+{: .declared-in }
 
 Sets the setting's display text on the page, or the sub-page's name after `newsettingpage`.
 
@@ -149,7 +167,10 @@ Sets the setting's display text on the page, or the sub-page's name after `newse
     label "The Eye of Sauron awakens"
     ```
 
-### option &lt;number&gt; "&lt;text&gt;" { #option .command data-toc-label="option" data-added="2.0" }
+### option &lt;number&gt; "&lt;text&gt;" { #option .command data-toc-label="option" data-added="2.0" data-where="setting" }
+
+**Declared in:** [Setting](where-commands-work.md#setting) only
+{: .declared-in }
 
 Adds an option to a `choice` setting.
 
@@ -168,7 +189,10 @@ Adds an option to a `choice` setting.
     option 1 "On turn 100"
     ```
 
-### optiontip &lt;number&gt; "&lt;text&gt;" { #optiontip .command data-toc-label="optiontip" data-added="2.0" }
+### optiontip &lt;number&gt; "&lt;text&gt;" { #optiontip .command data-toc-label="optiontip" data-added="2.0" data-where="setting" }
+
+**Declared in:** [Setting](where-commands-work.md#setting) only
+{: .declared-in }
 
 Sets the hover tooltip for one option in a `choice` setting.
 
@@ -186,7 +210,10 @@ Sets the hover tooltip for one option in a `choice` setting.
     optiontip 2 "A short game: Mordor marches early."
     ```
 
-### tip "&lt;text&gt;" { #tip .command data-toc-label="tip" data-added="2.0" }
+### tip "&lt;text&gt;" { #tip .command data-toc-label="tip" data-added="2.0" data-where="setting" }
+
+**Declared in:** [Setting](where-commands-work.md#setting) only
+{: .declared-in }
 
 Sets the hover tooltip for an `onoff` or `key` setting. For `choice` settings, use [`optiontip`](#optiontip) on each option instead.
 
@@ -202,7 +229,10 @@ Sets the hover tooltip for an `onoff` or `key` setting. For `choice` settings, u
     tip "Every turn of spring, every player gains 5 fire."
     ```
 
-### restart { #restart .command data-toc-label="restart" data-added="2.0" }
+### restart { #restart .command data-toc-label="restart" data-added="2.0" data-where="setting" }
+
+**Declared in:** [Setting](where-commands-work.md#setting) only
+{: .declared-in }
 
 Prompts the player to restart CoE5 when they leave your settings page after changing this setting. Use this for settings read only once at launch.
 
@@ -218,7 +248,10 @@ Prompts the player to restart CoE5 when they leave your settings page after chan
     restart
     ```
 
-### group "&lt;word&gt;" { #group .command data-toc-label="group" data-added="2.0" }
+### group "&lt;word&gt;" { #group .command data-toc-label="group" data-added="2.0" data-where="setting" }
+
+**Declared in:** [Setting](where-commands-work.md#setting) only
+{: .declared-in }
 
 Prevents `key` settings in the same group from sharing a key. If a player binds a key already held by another setting in the group, CoE5SE asks whether to reassign it (or shows a reserved notice if the holder is `fixed`).
 
@@ -234,7 +267,10 @@ Prevents `key` settings in the same group from sharing a key. If a player binds 
     group "ring"
     ```
 
-### fixed { #fixed .command data-toc-label="fixed" data-added="2.0" }
+### fixed { #fixed .command data-toc-label="fixed" data-added="2.0" data-where="setting" }
+
+**Declared in:** [Setting](where-commands-work.md#setting) only
+{: .declared-in }
 
 Locks a `key` setting to its default so players cannot rebind it, while still reserving that key within its `group`.
 
@@ -252,7 +288,10 @@ Locks a `key` setting to its default so players cannot rebind it, while still re
 
 ## Layout and grouping
 
-### parent &lt;name&gt; { #parent .command data-toc-label="parent" data-added="3.4" }
+### parent &lt;name&gt; { #parent .command data-toc-label="parent" data-added="3.4" data-where="setting" }
+
+**Declared in:** [Setting](where-commands-work.md#setting) only
+{: .declared-in }
 
 Nests an `onoff` or `key` setting under an `onoff` setting in your mod. Use it when you have multiple options you want attached to a single on/off, like a switch for endgame scenarios with each scenario under it. While the parent is off, child settings appear greyed out and read as off (or no key for a `key` setting). Players' saved picks return when the parent is turned back on.
 
@@ -274,7 +313,10 @@ Nests an `onoff` or `key` setting under an `onoff` setting in your mod. Use it w
 
 ![Endgame scenarios off: the six scenarios greyed out](../assets/mod-settings-parent-off.png)
 
-### newsettingheader "&lt;title&gt;" { #newsettingheader .command data-toc-label="newsettingheader" data-added="2.0" }
+### newsettingheader "&lt;title&gt;" { #newsettingheader .command data-toc-label="newsettingheader" data-added="2.0" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
 
 Groups the `onoff` and `key` settings below it inside a titled box, up to the next `newsettingheader`, `choice`, or `newsettingpage`. Follow it with an `onoff` or `key` setting that has no `parent`.
 
@@ -290,7 +332,10 @@ Groups the `onoff` and `key` settings below it inside a titled box, up to the ne
     newsettingheader "Sorcery and Speed"
     ```
 
-### newsettingpage &lt;name&gt; { #newsettingpage .command data-toc-label="newsettingpage" data-added="2.0" }
+### newsettingpage &lt;name&gt; { #newsettingpage .command data-toc-label="newsettingpage" data-added="2.0" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
 
 Places the settings below it on a sub-page, up to the next `newsettingpage` or the end of the file. Pair with a `label` for the button text. Sub-pages do not nest.
 
@@ -526,7 +571,10 @@ Places the settings below it on a sub-page, up to the next `newsettingpage` or t
 
 Events read a setting with [`+setting`](#setting), with no Lua required. Lua scripts read settings with `coe5.setting("<name>")`. In LAN games, [content mods](../lua/lan-games.md#content-mods) use the host's picks (so `+setting` and `-setting` evaluate on the host), while [personal mods](../lua/lan-games.md#personal-mods) use each player's picks.
 
-### +setting &lt;name&gt; [index] { #setting .command data-toc-label="+setting" data-added="1.0" }
+### +setting &lt;name&gt; [index] { #setting .command data-toc-label="+setting" data-added="1.0" data-where="event" }
+
+**Declared in:** [Event](where-commands-work.md#event) only
+{: .declared-in }
 
 Requires the setting to be enabled (or bound to a key, for a `key` setting) for the event to run. `-setting` checks the opposite. Declare inside an event in your `.c5se` or `.c5m`. Naming an undeclared setting fails the event.
 

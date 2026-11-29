@@ -5,6 +5,8 @@
 Mod commands CoE5SE adds to `.c5m` and `.c5se` files, plus vanilla commands CoE5SE extends to accept names by string or extra options. See [The .c5m and the .c5se](../index.md#files) for file syntax and layouts.
 {: #where }
 
+Each command's entry opens with a **Declared in** line showing where it works (for example, Magic item means after `newitem` or `selectitem`). [Where Commands Work](where-commands-work.md) lists the commands by place.
+
 ### Pages { #pages }
 
 | Section | Page | Covers |
@@ -29,11 +31,12 @@ Mod commands CoE5SE adds to `.c5m` and `.c5se` files, plus vanilla commands CoE5
 | Ritual Modding | [Ritual Effects](ritual-effects.md) | Additional ritual effects not supported by vanilla CoE5, plus custom ritual menus |
 | Spell Modding | [Spells](spells.md) | Defining custom combat spells with paths, levels, and weapons |
 | | [Spell Modifiers](spell-modifiers.md) | Spell limits and passive effects such as slow cast, no sea casting, or Burn Forest |
-| | [Army Healing](army-healing.md) | Spells that increase between-turn healing for the caster's army |
 | | [Spell Paths](spell-paths.md) | Adding custom magic paths and referencing paths by string |
 | Event Modding | [Event Logic](events.md) | Branching `if`/`elseif`/`else` and `or` trigger logic for events |
-| Across Sections | [Corpses](corpses.md) | Assigning corpse types, defining custom corpse types, and targeting them in rituals and events |
+| Across Sections | [Army Healing](army-healing.md) | Spells, monsters and magic items that increase between-turn healing for their army |
+| | [Corpses](corpses.md) | Assigning corpse types, defining custom corpse types, and targeting them in rituals and events |
 | | [Afflictions](afflictions.md) | Defining custom afflictions and wiring them into monsters, rituals, events, and Lua |
 | | [Exploding Dice](noexplode.md) | Capping damage and summoning dice so they do not explode on max rolls |
 | | [Monsters and Rituals by Name](monster-names.md) | Referencing monsters and rituals by string where vanilla expects a number |
-| Reference | [Limits](limits.md) | Every table slot, count, and text length cap in CoE5SE |
+| Reference | [Where Commands Work](where-commands-work.md) | CoE5SE and extended vanilla commands, listed by where each is declared |
+| | [Limits](limits.md) | Every table slot, count, and text length cap in CoE5SE |
