@@ -7,7 +7,7 @@ status: new
 
 Control which corpse type a monster leaves when it dies, define custom corpse types, and target specific corpses in rituals and events.
 
-Every corpse has a [type](#corpse-kinds), either one of the eight vanilla types (lowercase, case-sensitive) or a custom type declared by a mod. Most commands on this page accept a single type, and several also accept a group (`humanoid`, `animal`, or `all`). For extended vanilla commands (`raisedead`, `raiseanimals`, `+mincorpses`, `-mincorpses`, `removecorpses`, and whole-number `putcorpses`), omitting the type keeps vanilla behavior.
+Every corpse has a [type](#corpse-kinds), either one of the eight vanilla types (lowercase, case-sensitive) or a custom type declared by a mod. Most commands on this page accept a single type, and several also accept a group (`humanoid`, `animal`, or `all`). For extended vanilla commands (`raisedead`, `raiseanimals`, `+mincorpses`, `-mincorpses`, `removecorpses`, and whole-number `putcorpses`), omitting the type keeps vanilla behavior, and so does a word that isn't a type, like `raisedead Giant`.
 
 !!! info "More in the CoE5 manual"
     Vanilla corpse commands are documented under ["Ritual Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=33) and ["Events"](https://www.illwinter.com/coe5/coe5modding.pdf#page=38).

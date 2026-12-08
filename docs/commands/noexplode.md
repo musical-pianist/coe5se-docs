@@ -2,7 +2,7 @@
 
 # Exploding Dice
 
-Cap a die at its highest roll, on any weapon your monsters, items and spells use, and on the dice of any summoning ritual. A vanilla die that lands on its highest face rolls again and adds the new roll. With `noexplode`, a die stops there, so `1d6` gives 1 to 6.
+Cap a die at its highest roll, on any weapon your monsters, items and spells use, and on the dice of any summoning ritual. A vanilla die that lands on its highest face rolls again and adds the new roll. With `noexplode`, a die stops there, so `1d6` gives 1 to 6. In a summoning string, vanilla counts a plain `XdY` as 1 plus the dice, so a capped `3d2` summons 4 to 7.
 
 ### noexplode [parts | start | end] { #noexplode .command data-toc-label="noexplode" data-added="2.8" data-where="weapon ritual anywhere" }
 
@@ -30,7 +30,7 @@ Caps the dice in the `addstring` above it, for `summoning` and `farsummon`.
 <!-- vale CoE5SE.Reports = NO -->
 - **parts:** Parts of the string above, by number, counted from 1 at each ` & `. Name more than one with spaces: `noexplode 1 3`. With no number, no die in the string explodes. A part needs dice (`2d6*Wight` has them, `c*Mound King` doesn't). A part without dice, or a number past the last part, makes the line change nothing (logged in `coe5mod.log`).
 <!-- vale CoE5SE.Reports = YES -->
-- **start**, **end:** `noexplode start` covers every weapon and every `addstring` down to the `noexplode end` line. It skips the weapon whose block it sits in, so put it above the first `newweapon` or `selectweapon` it's for. Without an `end`, it runs to the end of your mod's files. Inside a range, `clearwspec` doesn't last, as the next line puts `noexplode` back. To leave a weapon out, put `noexplode end` above its block and `noexplode start` inside it.
+- **start**, **end:** `noexplode start` covers every weapon and every `addstring` down to the `noexplode end` line. It skips the weapon whose block it sits in, so put it above the first `newweapon` or `selectweapon` it's for. Without an `end`, it runs to the end of your mod's files. Inside a range, `clearwspec` takes that weapon out of the range; a later `selectweapon` of the same weapon inside the range covers it again.
 
 === ".c5m"
 

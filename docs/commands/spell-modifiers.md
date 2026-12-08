@@ -9,7 +9,7 @@ Give your spells the limits and effects vanilla spells have: a slow cast, no cas
 **Declared in:** [Spell](where-commands-work.md#spell) only
 {: .declared-in }
 
-Makes the spell take 2 combat rounds to cast.
+Makes the spell slow to cast: the caster prepares it with one attack and casts it with the next.
 
 === ".c5m"
 

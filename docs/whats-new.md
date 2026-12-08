@@ -4,6 +4,12 @@
 
 The commands and pages each CoE5SE release added, newest first.
 
+## CoE5SE 3.11 { #v3-11 }
+
+- **[Monster Traits](commands/monster-traits.md)**: [`rangebonus`](commands/monster-traits.md#rangebonus), [`mirrorcloaking`](commands/monster-traits.md#mirrorcloaking), [`magictattoo`](commands/monster-traits.md#magictattoo), [`bringerofplenty`](commands/monster-traits.md#bringerofplenty), [`limitgem`](commands/monster-traits.md#limitgem), [`reformplane`](commands/monster-traits.md#reformplane), [`banishplane`](commands/monster-traits.md#banishplane)
+- **[Classes](commands/classes.md)**: [`nomercs`](commands/classes.md#nomercs), [`classhero`](commands/classes.md#classhero), [`clearclasshero`](commands/classes.md#clearclasshero)
+- **[Blessing Pools](commands/blessing-pools.md) (new page)**: [`newblesspool`](commands/blessing-pools.md#newblesspool), [`selectblesspool`](commands/blessing-pools.md#selectblesspool), [`addbless`](commands/blessing-pools.md#addbless), [`removebless`](commands/blessing-pools.md#removebless), [`clearblesspool`](commands/blessing-pools.md#clearblesspool), [`gainbless`](commands/blessing-pools.md#gainbless)
+
 ## CoE5SE 3.10 { #v3-10 }
 
 [Release notes on GitHub](https://github.com/musical-pianist/coe5se/releases/tag/CoE5SE-v3.10.0)

@@ -148,7 +148,7 @@ Commands from other pages that work after `newspell`.
 
 | Command | Page | In a spell |
 | --- | --- | --- |
-| [`slowcast`](spell-modifiers.md#slowcast) | Spell Modifiers | Makes the spell take 2 combat rounds to cast. |
+| [`slowcast`](spell-modifiers.md#slowcast) | Spell Modifiers | Makes the spell slow to cast: the caster prepares it with one attack and casts it with the next. |
 | [`notsea`](spell-modifiers.md#notsea) | Spell Modifiers | Stops units casting the spell at sea. |
 | [`notunderground`](spell-modifiers.md#notunderground) | Spell Modifiers | Stops units casting the spell underground. |
 | [`prioritylearn`](spell-modifiers.md#prioritylearn) | Spell Modifiers | A unit that starts with spells learns this one before the others of its path and level. |

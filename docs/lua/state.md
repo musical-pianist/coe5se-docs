@@ -7,7 +7,7 @@ How you store data in CoE5SE depends on whether it belongs to a single match or 
 
 ## Do not rely on Lua globals
 
-Lua globals and file-level locals are never written to save files. In single player, globals can also carry stale values from an earlier game when you load another save. Globals are wiped whenever CoE5SE rebuilds a script's state, such as on LAN start, join, or leave, LAN error restarts, mod toggles, or Rehearse LAN games.
+Lua globals and file-level locals are never written to save files. In single player, globals can also carry stale values from an earlier game when you load another save. Globals are wiped whenever CoE5SE rebuilds a script's state, such as on LAN start, join, leave, LAN error restarts, or mod toggles.
 
 ## Save-persisted state: `coe5.gameData` and `coe5.playerData`
 

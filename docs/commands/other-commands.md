@@ -45,7 +45,7 @@ LOTROverhaulMod/
 
 Included files support anything valid in a `.c5se`, including events, [Mod Settings](mod-settings.md), and [language blocks](languages.md#language). You can also declare `include` inside a `language` block, and the included file inherits that active block. Put included `.c5m` files in a subfolder, since CoE5 lists any `.c5m` beside your main `.c5m` as a separate mod. Inside an included `.c5m`, `#!@` lines work as normal CoE5SE lines. The game reads your mod top to bottom, inserting each included file where its `include` line appears. Edits take effect the next time CoE5 reloads mods (such as leaving the Mods screen or loading a game), with no restart.
 
-Keep every block (such as `newmonster` or an event) within a single file. Leaving an event open at the end of a file stops the game with `"Missing endevent"`. Include all subfolders when distributing your mod. In a LAN game, modifying your mod's `.c5m`, `.c5se`, or included files after the game starts ends the game.
+Keep every block (such as `newmonster` or an event) within a single file. Leaving an event open at the end of a file stops the game with `"Missing endevent"`. Include all subfolders when distributing your mod. In a LAN game, modifying a client's copy of your mod's `.c5m`, `.c5se`, or included files after the game starts ends the game for everyone. Edits on the host are not checked: changes to events take effect from the next turn, and other edits do not.
 
 Including a missing file or including the same file twice stops the game with a Mod Error. Placing `include` inside an event, inside an included file, or on a plain `.c5m` line without `#!@` does the same. Errors inside an included file report that file's path and line number.
 

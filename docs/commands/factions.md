@@ -136,7 +136,7 @@ Applies only when `factionhome` is a custom plane. Vanilla planes keep their van
 
 The faction places owned units on a plane at world generation, and owns each square it places them on.
 
-- **monster:** The monster to place, by string. Monsters with `water` spawn on water squares, and monsters with `noland` never spawn on land.
+- **monster:** The monster to place, by string. Monsters with `water` spawn on water squares, monsters with `noland` never spawn on land, and only monsters with both `flying` and `float` spawn on Sky terrain on the Sky plane.
 - **count:** Units per square, `1` to `1000` (doubled when Wilder is enabled).
 - **chance:** Percent chance (`1` to `100`) per free square. A square is free if it is passable, has no army, is unowned or owned by Independents, and has not already been claimed by an earlier faction, earlier `factionunits` line, or `factionpopulateterrain`.
 - **terrain:** A terrain number or group (`-1` or omitted for any terrain).
@@ -233,10 +233,10 @@ Sets when the faction is active. An active faction runs its citadel spawns and r
 **Declared in:** [Faction](where-commands-work.md#faction) only
 {: .declared-in }
 
-Sets where the faction spawns units from its `factionspawn` table.
+Sets where the faction spawns units from its `factionspawn` table. Without it, the faction uses its `factionlike` preset's site (`owncitadel` for `"Inferno"`, `monument` for `"Hades"`), or `none` otherwise.
 
-- **owncitadel:** Picks a random citadel on the home plane each turn and spawns there if this faction owns it and is active, like the Inferno.
-- **monument ["&lt;plane&gt;"]:** Spawns at the faction's monuments on the named plane (defaults to `"Elysium"`), like Hades.
+- **owncitadel:** Picks a random citadel on the home plane each turn and spawns there if this faction owns it and is active, like the Inferno. Needs a home plane (`factionhome`, or the `"Inferno"`, `"Hades"`, or `"Celestial"` preset) and `factionactive` other than `never`.
+- **monument ["&lt;plane&gt;"]:** Spawns at the faction's monuments on the named plane (defaults to `"Elysium"`), like Hades. Needs a monument (`factionmonument`, or the `"Hades"` preset).
 - **none:** Disables site spawns.
 
 === ".c5m"
@@ -279,11 +279,15 @@ Sets the monster consumed at spawn sites to fund `factionspawn` entries and gath
 
 Adds an entry to the faction's spawn table, checked on the faction's turn. At each site, only the first entry whose fuel, terrain, and chance checks pass will spawn, so list larger or higher-priority spawns first. The first `factionspawn` in a block replaces the cloned preset's spawn table.
 
+<!-- vale CoE5SE.Reports = NO -->
+A line that can never fire is dropped (logged in `coe5mod.log`): any line when the site is `none`, or a line at a site missing what [`factionspawnsite`](#factionspawnsite) needs.
+<!-- vale CoE5SE.Reports = YES -->
+
 - **min:** Minimum fuel units required at the site, `0` to `10000`.
 - **use:** Fuel units consumed when the spawn triggers, `0` to `min`.
 - **chance:** Percent chance to spawn, `1` to `100`.
 - **group:** Units to spawn, as a `sitepop` group string.
-- **magma, ice, or waste:** Optional terrain required within 2 squares of the site, like the Inferno's spawns. Applies to `owncitadel` sites only (never fires at `monument` sites).
+- **magma, ice, or waste:** Optional terrain required within 2 squares of the site, like the Inferno's spawns. Works at `owncitadel` sites only; at any other site the line is dropped.
 
 === ".c5m"
 
@@ -316,6 +320,7 @@ Adds an entry to the faction's spawn table, checked on the faction's turn. At ea
     List bigger spawns first; the first passing entry fires each turn:
 
     ```c5m
+    #!@factionhome "Mordor"
     #!@factionactive portals 1
     #!@factionspawnsite owncitadel
     #!@factionfuel "Sinner"
@@ -329,6 +334,7 @@ Adds an entry to the faction's spawn table, checked on the faction's turn. At ea
     List bigger spawns first; the first passing entry fires each turn:
 
     ```c5se
+    factionhome "Mordor"
     factionactive portals 1
     factionspawnsite owncitadel
     factionfuel "Sinner"

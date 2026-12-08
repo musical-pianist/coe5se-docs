@@ -195,7 +195,7 @@ invisible # (5)!
 1.  Stops vanilla CoE5 with a Mod Error if CoE5SE is not running: [`needs_script_extender`](mod-loading.md#needs-script-extender).
 2.  Declares a sprite pack above the terrain that uses it and loads every `.tga` and `.png` in `forest/` (exceeding the [sprite pack cap](limits.md#terrain-scatter) triggers a Mod Error). The pack ends automatically at the next command.
 3.  Defines a custom terrain in the mod range (`356` to `1999`). Use `593` in your plane, map file, or events to place it.
-4.  Adding `forest` and `burnable` lets rituals, chopping, and fire target terrain `593`. Add `#!@fullforest` right after `forest` if you also want Heart of the Forest claims, Call of the Wild spawns, and heat conversion to Savanna (see [Forest rules](terrain-scatter.md#forest-rules)). Omit them if you do not want the terrain burned or chopped.
+4.  Adding `forest` and `burnable` lets rituals, chopping, and fire target terrain `593`. Add `#!@fullforest` right after `forest` if you also want Heart of the Forest claims, Lord of the Wild spawns, and heat conversion to Savanna (see [Forest rules](terrain-scatter.md#forest-rules)). Omit them if you do not want the terrain burned or chopped.
 5.  Hides the terrain's flat `spr` sprite so only the blended ground and custom trees draw.
 6.  Scatters `"Fangorn Trees"` across each square of terrain `593`: `35` trees per square (vanilla Forest uses `40`), height `50`% of a square, sway `100`% (vanilla Forest sway), shade `50`% (50% to 100% brightness).
 7.  Change sway from `100` to `0` to make static trees or spires stand completely still in every season.

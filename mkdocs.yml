@@ -88,6 +88,7 @@ nav:
           - Making Trees: commands/making-trees.md
       - Ritual Modding:
           - Ritual Effects: commands/ritual-effects.md
+          - Blessing Pools: commands/blessing-pools.md
       - Spell Modding:
           - Spells: commands/spells.md
           - Spell Modifiers: commands/spell-modifiers.md

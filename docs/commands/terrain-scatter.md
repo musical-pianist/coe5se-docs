@@ -164,7 +164,7 @@ Lets the Heart of the Forest claim squares of this terrain the way it claims For
 **Declared in:** [Terrain](where-commands-work.md#terrain) only
 {: .declared-in }
 
-Lets Call of the Wild spawn its animals on squares of this terrain the way it does on Forest and Ancient Forest.
+Lets Lord of the Wild spawn its animals on squares of this terrain the way it does on Forest and Ancient Forest.
 
 === ".c5m"
 
@@ -185,7 +185,7 @@ Lets Call of the Wild spawn its animals on squares of this terrain the way it do
 **Declared in:** [Terrain](where-commands-work.md#terrain) only
 {: .declared-in }
 
-Turns squares of this terrain into the given terrain when their temperature is above 65 (above 100, the game's change to Desert runs instead), at (temperature - 65)% a month, as heat turns Forest into Savanna. On Plain, this runs before Plain's change to Savanna or Desert. When several mods give a terrain `hotconvert`, the mod latest in the load order decides.
+Turns squares of this terrain into the given terrain when their temperature is above 65, at (temperature - 65)% a turn, as heat turns Forest into Savanna. Above 100, the game first rolls (temperature - 100)% for its change to Desert, and `hotconvert` runs when that roll fails. On Plain, this runs before Plain's change to Savanna or Desert. When several mods give a terrain `hotconvert`, the mod latest in the load order decides.
 
 - **terrain nbr:** The terrain number heat turns the square into, as `destroyto` takes.
 

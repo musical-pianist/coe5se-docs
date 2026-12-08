@@ -248,7 +248,7 @@ Tints the weapon's flight `flylook`, including its smoke particles. With `flymod
 
 Turns victims killed by the weapon into this monster instead of a Soulless. Like vanilla `reanimate`, it skips undead, tiny, ethereal, and inanimate victims, and the victim still leaves a corpse. A `clearwspec` line below it removes custom `reanimate` rules.
 
-- **type:** Restricts this line to victims leaving a specific [corpse type](corpses.md) or group (optional, vanilla or custom in double quotes). Typed lines are checked in order before an untyped fallback, and victims that match no line become Soulless. A second untyped line replaces the first.
+- **type:** Restricts this line to victims leaving a specific [corpse type](corpses.md) or group (optional, vanilla or custom in double quotes). Typed lines are checked in order before an untyped fallback, and victims that match no line become Soulless. A second untyped line replaces the first. A word that isn't a type, like `Human`, makes the line a vanilla `reanimate`, and its monster is ignored.
 - **monster:** Target monster name in double quotes.
 
 === ".c5m"

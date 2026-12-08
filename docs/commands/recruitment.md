@@ -402,6 +402,8 @@ An unknown monster name adds nothing, and the commands after it change the offer
     addunitrec "Dwarf" 25 5 40 0 10
     recterr -81
     #!@towerrec
+    #!@nomercs
+    #!@classhero "Faramir" 2
 
     selectterr 38
     #!@addunitrec "Ranger of Ithilien" 100 5 50 0 5
@@ -436,6 +438,8 @@ An unknown monster name adds nothing, and the commands after it change the offer
     addunitrec "Dwarf" 25 5 40 0 10
     recterr -81
     towerrec
+    nomercs
+    classhero "Faramir" 2
 
     selectterr 38
     addunitrec "Ranger of Ithilien" 100 5 50 0 5

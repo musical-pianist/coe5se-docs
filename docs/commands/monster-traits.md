@@ -195,6 +195,194 @@ Marks the unit as hated as that kind, so friendly units on the same square with 
     hated 1
     ```
 
+## Vanilla abilities
+
+Abilities that vanilla monsters have but no vanilla command gives.
+
+### rangebonus &lt;value&gt; <span class="new-badge">New</span> { #rangebonus .command data-toc-label="rangebonus" data-added="3.11" data-where="monster item" }
+
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
+
+Increases the range of the unit's weapons and battle spells with range 2 or more, like the Silver Mirrors.
+
+- **value:** The extra range. A negative value shortens the range, and `0` removes it.
+
+=== ".c5m"
+
+    ```c5m
+    #!@rangebonus 2
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    rangebonus 2
+    ```
+
+### mirrorcloaking &lt;value&gt; <span class="new-badge">New</span> { #mirrorcloaking .command data-toc-label="mirrorcloaking" data-added="3.11" data-where="monster item" }
+
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
+
+Cloaks units on its square as Vanara to other players at the end of the owner's turn, like the Rakshasas. Each appears as a Vanara Soldier in the front rank or a Vanara Archer behind; its owner sees it as it is. A mod that renames or removes either Vanara leaves units uncloaked.
+
+- **value:** How many units it cloaks at most, itself included. Units larger than 1 square are never cloaked.
+
+=== ".c5m"
+
+    ```c5m
+    #!@mirrorcloaking 10
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    mirrorcloaking 10
+    ```
+
+### magictattoo <span class="new-badge">New</span> { #magictattoo .command data-toc-label="magictattoo" data-added="3.11" data-where="monster" }
+
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
+
+Like `darkbless 1`, but the unit stats screen shows Magic Tattoo, as on the Painted Amazons: the unit gets every tattoo its owner has designed and the owner's other blessings.
+
+<!-- vale CoE5SE.Reports = NO -->
+In an item block it does nothing (logged in `coe5mod.log`).
+<!-- vale CoE5SE.Reports = YES -->
+
+=== ".c5m"
+
+    On:
+
+    ```c5m
+    #!@magictattoo
+    ```
+
+    Or off, on a unit that has it:
+
+    ```c5m
+    selectmonster "Painted Jade Amazon"
+    #!@magictattoo 0
+    ```
+
+=== ".c5se"
+
+    On:
+
+    ```c5se
+    magictattoo
+    ```
+
+    Or off, on a unit that has it:
+
+    ```c5se
+    selectmonster "Painted Jade Amazon"
+    magictattoo 0
+    ```
+
+### bringerofplenty &lt;terrain nbr&gt; <span class="new-badge">New</span> { #bringerofplenty .command data-toc-label="bringerofplenty" data-added="3.11" data-where="monster item" }
+
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
+
+Brings a Blessing of Plenty, like the Cow of Plenty. At the start of its owner's turn, a unit on this terrain blesses its square, and the square's gold income goes up by one for good. A square with no gold income gets nothing.
+
+- **terrain nbr:** A terrain number, or a negative number from the Negative Terrain Numbers table in ["Monster Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=24), as in `growterr`. The Cow of Plenty has `-13`, farms and hoburg villages. `0` removes it.
+
+!!! warning
+    Use a terrain number or a group from the table. As with `growterr`, the game doesn't check the number when the mod loads. A number below `-1500` or above `1999` stops the game with `"bad treq"` at the start of the owner's turn.
+
+=== ".c5m"
+
+    ```c5m
+    #!@bringerofplenty -13
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    bringerofplenty -13
+    ```
+
+### limitgem &lt;value&gt; <span class="new-badge">New</span> { #limitgem .command data-toc-label="limitgem" data-added="3.11" data-where="monster item" }
+
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
+
+Increases the gems of the unit's square, like the Onyx Oracle, at most doubling what the square gives by itself. The bonuses of units on one square add up, as with `limitgold`.
+
+- **value:** Extra gems of each type per month, or `0` to remove it.
+
+=== ".c5m"
+
+    ```c5m
+    #!@limitgem 1
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    limitgem 1
+    ```
+
+### reformplane ["&lt;plane&gt;"] <span class="new-badge">New</span> { #reformplane .command data-toc-label="reformplane" data-added="3.11" data-where="monster item" }
+
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
+
+Like `homeplane`, but the unit returns to this plane under its owner's control, as the Renatus does. As with `homeplane`, if this plane is Elysium, the Sky or Agartha, a unit slain on any of the three stays dead.
+
+- **plane:** A plane by string (vanilla or [modded](planes.md)), or a vanilla plane's number from `0` to `9` (Plane Numbers in ["Monster Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=24)). Leave it out to use the plane of a `banishplane` in the same block, or Elysium when there is none.
+
+=== ".c5m"
+
+    ```c5m
+    #!@reformplane "Mordor"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    reformplane "Mordor"
+    ```
+
+### banishplane ["&lt;plane&gt;"] <span class="new-badge">New</span> { #banishplane .command data-toc-label="banishplane" data-added="3.11" data-where="monster item" }
+
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
+
+Sends an `undead` or `demonic` unit with `banishsurv` to this plane when banished, as the Tzitzimitl goes to Aztlan. The unit can't be banished while on this plane.
+
+- **plane:** A plane by string (vanilla or [modded](planes.md)), or a vanilla plane's number from `0` to `9` (Plane Numbers in ["Monster Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=24)). Leave it out to use the plane of a `reformplane` in the same block, or Elysium when there is none.
+
+=== ".c5m"
+
+    ```c5m
+    #!@banishplane "Mordor"
+    ```
+
+    Or one plane for both:
+
+    ```c5m
+    #!@reformplane "Mordor"
+    #!@banishplane
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    banishplane "Mordor"
+    ```
+
+    Or one plane for both:
+
+    ```c5se
+    reformplane "Mordor"
+    banishplane
+    ```
+
 ## Custom tags
 
 ### tag "&lt;name&gt;" { #tag .command data-toc-label="tag" data-added="2.12" data-where="monster item" }
@@ -454,10 +642,10 @@ Commands from other pages that work after `newmonster` or `selectmonster`.
 | [`growxp`](growth.md#growxp) | Growth | Makes the unit grow after this much XP since it last grew; with growtime or growkills, whichever comes first. 0 takes it off. |
 | [`growoffs`](growth.md#growoffs) | Growth | Adds a monster the unit may grow into, with this chance out of 100, weighted against the monster's other growoffs lines. |
 | [`transportland`](vehicles.md#transportland) | Vehicles | Makes the monster carry its army on land, as a ship at sea; vanilla transport sets its places. 0 takes it off. |
-| [`transportair`](vehicles.md#transportair) | Vehicles | Like transportland, in the Sky and over water; with transportland too, a flying monster takes its army over water and into the Sky. |
+| [`transportair`](vehicles.md#transportair) | Vehicles | Like transportland, in the Sky and over water. A flying monster takes its army into the Sky and back; with transportland, from land over water. |
 | [`transportmap`](vehicles.md#transportmap) | Vehicles | Gives the monster a deck in battle: this battle map's objects, which its army boards, as vanilla ships do at sea. |
 | [`transportheart`](vehicles.md#transportheart) | Vehicles | Names the deck's object the monster is lost with, as a ship sinks with its hull. Needs transportmap. |
-| [`transportterrain`](vehicles.md#transportterrain) | Vehicles | Lets the monster's owner recruit on its square as if it held a citadel of this terrain, once a month. |
+| [`transportterrain`](vehicles.md#transportterrain) | Vehicles | Lets the monster's owner recruit on its square as if it held a citadel of this terrain, once a turn. |
 | [`planeshape`](planes.md#planeshape) | Planes | Makes this monster turn into the named monster on that plane, as elysiumshape does on Elysium. |
 | [`wanderattack`](factions.md#names), [`revertowner`](factions.md#names) | Factions | Takes the faction's name where vanilla takes the player number. |
 | [`spellweapon`](spell-paths.md#spellweapon) | Spell Paths | Takes a path's name in double quotes where vanilla takes its number. Put the line in the .c5se or on a #!@ line. |
@@ -489,11 +677,39 @@ Commands from other pages that work after `newmonster` or `selectmonster`.
     copyspr "Giant Spider"
     #!@hated "snake beings"
 
+    newmonster "Galadhrim Archer"
+    copystats "Longbowman"
+    copyspr "Longbowman"
+    #!@rangebonus 1
+
+    newmonster "Woses Elder"
+    copystats "Druid"
+    copyspr "Druid"
+    #!@mirrorcloaking 6
+
+    newmonster "Shieldmaiden of Rohan"
+    copystats "Garnet Amazon"
+    copyspr "Garnet Amazon"
+    #!@magictattoo
+
+    newmonster "Hobbit Farmer"
+    copystats "Militia"
+    copyspr "Militia"
+    #!@small
+    #!@bringerofplenty -13
+
+    newmonster "Dwarf Prospector"
+    copystats "Dwarf Worker"
+    copyspr "Dwarf Worker"
+    #!@limitgem 1
+
     newmonster "Witch-king of Angmar"
     copystats "Ghost King"
     copyspr "Ghost King"
     #!@tag "Nazgul"
     #!@uniquegroup "Witch-king"
+    #!@reformplane "Mordor"
+    #!@banishplane
 
     newmonster "Witch-king on Fell Beast"
     copystats "Ghost King"
@@ -542,11 +758,39 @@ Commands from other pages that work after `newmonster` or `selectmonster`.
     copyspr "Giant Spider"
     hated "snake beings"
 
+    newmonster "Galadhrim Archer"
+    copystats "Longbowman"
+    copyspr "Longbowman"
+    rangebonus 1
+
+    newmonster "Woses Elder"
+    copystats "Druid"
+    copyspr "Druid"
+    mirrorcloaking 6
+
+    newmonster "Shieldmaiden of Rohan"
+    copystats "Garnet Amazon"
+    copyspr "Garnet Amazon"
+    magictattoo
+
+    newmonster "Hobbit Farmer"
+    copystats "Militia"
+    copyspr "Militia"
+    small
+    bringerofplenty -13
+
+    newmonster "Dwarf Prospector"
+    copystats "Dwarf Worker"
+    copyspr "Dwarf Worker"
+    limitgem 1
+
     newmonster "Witch-king of Angmar"
     copystats "Ghost King"
     copyspr "Ghost King"
     tag "Nazgul"
     uniquegroup "Witch-king"
+    reformplane "Mordor"
+    banishplane
 
     newmonster "Witch-king on Fell Beast"
     copystats "Ghost King"

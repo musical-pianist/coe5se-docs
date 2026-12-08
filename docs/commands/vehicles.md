@@ -8,7 +8,7 @@ needs_work: true
 
 Make a monster carry its army on land or through the air, as vanilla ships do at sea. Give it a deck to fight on in battle, and let its owner recruit wherever it stands.
 
-These go after `newmonster` or `selectmonster`, beside vanilla `transport`, which sets how many size 1 units the monster carries. Carrying an army and recruiting from a vehicle work for human players only (for now): AI players and independents move and recruit as in vanilla. `copystats` and `clearspec` affect these.
+These go after `newmonster` or `selectmonster`, beside vanilla `transport`, which sets how many size 1 units the monster carries. Carrying an army and recruiting from a vehicle work for human players only (for now): AI players and independent factions move and recruit as in vanilla. Decks work for AI players and independent factions too. `copystats` and `clearspec` affect these.
 
 !!! info "More in the CoE5 manual"
     Vanilla ships are in Illwinter's official modding manual, under ["Monster Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=14).
@@ -18,7 +18,7 @@ These go after `newmonster` or `selectmonster`, beside vanilla `transport`, whic
 **Declared in:** [Monster](where-commands-work.md#monster) only
 {: .declared-in }
 
-Makes the monster carry its army on land, as a ship does at sea. The army moves where the monster can and on its action points, as long as every unit carried is size 1 and they are no more than its `transport` value. Carried units start their next turn with full action points. Needs `transport`.
+Makes the monster carry its army on land, as a ship does at sea. The army moves where all of its carriers can, on the slowest carrier's action points. The units carried must each be size 1 and no more than the carriers' `transport` values added together. Carried units start their next turn with full action points. Needs `transport`.
 
 === ".c5m"
 
@@ -49,7 +49,9 @@ Makes the monster carry its army on land, as a ship does at sea. The army moves 
 **Declared in:** [Monster](where-commands-work.md#monster) only
 {: .declared-in }
 
-Like `transportland`, in the Sky and over water. With `transportland` too, a flying monster takes its army from land over water and into the Sky. Carried units stay in the Sky while a carrier that flies and floats lives. Without one they fall as in vanilla, and over water they drown at the month's end.
+Like `transportland`, in the Sky and over water. A flying monster takes its army into the Sky with Fly Upwards and back with Fly Downwards. With `transportland` too, it takes the army from land over water. An army the monster can't carry flies as in vanilla, leaving behind every unit that can't fly.
+
+At the end of the turn in the Sky, carried units gain flying if every carrier in the army flies, and floating if every carrier floats. With both they stay, and with one they come down alive. With neither they fall as in vanilla: every unit that can't fly or float dies. An army the carriers can't carry, or one with no living carrier, falls the same way. Over water, carried units are safe while the living units on their square have enough `transport` for them, as with a vanilla ship.
 
 === ".c5m"
 
@@ -70,18 +72,18 @@ Like `transportland`, in the Sky and over water. With `transportland` too, a fly
 
 Gives the monster a deck in battle, as a vanilla ship has at sea. Each one places the map's objects in front of its side, and the side's units board them. On a monster with vanilla `ship` the line does nothing, since vanilla gives it a ship's deck<!-- vale CoE5SE.Reports = NO --> (logged in `coe5mod.log`)<!-- vale CoE5SE.Reports = YES -->.
 
-- **.coem:** A battle map file in your mod's folder, in double quotes.
+- **.coem:** A battle map file in your mod's folder, in double quotes, starting with `./`.
 
 === ".c5m"
 
     ```c5m
-    #!@transportmap "orc_camp.coem"
+    #!@transportmap "./mumak_howdah.coem"
     ```
 
 === ".c5se"
 
     ```c5se
-    transportmap "orc_camp.coem"
+    transportmap "./mumak_howdah.coem"
     ```
 
 ### transportheart "&lt;monster&gt;" <span class="new-badge">New</span> { #transportheart .command data-toc-label="transportheart" data-added="3.6" data-where="monster" }
@@ -110,7 +112,7 @@ Names the deck's object the monster is lost with, as a ship sinks with its hull.
 **Declared in:** [Monster](where-commands-work.md#monster) only
 {: .declared-in }
 
-Lets the monster's owner recruit on its square as if it held a citadel of that terrain: that terrain's recruitment offers, once a month for each vehicle.
+Lets the monster's owner recruit on its square as if it held a citadel of that terrain: that terrain's recruitment offers, once a turn for each vehicle.
 
 - **terrain:** A terrain in double quotes, or its number.
 

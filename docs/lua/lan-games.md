@@ -25,7 +25,7 @@ flowchart TD
 
 <!-- vale CoE5SE.Reports = NO -->
 - **Where hooks run:** The host runs hooks for events, the AI, battles, and month processing. Clients run hooks during their player's turn and during battle replays.
-- **Keep match state in `gameData` and `playerData`:** Lua globals are not saved and can leak stale values across games. They also reset when CoE5SE rebuilds a script's state (on LAN start, join, leave, error restarts, or Rehearse LAN games). Store shared state in `coe5.gameData` (host to every client) and per-player state in `coe5.playerData[slot]` (client to host for that slot; writes to other slots stay local).
+- **Keep match state in `gameData` and `playerData`:** Lua globals are not saved and can leak stale values across games. They also reset when CoE5SE rebuilds a script's state (on LAN start, join, leave, or error restarts). Store shared state in `coe5.gameData` (host to every client) and per-player state in `coe5.playerData[slot]` (client to host for that slot; writes to other slots stay local).
 - **No top-level writes to `gameData` or `playerData`:** Top-level writes while a script loads are refused and undone (`during_load`). Initialize defaults in `GAME_START` or on first read.
 - **No local INI reads:** `coe5.readIni` and `coe5.listIni` are refused on both host and clients in LAN games (`lan_local_data`) so local files cannot desync the match.
 <!-- vale CoE5SE.Reports = YES -->
@@ -77,12 +77,11 @@ Content scripts run during client battle replays so combat hooks produce the sam
 - If a replay finishes with a different outcome while a script ran in battle code, CoE5SE shows `"CoE5SE: Replay differs"` once per launch on the next map frame. This applies to content scripts in LAN and to any script in single player.
 <!-- vale CoE5SE.Reports = YES -->
 
-### UI, errors, and single-player rehearsal
+### UI and errors
 
 <!-- vale CoE5SE.Reports = NO -->
 - **No UI on the host:** No player sits at the host process, so UI calls and `showMessageBox` fail there (`lan_host`). Put UI in a personal mod.
 - **Error recovery:** A content script that stops with an error restarts on the next turn, and every player is notified.
-- **Test with one machine:** Turn on **Rehearse LAN games in single player** in CoE5SE's Mod Settings. It restarts content scripts at each human turn and enforces client write rules locally.
 <!-- vale CoE5SE.Reports = YES -->
 
 ## Personal mods

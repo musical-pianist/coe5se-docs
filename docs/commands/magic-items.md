@@ -147,7 +147,7 @@ Grants Extra Life, like the Soul Stone: when the holder dies, the item is destro
 **Declared in:** [Magic item](where-commands-work.md#magic-item) only
 {: .declared-in }
 
-Item is never destroyed. Where the game would destroy it, like a `nodrop` item whose holder dies, it lies on that square instead. The next commander to enter the square or win a battle there picks it up. Square terrain info (`i`) lists the items lying on it. An item used up, taken by `removeitem`, or an [`extralife`](#extralife) item that saves its holder, is still spent. Use `indestructible 0` to remove it. Windows only (for now).
+Item is never destroyed. Where the game would destroy it, like a `nodrop` item whose holder dies, it lies on that square instead. The next commander to enter the square or win a battle there picks it up. Square terrain info (`i`) lists the items lying on it. An item used up, taken by `removeitem`, or an [`extralife`](#extralife) item that saves its holder, is still spent. Use `indestructible 0` to remove it.
 
 === ".c5m"
 
@@ -166,7 +166,7 @@ Item is never destroyed. Where the game would destroy it, like a `nodrop` item w
 **Declared in:** [Magic item](where-commands-work.md#magic-item) only
 {: .declared-in }
 
-Marks the item as an eye, like the Spirit Eye: a unit with no free eye slot cannot hold it. Vanilla eyes also pair this with `makeaff 1048576` (Lost an Eye). Use `eyeitem 0` to remove it.
+Marks the item as an eye, like the Spirit Eye. The AI and the Recruit screen never give it to a `noeyes` unit, though a player still can with "Give item to". Vanilla eyes also pair this with `makeaff 1048576` (Lost an Eye). Use `eyeitem 0` to remove it.
 
 === ".c5m"
 
@@ -185,7 +185,7 @@ Marks the item as an eye, like the Spirit Eye: a unit with no free eye slot cann
 **Declared in:** [Magic item](where-commands-work.md#magic-item) only
 {: .declared-in }
 
-Marks the item as a heart, like the Crystal Heart: a lifeless unit cannot hold it. Vanilla hearts also pair this with `makeaff 4194304` (Chest Wound).
+Marks the item as a heart, like the Crystal Heart. The AI and the Recruit screen never give it to an `inanimate` unit, though a player still can with "Give item to". Vanilla hearts also pair this with `makeaff 4194304` (Chest Wound).
 
 - **nbr:** Use `2` for a heart any unit can hold (like the Heart of Life), or `0` to remove it. Defaults to `1` when omitted.
 
@@ -354,7 +354,7 @@ Teaches the user random unknown level 1 combat spells from the path given, or fr
 **Declared in:** [Magic item](where-commands-work.md#magic-item) only
 {: .declared-in }
 
-Reveals every square of this terrain across the map with almost perfect knowledge, like the Map of Inferno.
+Reveals part of this terrain across the map, like the Map of Inferno. Each of its squares has a 10% chance to come into view for the turn, with the 8 squares around it.
 
 - **terrain nbr:** A terrain number, or a negative number from the Negative Terrain Numbers table in ["Monster Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=24).
 
@@ -481,6 +481,12 @@ Commands from other pages that work after `newitem` or `selectitem`.
 | [`combatcaster`](monster-traits.md#combatcaster) | Monster Traits | Gives the Combat Caster trait. combatcaster 0 takes it off. |
 | [`hates`](monster-traits.md#hates) | Monster Traits | Makes the unit hate this kind: each turn, it has a 15% chance to kill one hated unit of its team on its square. |
 | [`hated`](monster-traits.md#hated) | Monster Traits | Makes the unit hated as this kind: each turn, a hater on its team and square has a 15% chance to kill it. |
+| [`rangebonus`](monster-traits.md#rangebonus) | Monster Traits | Adds this much range to the unit's weapons and battle spells of range 2 or more. |
+| [`mirrorcloaking`](monster-traits.md#mirrorcloaking) | Monster Traits | Cloaks up to this many units on its square, itself included, as Vanara to other players. |
+| [`bringerofplenty`](monster-traits.md#bringerofplenty) | Monster Traits | Gives its square a Blessing of Plenty at its owner's turn start when on this terrain: 1 more gold for good. |
+| [`limitgem`](monster-traits.md#limitgem) | Monster Traits | Adds this many gems of each type per month on its square, at most doubling what the square gives. |
+| [`reformplane`](monster-traits.md#reformplane) | Monster Traits | Like `homeplane`, but the unit returns to this plane under its owner's control. |
+| [`banishplane`](monster-traits.md#banishplane) | Monster Traits | Sends the unit to this plane when banished (needs `banishsurv`); it can't be banished while there. |
 | [`tag`](monster-traits.md#tag) | Monster Traits | Tags the magic item itself, not the unit holding it, for [`randitemloc`](ritual-effects.md#randitemloc). |
 | [`killres`](immunities.md#killres), [`polymorphres`](immunities.md#polymorphres), [`petrifyres`](immunities.md#petrifyres), [`feebleres`](immunities.md#feebleres) | Immunities | Gives the holder the immunity. |
 | [`pathboost`](spell-paths.md#spellweapon) | Spell Paths | Takes the path's name where vanilla takes its number. |
@@ -569,6 +575,7 @@ Commands from other pages that work after `newitem` or `selectitem`.
     rarity 3
     #!@heartitem 2
     makeben 8192
+    #!@limitgem 2
 
     newitem "Horn of Durin"
     copyspr "Portable Pit"
@@ -670,6 +677,7 @@ Commands from other pages that work after `newitem` or `selectitem`.
     rarity 3
     heartitem 2
     makeben 8192
+    limitgem 2
 
     newitem "Horn of Durin"
     copyspr "Portable Pit"

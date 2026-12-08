@@ -47,6 +47,12 @@ Every cap CoE5SE sets, in one place. It covers what all enabled mods can add tog
 | [`itemslots`](monster-traits.md#itemslots) | 20 item slots on a monster |
 | [`itemslots`](monster-traits.md#itemslots) | 16 attacks a monster makes, its weapon items' included (the game's) |
 
+## Classes { #classes }
+
+| Command | Limit |
+| --- | --- |
+| [`classhero`](classes.md#classhero) | 32 per class, the game's own included |
+
 ## Planes { #planes }
 
 All enabled mods together can add 8 planes.
@@ -83,6 +89,14 @@ All enabled mods together can add 16 factions.
 | Command | Limit |
 | --- | --- |
 | [`ritualmenu`](ritual-effects.md#ritualmenu) | 47 characters in a menu's name |
+
+## Blessing Pools { #blessing-pools }
+
+| Command | Limit |
+| --- | --- |
+| [`newblesspool`](blessing-pools.md#newblesspool) | 200 pools in all mods together |
+| [`newblesspool`](blessing-pools.md#newblesspool) | 63 characters in a pool's name |
+| [`addbless`](blessing-pools.md#addbless) | 200 `addbless` commands in one pool, counting those vanilla's two pools start with |
 
 ## Spells { #spells }
 
