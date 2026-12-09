@@ -5,21 +5,27 @@ status: new
 
 # Blessing Pools
 
-Vanilla locks blessings to two fixed pools, Blessed and Dark Blessing. With CoE5SE you edit those two or build custom pools from over 100 [bless effects](#bless-effects), including most monster traits. Give blessed units flying, stealth, regeneration, leadership, resistances, or double damage against undead, and set each effect's chance, amount, and cap.
+Vanilla locks blessings to two fixed pools: Blessed and Dark Blessing. CoE5SE lets you edit both or build custom pools from over 100 [bless effects](#bless-effects), including most monster traits.
 
-Your rituals draw from a pool with `gainbless`, giving the player one bless effect. Every `holy`, `darkbless`, or `magictattoo` unit of that player receives every effect they have drawn across all pools (for now), not just one pool's. [Limits](limits.md#blessing-pools) has how many pools mods can add, and the cap on `addbless` commands per pool.
+Use `gainbless` in a ritual to grant a player a random effect from a pool. For now, a player shares one blessing list across all pools. Every `holy`, `darkbless`, and `magictattoo` unit gets every effect the player has gained, no matter which pool it came from. See [Limits](limits.md#blessing-pools) for the caps on pools, names, and entries.
 
 !!! info "More in the CoE5 manual"
-    Vanilla `gainbless` and `gaindarkbless` are in Illwinter's official modding manual, under ["Ritual Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=33), and `holy` and `darkbless` under ["Monster Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=14).
+    Vanilla `gainbless` and `gaindarkbless` are in Illwinter's official modding manual under ["Ritual Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=33), and `holy` and `darkbless` under ["Monster Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=14).
+
+## Defining and editing pools
 
 ### newblesspool "&lt;name&gt;" <span class="new-badge">New</span> { #newblesspool .command data-toc-label="newblesspool" data-added="3.11" data-where="anywhere" }
 
 **Declared in:** [Anywhere](where-commands-work.md#anywhere)
 {: .declared-in }
 
-Creates a pool of bless effects. Its `addbless` commands follow it, then `end`.
+Creates a custom blessing pool. Follow it with `addbless` entries and close the block with `end`.
 
-- **name:** In double quotes. Mods using the same name share one pool, and their `addbless` commands add up.
+- **name:** Place in double quotes (case-insensitive). Two mods using the same name share one pool and combine their entries.
+
+<!-- vale CoE5SE.Reports = NO -->
+Use `selectblesspool` to edit vanilla `"Blessed"` or `"Dark Blessing"`.
+<!-- vale CoE5SE.Reports = YES -->
 
 === ".c5m"
 
@@ -39,16 +45,25 @@ Creates a pool of bless effects. Its `addbless` commands follow it, then `end`.
     end
     ```
 
+| Example line | Effect | Chance | Amount | Cap |
+| --- | --- | --- | --- | --- |
+| `addbless leadership 30 1 3` | `leadership` | `30` | `1` | `3` |
+| `addbless foreststealth 20` | `foreststealth` | `20` | | |
+
 ### selectblesspool "&lt;name&gt;" <span class="new-badge">New</span> { #selectblesspool .command data-toc-label="selectblesspool" data-added="3.11" data-where="anywhere" }
 
 **Declared in:** [Anywhere](where-commands-work.md#anywhere)
 {: .declared-in }
 
-Selects a pool to change. Its `addbless`, `removebless` and `clearblesspool` commands follow it, then `end`. A mod's pool must be declared above it, or in a mod that loads first.
+Selects an existing pool to edit. Follow it with `addbless`, `removebless`, or `clearblesspool` commands and close the block with `end`.
 
-- **name:** A pool by string: a mod's pool, `"Blessed"` or `"Dark Blessing"`.
+- **name:** Pool name in double quotes (case-insensitive): `"Blessed"`, `"Dark Blessing"`, or a custom pool already declared earlier in your mod or in a mod loaded before it.
 
-Vanilla `gainbless`, Bolster Devotion and the Celestials at world generation draw from `"Blessed"`, and `gaindarkbless` draws from `"Dark Blessing"`. Both start with [vanilla's effects and chances](#vanilla-pools).
+Both vanilla pools start with [their default entries](#vanilla-pools). Changes to `"Blessed"` affect vanilla `gainbless`, Bolster Devotion, and starting Celestial blessings at world generation. Changes to `"Dark Blessing"` affect vanilla `gaindarkbless`.
+
+<!-- vale CoE5SE.Reports = NO -->
+If the pool has not been declared yet, the whole block is ignored (logged in `coe5mod.log`).
+<!-- vale CoE5SE.Reports = YES -->
 
 === ".c5m"
 
@@ -73,12 +88,14 @@ Vanilla `gainbless`, Bolster Devotion and the Celestials at world generation dra
 **Declared in:** [Blessing pool](where-commands-work.md#blessing-pool) only
 {: .declared-in }
 
-Adds a bless effect to the pool.
+Adds an effect to the pool.
 
-- **effect:** A [bless effect](#bless-effects).
-- **chance:** The effect's share of the pool's draws against its other `addbless` commands, `1` to `1000`.
-- **amount:** How much one draw raises the effect, `1` or more. An effect a unit either has or lacks takes no amount and no cap; every other effect needs both.
-- **cap:** The highest value this command raises the effect to, `1` or more. Another `addbless` with a higher cap can raise it further.
+- **effect:** An entry from the [bless effects table](#bless-effects), copied verbatim (either its command name or its quoted label).
+- **chance:** Relative weight from `1` to `1000`. Higher numbers make this effect more likely compared to the other entries in the same pool.
+- **amount:** How much to add each time the player gains this effect (`1` or more). Required alongside `cap` for numeric effects. Leave both out for on/off traits (marked **No** in the [bless effects table](#bless-effects)).
+- **cap:** Maximum total this entry can raise the effect to (`1` or more). Another entry for the same effect with a higher cap can still raise it further.
+
+Effects already at cap are skipped (up to 1,000 retries), and a single gain stops at the cap rather than going past it. Caps count the player's total for that effect across all pools and vanilla blessings.
 
 === ".c5m"
 
@@ -86,7 +103,7 @@ Adds a bless effect to the pool.
     #!@addbless fireres 20 25 50
     ```
 
-    Or an effect a unit has or lacks:
+    Or an on/off trait (no amount or cap):
 
     ```c5m
     #!@addbless flying 20
@@ -98,20 +115,25 @@ Adds a bless effect to the pool.
     addbless fireres 20 25 50
     ```
 
-    Or an effect a unit has or lacks:
+    Or an on/off trait (no amount or cap):
 
     ```c5se
     addbless flying 20
     ```
+
+| Example line | Effect | Chance | Amount | Cap |
+| --- | --- | --- | --- | --- |
+| `addbless fireres 20 25 50` | `fireres` | `20` | `25` | `50` |
+| `addbless flying 20` | `flying` | `20` | | |
 
 ### removebless &lt;effect&gt; <span class="new-badge">New</span> { #removebless .command data-toc-label="removebless" data-added="3.11" data-where="blesspool" }
 
 **Declared in:** [Blessing pool](where-commands-work.md#blessing-pool) only
 {: .declared-in }
 
-Removes every `addbless` command for this effect from the pool, like both Strength commands in vanilla's Blessed.
+Removes every entry for an effect from the pool, including duplicates like the two Strength entries in `"Blessed"`.
 
-- **effect:** A [bless effect](#bless-effects).
+- **effect:** The [bless effect](#bless-effects) to remove.
 
 === ".c5m"
 
@@ -130,7 +152,7 @@ Removes every `addbless` command for this effect from the pool, like both Streng
 **Declared in:** [Blessing pool](where-commands-work.md#blessing-pool) only
 {: .declared-in }
 
-Removes every bless effect from the pool.
+Removes all entries from the pool.
 
 === ".c5m"
 
@@ -144,19 +166,21 @@ Removes every bless effect from the pool.
     clearblesspool
     ```
 
+## Granting blessings
+
 ### gainbless "&lt;pool&gt;" &lt;percent&gt; <span class="new-badge">New</span> { #gainbless .command data-toc-label="gainbless" data-added="3.11" data-where="ritual" }
 
 **Declared in:** [Ritual](where-commands-work.md#ritual) only
 {: .declared-in }
 
-Like vanilla `gainbless`, but the bless effect is drawn from this pool.
+Like vanilla `gainbless`, but gives a random effect from the named pool instead of `"Blessed"`.
 
 <!-- vale CoE5SE.Reports = NO -->
-- **pool:** A pool by string: a mod's pool, `"Blessed"` or `"Dark Blessing"`. A pool that no mod declares draws nothing (logged in `coe5mod.log`).
+- **pool:** Pool name in double quotes (case-insensitive): `"Blessed"`, `"Dark Blessing"`, or a custom pool. If no such pool exists, nothing is granted (logged in `coe5mod.log`).
 <!-- vale CoE5SE.Reports = YES -->
-- **percent:** Percent chance of gaining a bless effect, `0` to `100`.
+- **percent:** Percent chance (`0` to `100`) of gaining an effect.
 
-A Lua script draws from a pool with `coe5.bolsterBlessing` ([`coe5_calls.lua`](https://github.com/musical-pianist/coe5se/blob/main/coe5_calls.lua) documents every call).
+In Lua, use `coe5.giveRandomBlessing` to grant a random effect from a pool (see [`coe5_calls.lua`](https://github.com/musical-pianist/coe5se/blob/main/coe5_calls.lua)).
 
 === ".c5m"
 
@@ -170,9 +194,11 @@ A Lua script draws from a pool with `coe5.bolsterBlessing` ([`coe5_calls.lua`](h
     gainbless "Gifts of the Valar" 100
     ```
 
+## Reference tables
+
 ### Bless effects { #bless-effects }
 
-What to write for each bless effect: its mod command, or its label in double quotes. `shield`, `largeshield`, `magicshield`, `ethereal`, `teleport` and `holy` can't be bless effects.
+Use the name in the first column with `addbless` and `removebless`. A name in double quotes is the game's label for an effect with no mod command. `shield`, `largeshield`, `magicshield`, `ethereal`, `teleport`, and `holy` cannot be used as bless effects.
 
 ??? info "Names <span class="new-badge">New</span>"
 
@@ -284,9 +310,9 @@ What to write for each bless effect: its mod command, or its label in double quo
     | `"Double damage vs animals"` | Double damage vs animals | No |
     | `"Double damage vs humans"` | Double damage vs humans | No |
 
-### Vanilla's pools { #vanilla-pools }
+### Vanilla pools { #vanilla-pools }
 
-The effects and chances in `"Blessed"` and `"Dark Blessing"` before a mod changes them.
+The starting entries and weights in `"Blessed"` and `"Dark Blessing"`.
 
 ??? info "Effects and chances <span class="new-badge">New</span>"
 
@@ -315,7 +341,7 @@ The effects and chances in `"Blessed"` and `"Dark Blessing"` before a mod change
     | `"Dark Blessing"` | `acutesenses` | 1 | | |
     | `"Dark Blessing"` | `"Hit Points"` | 3 | 2 | 80 |
 
-### Example blessing pools { #example }
+## Example blessing pools { #example }
 
 === ".c5m"
 

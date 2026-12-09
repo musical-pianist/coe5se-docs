@@ -481,12 +481,12 @@ Commands from other pages that work after `newitem` or `selectitem`.
 | [`combatcaster`](monster-traits.md#combatcaster) | Monster Traits | Gives the Combat Caster trait. combatcaster 0 takes it off. |
 | [`hates`](monster-traits.md#hates) | Monster Traits | Makes the unit hate this kind: each turn, it has a 15% chance to kill one hated unit of its team on its square. |
 | [`hated`](monster-traits.md#hated) | Monster Traits | Makes the unit hated as this kind: each turn, a hater on its team and square has a 15% chance to kill it. |
-| [`rangebonus`](monster-traits.md#rangebonus) | Monster Traits | Adds this much range to the unit's weapons and battle spells of range 2 or more. |
-| [`mirrorcloaking`](monster-traits.md#mirrorcloaking) | Monster Traits | Cloaks up to this many units on its square, itself included, as Vanara to other players. |
-| [`bringerofplenty`](monster-traits.md#bringerofplenty) | Monster Traits | Gives its square a Blessing of Plenty at its owner's turn start when on this terrain: 1 more gold for good. |
-| [`limitgem`](monster-traits.md#limitgem) | Monster Traits | Adds this many gems of each type per month on its square, at most doubling what the square gives. |
-| [`reformplane`](monster-traits.md#reformplane) | Monster Traits | Like `homeplane`, but the unit returns to this plane under its owner's control. |
-| [`banishplane`](monster-traits.md#banishplane) | Monster Traits | Sends the unit to this plane when banished (needs `banishsurv`); it can't be banished while there. |
+| [`rangebonus`](monster-traits.md#rangebonus) | Monster Traits | Adds bonus range to weapons and battle spells with range 2 or higher. Negative shortens range, and 0 removes it. |
+| [`mirrorcloaking`](monster-traits.md#mirrorcloaking) | Monster Traits | Disguises up to this many units on the square (including itself) as Vanara to other players. 0 removes. |
+| [`bringerofplenty`](monster-traits.md#bringerofplenty) | Monster Traits | Applies a one-time Blessing of Plenty (+1 permanent gold) to a matching gold-producing square at turn start. 0 removes. |
+| [`limitgem`](monster-traits.md#limitgem) | Monster Traits | Adds bonus gems per month for each gem type on the unit's square, at most doubling income. 0 removes. |
+| [`reformplane`](monster-traits.md#reformplane) | Monster Traits | Like homeplane, but the slain unit returns under its owner's control. Writing 0 picks Elysium. |
+| [`banishplane`](monster-traits.md#banishplane) | Monster Traits | Sends a banished unit (with banishsurv) to this plane and prevents banishment while there. Writing 0 picks Elysium. |
 | [`tag`](monster-traits.md#tag) | Monster Traits | Tags the magic item itself, not the unit holding it, for [`randitemloc`](ritual-effects.md#randitemloc). |
 | [`killres`](immunities.md#killres), [`polymorphres`](immunities.md#polymorphres), [`petrifyres`](immunities.md#petrifyres), [`feebleres`](immunities.md#feebleres) | Immunities | Gives the holder the immunity. |
 | [`pathboost`](spell-paths.md#spellweapon) | Spell Paths | Takes the path's name where vanilla takes its number. |

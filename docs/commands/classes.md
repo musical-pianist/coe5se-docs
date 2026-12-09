@@ -5,7 +5,9 @@ status: new
 
 # Classes
 
-Pick another mod's class by its name, and take the game's classes away from the players. Remove mercenary bands and guild offers from a class's recruitment, and give a class random heroes. [Limits](limits.md#classes) has how many heroes a class can have.
+Pick any mod's class by string, hide classes from player and AI selection, remove generic mercenary and guild recruitment offers, or give a class custom random heroes. See [Limits](limits.md#classes) for the hero limit per class.
+
+## Selecting and hiding classes
 
 ### selectclass "&lt;class&gt;" { #selectclass .command data-toc-label="selectclass" data-added="2.10" data-where="anywhere" }
 
@@ -57,14 +59,27 @@ Leave enough classes for every Random player. With "unique random players" on an
 !!! info "More in the game's manual"
     `aiclass` and the game's other class commands are in Illwinter's official modding manual, under ["Class Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=27).
 
+## Recruitment
+
 ### nomercs [0] <span class="new-badge">New</span> { #nomercs .command data-toc-label="nomercs" data-added="3.11" data-where="class" }
 
 **Declared in:** [Class](where-commands-work.md#class) only
 {: .declared-in }
 
-Mercenary bands, human wizards, human heroes, assassins and the guilds' recruitment offers are not available to the class, whatever guilds the player owns. Its recruitment list, `addmercrec` lines included, its standard troops, the Ship, recruitment at special locations and the magic item for sale stay. `nomercs 0` makes them available again.
+Removes generic hired recruitment offers from the class, even when the player owns guilds. Use `nomercs 0` to turn them back on.
 
-Vanilla's `mercboost -100` and `recwizchance -11` already take away the mercenary bands and the human wizards. No vanilla command stops the guilds' recruitment offers, or the human hero an Adventurers or Beastmasters guild brings.
+**Removed:** Mercenary bands, human wizards, human heroes (including those from Adventurers and Beastmasters guilds), assassins, and guild offers.
+
+**Kept:** The class's recruitment list (including `addmercrec`), standard troops, the Ship, special-location recruitment, and the magic item for sale.
+
+If you only want to turn off part of this list, vanilla already handles:
+
+- `mercboost -100` for mercenary bands
+- `recwizchance -11` for human wizards
+- `recherochance 0` for human heroes (without an Adventurers or Beastmasters guild)
+- `recasschance -7` (or lower) for assassins (even with a guild)
+
+No vanilla command blocks guild offers or guild human heroes.
 
 === ".c5m"
 
@@ -78,18 +93,22 @@ Vanilla's `mercboost -100` and `recwizchance -11` already take away the mercenar
     nomercs
     ```
 
+## Random heroes
+
 ### classhero "&lt;monster&gt;" [&lt;terrain&gt;] [&lt;terrain&gt;] <span class="new-badge">New</span> { #classhero .command data-toc-label="classhero" data-added="3.11" data-where="class" }
 
 **Declared in:** [Class](where-commands-work.md#class) only
 {: .declared-in }
 
-Adds a random hero to the class, like the Dwarf Queen's Chosen of Dvalin. A hero of the class may arrive each turn on a square of one of its terrains. A class with random heroes gets no Unexpected Hero or Old Weapon Master. Every mod's `classhero` adds to the class's heroes, after vanilla's.
+Adds a random hero to the class, like the Dwarf Queen's Chosen of Dvalin. Each turn, one of the class's heroes has a chance to arrive on Elysium on one of its allowed terrains, following the same placement rules. Heroes from all enabled mods are added after any vanilla heroes for that class.
 
-- **monster:** The hero's monster, by name in double quotes.
-- **terrain:** A terrain number or name in double quotes, where the hero arrives. Leave both out for any terrain.
+Once a class has any random hero, it no longer receives the Unexpected Hero or Old Weapon Master.
+
+- **monster:** Monster name in double quotes (vanilla or modded, case-insensitive).
+- **terrain:** Optional terrain number or quoted terrain name (case-insensitive) where the hero can arrive. Supply up to two, or omit both to allow any terrain. Negative terrain numbers and groups are not accepted.
 
 <!-- vale CoE5SE.Reports = NO -->
-A monster no mod made leaves the line out (logged in `coe5mod.log`).
+If the monster or terrain does not exist, the line is ignored (logged in `coe5mod.log`).
 <!-- vale CoE5SE.Reports = YES -->
 
 === ".c5m"
@@ -121,7 +140,7 @@ A monster no mod made leaves the line out (logged in `coe5mod.log`).
 **Declared in:** [Class](where-commands-work.md#class) only
 {: .declared-in }
 
-Clears the random heroes of the class, vanilla's included. A class with none gets the Unexpected Hero and the Old Weapon Master again.
+Clears all random heroes from the class, including vanilla heroes and any added by mods loaded before yours. Put this before `classhero` if you want to replace a class's roster instead of adding to it. A class left with no random heroes goes back to getting the Unexpected Hero and Old Weapon Master.
 
 === ".c5m"
 

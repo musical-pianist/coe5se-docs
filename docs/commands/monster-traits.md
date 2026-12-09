@@ -197,16 +197,16 @@ Marks the unit as hated as that kind, so friendly units on the same square with 
 
 ## Vanilla abilities
 
-Abilities that vanilla monsters have but no vanilla command gives.
+Abilities that vanilla monsters already use, exposed here because the base game has no mod command for them.
 
 ### rangebonus &lt;value&gt; <span class="new-badge">New</span> { #rangebonus .command data-toc-label="rangebonus" data-added="3.11" data-where="monster item" }
 
 **Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
 {: .declared-in }
 
-Increases the range of the unit's weapons and battle spells with range 2 or more, like the Silver Mirrors.
+Increases the range of the unit's weapons and battle spells that have range 2 or higher, like Silver Mirrors.
 
-- **value:** The extra range. A negative value shortens the range, and `0` removes it.
+- **value:** Range bonus to add. Negative numbers shorten range, and `0` removes the bonus.
 
 === ".c5m"
 
@@ -225,9 +225,11 @@ Increases the range of the unit's weapons and battle spells with range 2 or more
 **Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
 {: .declared-in }
 
-Cloaks units on its square as Vanara to other players at the end of the owner's turn, like the Rakshasas. Each appears as a Vanara Soldier in the front rank or a Vanara Archer behind; its owner sees it as it is. A mod that renames or removes either Vanara leaves units uncloaked.
+Disguises units on the same square as Vanara, like Rakshasas. The disguise applies at the end of the owner's turn for other players, while the owner still sees the real units. Front-rank units look like Vanara Soldiers, and back-rank units look like Vanara Archers.
 
-- **value:** How many units it cloaks at most, itself included. Units larger than 1 square are never cloaked.
+Units larger than 1 square cannot be cloaked. If a mod renames or removes either Vanara monster, only that rank stays uncloaked.
+
+- **value:** Maximum number of units to cloak on the square, including this unit. Use `0` to remove it.
 
 === ".c5m"
 
@@ -246,10 +248,10 @@ Cloaks units on its square as Vanara to other players at the end of the owner's 
 **Declared in:** [Monster](where-commands-work.md#monster) only
 {: .declared-in }
 
-Like `darkbless 1`, but the unit stats screen shows Magic Tattoo, as on the Painted Amazons: the unit gets every tattoo its owner has designed and the owner's other blessings.
+Like `darkbless 1`, except the unit stats screen displays **Magic Tattoo** (as on Painted Amazons). The unit receives all tattoos its owner has designed, along with every other active [blessing](blessing-pools.md).
 
 <!-- vale CoE5SE.Reports = NO -->
-In an item block it does nothing (logged in `coe5mod.log`).
+Monsters only. Inside a magic item block, this command does nothing (logged in `coe5mod.log`).
 <!-- vale CoE5SE.Reports = YES -->
 
 === ".c5m"
@@ -287,12 +289,12 @@ In an item block it does nothing (logged in `coe5mod.log`).
 **Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
 {: .declared-in }
 
-Brings a Blessing of Plenty, like the Cow of Plenty. At the start of its owner's turn, a unit on this terrain blesses its square, and the square's gold income goes up by one for good. A square with no gold income gets nothing.
+Gives the unit's square a one-time Blessing of Plenty at the start of the owner's turn if it matches the given terrain, like the Cow of Plenty. The square permanently gains +1 gold income, even after the unit leaves, unless its terrain turns into one without gold. Squares with no gold income are unaffected.
 
-- **terrain nbr:** A terrain number, or a negative number from the Negative Terrain Numbers table in ["Monster Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=24), as in `growterr`. The Cow of Plenty has `-13`, farms and hoburg villages. `0` removes it.
+- **terrain nbr:** A terrain number or negative terrain group from the Negative Terrain Numbers table in ["Monster Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=24) (same as `growterr`). For example, the Cow of Plenty uses `-13` for farms and Hoburg Villages. Use `0` to remove it.
 
-!!! warning
-    Use a terrain number or a group from the table. As with `growterr`, the game doesn't check the number when the mod loads. A number below `-1500` or above `1999` stops the game with `"bad treq"` at the start of the owner's turn.
+!!! warning "Use a valid terrain or group number"
+    As with `growterr`, CoE5 does not check this number when loading mods. Valid numbers are `-1500` to `1999`, plus `8001` to `11999` (any terrain except `number - 10000`). Anything else stops the game with `"bad treq"` at the start of the owner's turn.
 
 === ".c5m"
 
@@ -311,9 +313,9 @@ Brings a Blessing of Plenty, like the Cow of Plenty. At the start of its owner's
 **Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
 {: .declared-in }
 
-Increases the gems of the unit's square, like the Onyx Oracle, at most doubling what the square gives by itself. The bonuses of units on one square add up, as with `limitgold`.
+Adds bonus gem income to the unit's square, like the Onyx Oracle. It can at most double the gem income the square already has before this bonus. Multiple units on the same team and square stack, just like `limitgold`.
 
-- **value:** Extra gems of each type per month, or `0` to remove it.
+- **value:** Extra gems per month for each gem type the square produces. Negative values lower gem income, and `0` removes the bonus.
 
 === ".c5m"
 
@@ -332,9 +334,11 @@ Increases the gems of the unit's square, like the Onyx Oracle, at most doubling 
 **Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
 {: .declared-in }
 
-Like `homeplane`, but the unit returns to this plane under its owner's control, as the Renatus does. As with `homeplane`, if this plane is Elysium, the Sky or Agartha, a unit slain on any of the three stays dead.
+Like `homeplane`, reforms the unit on the chosen plane when slain elsewhere. Unlike `homeplane`, the unit stays under its owner's control (like the Renatus) instead of turning independent or joining the plane's faction. If set to Elysium, the Sky, or Agartha, dying on any of those three planes still kills the unit permanently.
 
-- **plane:** A plane by string (vanilla or [modded](planes.md)), or a vanilla plane's number from `0` to `9` (Plane Numbers in ["Monster Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=24)). Leave it out to use the plane of a `banishplane` in the same block, or Elysium when there is none.
+- **plane:** Plane name in double quotes (vanilla or [modded](planes.md)), or a vanilla plane number from `0` to `9` (Plane Numbers in ["Monster Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=24)). Leave it out to share the plane from `banishplane` in the same block, or default to Elysium. If a modded plane is not in the current game, no destination is set.
+
+Writing `0` picks Elysium instead of removing this ability. To remove it, add `homeplane` or `clearspec` later in the block.
 
 === ".c5m"
 
@@ -353,9 +357,11 @@ Like `homeplane`, but the unit returns to this plane under its owner's control, 
 **Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
 {: .declared-in }
 
-Sends an `undead` or `demonic` unit with `banishsurv` to this plane when banished, as the Tzitzimitl goes to Aztlan. The unit can't be banished while on this plane.
+Sets which plane an `undead` or `demonic` unit with `banishsurv` is sent to when banished, like the Tzitzimitl returning to Aztlan. The unit cannot be banished while already standing on that plane.
 
-- **plane:** A plane by string (vanilla or [modded](planes.md)), or a vanilla plane's number from `0` to `9` (Plane Numbers in ["Monster Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=24)). Leave it out to use the plane of a `reformplane` in the same block, or Elysium when there is none.
+- **plane:** Plane name in double quotes (vanilla or [modded](planes.md)), or a vanilla plane number from `0` to `9` (Plane Numbers in ["Monster Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=24)). Leave it out to share the plane from `reformplane` in the same block, or default to Elysium. If a modded plane is not in the current game, no destination is set.
+
+Writing `0` picks Elysium instead of removing this ability. To remove it, use `clearspec`.
 
 === ".c5m"
 
@@ -363,7 +369,7 @@ Sends an `undead` or `demonic` unit with `banishsurv` to this plane when banishe
     #!@banishplane "Mordor"
     ```
 
-    Or one plane for both:
+    Or share one plane between both commands:
 
     ```c5m
     #!@reformplane "Mordor"
@@ -376,7 +382,7 @@ Sends an `undead` or `demonic` unit with `banishsurv` to this plane when banishe
     banishplane "Mordor"
     ```
 
-    Or one plane for both:
+    Or share one plane between both commands:
 
     ```c5se
     reformplane "Mordor"

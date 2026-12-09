@@ -51,7 +51,7 @@ Every cap CoE5SE sets, in one place. It covers what all enabled mods can add tog
 
 | Command | Limit |
 | --- | --- |
-| [`classhero`](classes.md#classhero) | 32 per class, the game's own included |
+| [`classhero`](classes.md#classhero) | 32 per class, including vanilla heroes |
 
 ## Planes { #planes }
 
@@ -94,9 +94,9 @@ All enabled mods together can add 16 factions.
 
 | Command | Limit |
 | --- | --- |
-| [`newblesspool`](blessing-pools.md#newblesspool) | 200 pools in all mods together |
+| [`newblesspool`](blessing-pools.md#newblesspool) | 200 custom pools per session (across mods and loaded saves) |
 | [`newblesspool`](blessing-pools.md#newblesspool) | 63 characters in a pool's name |
-| [`addbless`](blessing-pools.md#addbless) | 200 `addbless` commands in one pool, counting those vanilla's two pools start with |
+| [`addbless`](blessing-pools.md#addbless) | 200 entries per pool, including the default entries in Blessed and Dark Blessing |
 
 ## Spells { #spells }
 

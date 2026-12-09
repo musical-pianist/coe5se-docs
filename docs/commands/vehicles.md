@@ -18,7 +18,7 @@ These go after `newmonster` or `selectmonster`, beside vanilla `transport`, whic
 **Declared in:** [Monster](where-commands-work.md#monster) only
 {: .declared-in }
 
-Makes the monster carry its army on land, as a ship does at sea. The army moves where all of its carriers can, on the slowest carrier's action points. The units carried must each be size 1 and no more than the carriers' `transport` values added together. Carried units start their next turn with full action points. Needs `transport`.
+Makes the monster carry its army on land, like a ship at sea. The army can move wherever all of its carriers can, using the slowest carrier's action points. Every carried unit must be size 1, and their total count cannot exceed the carriers' combined `transport` value. Carried units start their next turn with full action points. Requires `transport`.
 
 === ".c5m"
 
@@ -49,9 +49,16 @@ Makes the monster carry its army on land, as a ship does at sea. The army moves 
 **Declared in:** [Monster](where-commands-work.md#monster) only
 {: .declared-in }
 
-Like `transportland`, in the Sky and over water. A flying monster takes its army into the Sky with Fly Upwards and back with Fly Downwards. With `transportland` too, it takes the army from land over water. An army the monster can't carry flies as in vanilla, leaving behind every unit that can't fly.
+Like `transportland`, for moving an army through the Sky and over water. A flying carrier takes the whole army into the Sky with **Fly Upwards** and back down with **Fly Downwards**. Pair it with `transportland` to carry an army from land onto water. If the army cannot be carried (too many units or any unit larger than size 1), it follows vanilla flying rules and leaves non-flying units behind.
 
-At the end of the turn in the Sky, carried units gain flying if every carrier in the army flies, and floating if every carrier floats. With both they stay, and with one they come down alive. With neither they fall as in vanilla: every unit that can't fly or float dies. An army the carriers can't carry, or one with no living carrier, falls the same way. Over water, carried units are safe while the living units on their square have enough `transport` for them, as with a vanilla ship.
+What happens at the end of a turn in the Sky depends on the movement flags shared by all living carriers in a carried army:
+
+- Every carrier has both `flying` and `float`: carried units stay in the Sky.
+- Every carrier has `flying` (not all have `float`): carried units stay for one extra turn, then come down alive with the army.
+- Every carrier has `float` (not all have `flying`): carried units come down alive right away.
+- Neither flag is shared by all carriers: carried units fall as in vanilla, and any unit that cannot fly or float dies.
+
+If no carrier is left alive, or the army cannot be carried, each unit follows vanilla Sky rules individually. Fliers get one extra turn, floaters land alive, and the rest die. Over water, carried units do not drown as long as living units on the square have enough combined `transport` capacity, like with vanilla ships.
 
 === ".c5m"
 

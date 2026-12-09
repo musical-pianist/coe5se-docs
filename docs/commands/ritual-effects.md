@@ -220,7 +220,7 @@ Commands from other pages that work after `newritual` or `selectritual`.
 | [`planereq`](planes.md#planereq) | Planes | Takes a plane's name in double quotes where vanilla takes its number. Put the line in the .c5se or on a #!@ line. |
 | [`noplanereq`](planes.md#planereq), [`setplane`](planes.md#planereq), [`planeloc`](planes.md#planereq), [`planeswap`](planes.md#planereq), [`aionlyplane`](planes.md#planereq) | Planes | Takes the plane's name where vanilla takes its number. |
 | [`setplayer`](factions.md#names), [`failplayer`](factions.md#names), [`promplayer`](factions.md#names) | Factions | Takes the faction's name where vanilla takes the player number. |
-| [`gainbless`](blessing-pools.md#gainbless) | Blessing Pools | With a pool's name before the percent, the bless effect is drawn from that pool. |
+| [`gainbless`](blessing-pools.md#gainbless) | Blessing Pools | Gives a random bless effect from the named pool instead of "Blessed", at the given percent chance (0 to 100). |
 | [`newspell1`](spell-paths.md#spellweapon), [`newspell2`](spell-paths.md#spellweapon), [`newspell3`](spell-paths.md#spellweapon) | Spell Paths | Takes the path's name where vanilla takes its number. |
 | [`raisecorpses`](corpses.md#raisecorpses) | Corpses | Like raisedead, but turns the corpses on the caster's square into this monster. A number after the name sets the max. |
 | [`raisedead`](corpses.md#raisedead), [`raiseanimals`](corpses.md#raisedead) | Corpses | With a type, Raise Dead will only use corpses of this type; same for raiseanimals. A number after the type sets the max. |
