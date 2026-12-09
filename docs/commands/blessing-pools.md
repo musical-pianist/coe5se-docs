@@ -207,9 +207,9 @@ Use the name in the first column with `addbless` and `removebless`. A name in do
     | `morale` | Morale | Yes |
     | `str` | Strength | Yes |
     | `mr` | Magic Resistance | Yes |
-    | `"Hit Points"` | Hit Points | Yes |
-    | `"Protection"` | Protection | Yes |
-    | `"Armor"` | Armor | Yes |
+    | `hp` | Hit Points | Yes |
+    | `protection` | Protection | Yes |
+    | `armor` | Armor | Yes |
     | `awe` | Awe | Yes |
     | `fireaura` | Fire Shield | Yes |
     | `holyvengeance` | Holy Vengeance | Yes |
@@ -236,7 +236,7 @@ Use the name in the first column with `addbless` and `removebless`. A name in do
     | `acidblood` | Acid Blood | Yes |
     | `"Wall Cover"` | Wall Cover | Yes |
     | `"Wall Range Bonus"` | Wall Range Bonus | Yes |
-    | `"Range Bonus"` | Range Bonus | Yes |
+    | `rangebonus` | Range Bonus | Yes |
     | `spellrange` | Spell Range Bonus | Yes |
     | `siegetunnel` | Siege Tunneling | Yes |
     | `tunnelmove` | Combat Burrowing | Yes |
@@ -289,7 +289,7 @@ Use the name in the first column with `addbless` and `removebless`. A name in do
     | `berserker` | Berserker | No |
     | `invul` | Invulnerability | No |
     | `nonmaginvul` | Non-Magical Invulnerability | No |
-    | `"Combat Caster"` | Combat Caster | No |
+    | `combatcaster` | Combat Caster | No |
     | `"Fire Resistance (100)"` | Fire Resistance 100 | No |
     | `"Cold Resistance (100)"` | Cold Resistance 100 | No |
     | `"Poison Resistance (100)"` | Poison Resistance 100 | No |
@@ -318,28 +318,28 @@ The starting entries and weights in `"Blessed"` and `"Dark Blessing"`.
 
     | Pool | Effect | Chance | Amount | Cap |
     | --- | --- | --- | --- | --- |
-    | `"Blessed"` | `morale` | 126 | 1 | 3 |
-    | `"Blessed"` | `"Hit Points"` | 252 | 1 | 50 |
-    | `"Blessed"` | `mr` | 126 | 1 | 3 |
-    | `"Blessed"` | `str` | 126 | 1 | 1 |
-    | `"Blessed"` | `str` | 10 | 1 | 2 |
-    | `"Blessed"` | `"Protection"` | 10 | 1 | 2 |
-    | `"Blessed"` | `awe` | 10 | 1 | 3 |
-    | `"Blessed"` | `fireaura` | 10 | 2 | 3 |
-    | `"Blessed"` | `pierceres` | 10 | | |
-    | `"Blessed"` | `"Divine Protection"` | 10 | 3 | 6 |
-    | `"Blessed"` | `holyvengeance` | 10 | 1 | 3 |
-    | `"Dark Blessing"` | `str` | 1 | 1 | 4 |
-    | `"Dark Blessing"` | `"Protection"` | 1 | 1 | 3 |
-    | `"Dark Blessing"` | `fear` | 1 | 1 | 1 |
-    | `"Dark Blessing"` | `fireaura` | 1 | 2 | 6 |
-    | `"Dark Blessing"` | `fireres` | 1 | 50 | 100 |
-    | `"Dark Blessing"` | `coldres` | 1 | 50 | 100 |
-    | `"Dark Blessing"` | `shockres` | 1 | 50 | 50 |
-    | `"Dark Blessing"` | `poisonres` | 1 | 50 | 50 |
-    | `"Dark Blessing"` | `varregen` | 1 | 5 | 10 |
-    | `"Dark Blessing"` | `acutesenses` | 1 | | |
-    | `"Dark Blessing"` | `"Hit Points"` | 3 | 2 | 80 |
+    | `"Blessed"` | `morale` | 126 (18%) | 1 | 3 |
+    | `"Blessed"` | `hp` | 252 (36%) | 1 | 50 |
+    | `"Blessed"` | `mr` | 126 (18%) | 1 | 3 |
+    | `"Blessed"` | `str` | 126 (18%) | 1 | 1 |
+    | `"Blessed"` | `str` | 10 (1.43%) | 1 | 2 |
+    | `"Blessed"` | `protection` | 10 (1.43%) | 1 | 2 |
+    | `"Blessed"` | `awe` | 10 (1.43%) | 1 | 3 |
+    | `"Blessed"` | `fireaura` | 10 (1.43%) | 2 | 3 |
+    | `"Blessed"` | `pierceres` | 10 (1.43%) | | |
+    | `"Blessed"` | `"Divine Protection"` | 10 (1.43%) | 3 | 6 |
+    | `"Blessed"` | `holyvengeance` | 10 (1.43%) | 1 | 3 |
+    | `"Dark Blessing"` | `str` | 1 (7.69%) | 1 | 4 |
+    | `"Dark Blessing"` | `protection` | 1 (7.69%) | 1 | 3 |
+    | `"Dark Blessing"` | `fear` | 1 (7.69%) | 1 | 1 |
+    | `"Dark Blessing"` | `fireaura` | 1 (7.69%) | 2 | 6 |
+    | `"Dark Blessing"` | `fireres` | 1 (7.69%) | 50 | 100 |
+    | `"Dark Blessing"` | `coldres` | 1 (7.69%) | 50 | 100 |
+    | `"Dark Blessing"` | `shockres` | 1 (7.69%) | 50 | 50 |
+    | `"Dark Blessing"` | `poisonres` | 1 (7.69%) | 50 | 50 |
+    | `"Dark Blessing"` | `varregen` | 1 (7.69%) | 5 | 10 |
+    | `"Dark Blessing"` | `acutesenses` | 1 (7.69%) | | |
+    | `"Dark Blessing"` | `hp` | 3 (23.1%) | 2 | 80 |
 
 ## Example blessing pools { #example }
 
@@ -363,7 +363,7 @@ The starting entries and weights in `"Blessed"` and `"Dark Blessing"`.
     #!@addbless str 2 1 4
     #!@addbless fear 2 1 3
     #!@addbless "Double damage vs humans" 1
-    #!@addbless "Hit Points" 3 2 80
+    #!@addbless hp 3 2 80
     #!@end
 
     newritual "Song of Elbereth"
@@ -393,7 +393,7 @@ The starting entries and weights in `"Blessed"` and `"Dark Blessing"`.
     addbless str 2 1 4
     addbless fear 2 1 3
     addbless "Double damage vs humans" 1
-    addbless "Hit Points" 3 2 80
+    addbless hp 3 2 80
     end
 
     newritual "Song of Elbereth"
