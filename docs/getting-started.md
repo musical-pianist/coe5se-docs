@@ -7,7 +7,7 @@ A CoE5SE mod starts as a standard vanilla mod folder containing a `.c5m` file. Y
 
 ## CoE5SE on the main menu { #main-menu }
 
-Install CoE5SE from [GitHub](https://github.com/musical-pianist/coe5se#install) or [Nexus Mods](https://www.nexusmods.com/conquestofelysium5/mods/1). Once it is running, the main menu displays the CoE5SE banner in the top right and adds **Mod Settings** after **Mods**.
+Install CoE5SE from [GitHub](https://github.com/musical-pianist/coe5se#install) or [Nexus Mods](https://www.nexusmods.com/conquestofelysium5/mods/1). Start the game. If CoE5SE is loaded, you will see the gold CoE5SE version line at the bottom-left of the title screen and the **Mod Settings** button on the main menu.
 
 <div class="coe5se-shots" markdown>
 <figure markdown>
