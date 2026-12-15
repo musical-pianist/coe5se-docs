@@ -481,6 +481,8 @@ Commands from other pages that work after `newitem` or `selectitem`.
 | [`combatcaster`](monster-traits.md#combatcaster) | Monster Traits | Gives the Combat Caster trait. combatcaster 0 takes it off. |
 | [`hates`](monster-traits.md#hates) | Monster Traits | Makes the unit hate this kind: each turn, it has a 15% chance to kill one hated unit of its team on its square. |
 | [`hated`](monster-traits.md#hated) | Monster Traits | Makes the unit hated as this kind: each turn, a hater on its team and square has a 15% chance to kill it. |
+| [`forest`](monster-traits.md#forest) | Monster Traits | Gives the unit Forest Move: an army whose units all have it pays 2 action points less for forest squares, to a minimum of 1. |
+| [`jungle`](monster-traits.md#jungle) | Monster Traits | Gives the unit Jungle Move: an army whose units all have it pays 2 action points less for jungle squares, to a minimum of 1. |
 | [`rangebonus`](monster-traits.md#rangebonus) | Monster Traits | Adds bonus range to weapons and battle spells with range 2 or higher. Negative shortens range, and 0 removes it. |
 | [`mirrorcloaking`](monster-traits.md#mirrorcloaking) | Monster Traits | Disguises up to this many units on the square (including itself) as Vanara to other players. 0 removes. |
 | [`bringerofplenty`](monster-traits.md#bringerofplenty) | Monster Traits | Applies a one-time Blessing of Plenty (+1 permanent gold) to a matching gold-producing square at turn start. 0 removes. |

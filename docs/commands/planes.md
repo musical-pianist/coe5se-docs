@@ -55,6 +55,8 @@ Sets the plane's dimensions in squares. Required unless `planefile` supplies the
 - **w:** Width in squares, 1 to 999.
 - **h:** Height in squares, 1 to 159.
 
+The plane also gets a border of Void, 2 squares wide on each side and outside this size, so no monster walks off it. A plane whose outer squares are already Void gets none.
+
 === ".c5m"
 
     ```c5m

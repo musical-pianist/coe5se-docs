@@ -4,6 +4,11 @@
 
 The commands and pages each CoE5SE release added, newest first.
 
+## CoE5SE 3.12 { #v3-12 }
+
+- **[Weapon Traits](commands/weapon-traits.md)**: [`minrange`](commands/weapon-traits.md#minrange), [`chain`](commands/weapon-traits.md#chain), [`chainrange`](commands/weapon-traits.md#chainrange), [`chainchance`](commands/weapon-traits.md#chainchance), [`chainall`](commands/weapon-traits.md#chainall), [`chainfriend`](commands/weapon-traits.md#chainfriend), [`chainfrom`](commands/weapon-traits.md#chainfrom)
+- **[Monster Traits](commands/monster-traits.md)**: [`forest`](commands/monster-traits.md#forest), [`jungle`](commands/monster-traits.md#jungle)
+
 ## CoE5SE 3.11 { #v3-11 }
 
 [Release notes on GitHub](https://github.com/musical-pianist/coe5se/releases/tag/CoE5SE-v3.11.0)

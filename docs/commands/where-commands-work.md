@@ -49,6 +49,12 @@ Each place in **Declared in** matches the start command above the line.
 | [`bringerofplenty`](monster-traits.md#bringerofplenty) | Monster Traits | Monster, Magic item |
 | [`burnforest`](spell-modifiers.md#burnforest) | Spell Modifiers | Spell, Monster (vanilla command), Magic item (vanilla command) |
 | [`castermaxcast`](ritual-effects.md#castermaxcast) | Ritual Effects | Ritual only |
+| [`chain`](weapon-traits.md#chain) | Weapon Traits | Weapon only |
+| [`chainall`](weapon-traits.md#chainall) | Weapon Traits | Weapon only |
+| [`chainchance`](weapon-traits.md#chainchance) | Weapon Traits | Weapon only |
+| [`chainfriend`](weapon-traits.md#chainfriend) | Weapon Traits | Weapon only |
+| [`chainfrom`](weapon-traits.md#chainfrom) | Weapon Traits | Weapon only |
+| [`chainrange`](weapon-traits.md#chainrange) | Weapon Traits | Weapon only |
 | [`changeowner`](factions.md#names) | Factions | Event only |
 | [`choice`](mod-settings.md#choice) | Mod Settings | Setting only |
 | [`class`](factions.md#names) | Factions | Event only |
@@ -107,6 +113,7 @@ Each place in **Declared in** matches the start command above the line.
 | [`fixed`](mod-settings.md#fixed) | Mod Settings | Setting only |
 | [`fixedname`](commander-names.md#fixedname) | Commander Names | Monster only |
 | [`flylookcolor`](weapon-traits.md#flylookcolor) | Weapon Traits | Weapon only |
+| [`forest`](monster-traits.md#forest) | Monster Traits | Monster, Magic item, Terrain (vanilla command) |
 | [`fullforest`](terrain-scatter.md#fullforest) | Terrain Scatter | Terrain only |
 | [`gainbless`](blessing-pools.md#gainbless) | Blessing Pools | Ritual only |
 | [`gainrit`](monster-names.md#gainrit) | Monsters and Rituals by Name | Ritual only |
@@ -138,6 +145,7 @@ Each place in **Declared in** matches the start command above the line.
 | [`include`](other-commands.md#include) | Mod Files | Anywhere |
 | [`indestructible`](magic-items.md#indestructible) | Magic Items | Magic item only |
 | [`itemslots`](monster-traits.md#itemslots) | Monster Traits | Monster only |
+| [`jungle`](monster-traits.md#jungle) | Monster Traits | Monster, Magic item |
 | [`keepweapons`](monster-traits.md#keepweapons) | Monster Traits | Monster only |
 | [`key`](mod-settings.md#key) | Mod Settings | Setting only |
 | [`killres`](immunities.md#killres) | Immunities | Monster, Magic item |
@@ -155,6 +163,7 @@ Each place in **Declared in** matches the start command above the line.
 | [`maxraise`](corpses.md#maxraise) | Corpses | Ritual only |
 | [`message`](factions.md#names) | Factions | Event only |
 | [`+mincorpses`](corpses.md#mincorpses) | Corpses | Event only |
+| [`minrange`](weapon-traits.md#minrange) | Weapon Traits | Weapon only |
 | [`+minterrains`](planes.md#planereq) | Planes | Event only |
 | [`-minterrains`](planes.md#planereq) | Planes | Event only |
 | [`minunits`](factions.md#names) | Factions | Event only |

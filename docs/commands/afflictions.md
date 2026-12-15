@@ -63,37 +63,45 @@ Makes the affliction a battle affliction: `regeneration`, `fastheal`, the Elixir
 **Declared in:** [Affliction](where-commands-work.md#affliction), [Anywhere](where-commands-work.md#anywhere) (vanilla command)
 {: .declared-in }
 
-Sets the affliction's icon on the unit stats screen, inside a `newaffliction` block. Without `icon`, the affliction uses the Diseased icon.
+Sets the affliction's icon on the unit stats screen, inside a `newaffliction` block. On a plain `.c5m` line outside the block, `icon` is the vanilla command for your mod's 256 x 64 image, and an icon number or a 32 x 32 image there stops the game with its Mod Error. Without `icon`, the affliction uses the Diseased icon.
 
 - **nbr:** A vanilla icon number from `res.trs` (for example, `32` for a gold star on a red disc, or `211` for Magic Shield).
 - **file:** A 32 x 32 `.tga` or `.png` image in your mod's folder, starting with `./`.
 
 <!-- vale CoE5SE.Reports = NO -->
-An invalid number or missing file leaves the affliction with the Diseased icon (logged in `coe5mod.log`). A second mod's `icon` for the same affliction must match the first's, or it is ignored (logged in `coe5mod.log`).
+An invalid number or a missing file leaves the affliction with the Diseased icon, and an `icon` outside a block on a `#!@` line or in a `.c5se` is ignored (both logged in `coe5mod.log`). A second mod's `icon` for the same affliction must match the first's, or it is ignored (logged in `coe5mod.log`).
 <!-- vale CoE5SE.Reports = YES -->
 
 === ".c5m"
 
     ```c5m
-    icon 32
+    #!@newaffliction "Fading"
+    #!@icon 32
+    #!@end
     ```
 
     Or a custom picture in your mod's folder:
 
     ```c5m
-    icon "./fading.tga"
+    #!@newaffliction "Fading"
+    #!@icon "./fading.tga"
+    #!@end
     ```
 
 === ".c5se"
 
     ```c5se
+    newaffliction "Fading"
     icon 32
+    end
     ```
 
     Or a custom picture in your mod's folder:
 
     ```c5se
+    newaffliction "Fading"
     icon "./fading.tga"
+    end
     ```
 
 ## An affliction by string { #by-string }

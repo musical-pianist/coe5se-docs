@@ -195,6 +195,78 @@ Marks the unit as hated as that kind, so friendly units on the same square with 
     hated 1
     ```
 
+## Movement
+
+### forest <span class="new-badge">New</span> { #forest .command data-toc-label="forest" data-added="3.12" data-where="monster item terrain" }
+
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item), [Terrain](where-commands-work.md#terrain) (vanilla command)
+{: .declared-in }
+
+Gives the unit Forest Move: its army pays 2 action points less to enter a forest square, to a minimum of 1. Every unit in the army must have it, from the monster or a held item. Units that fly, float or teleport count as having it. `copystats` and `clearmove` affect this.
+
+=== ".c5m"
+
+    On:
+
+    ```c5m
+    forest
+    ```
+
+    Or off, on a unit that has it:
+
+    ```c5m
+    forest 0
+    ```
+
+=== ".c5se"
+
+    On:
+
+    ```c5se
+    forest
+    ```
+
+    Or off, on a unit that has it:
+
+    ```c5se
+    forest 0
+    ```
+
+### jungle <span class="new-badge">New</span> { #jungle .command data-toc-label="jungle" data-added="3.12" data-where="monster item" }
+
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
+
+Gives the unit Jungle Move: like [`forest`](#forest), but for jungle squares.
+
+=== ".c5m"
+
+    On:
+
+    ```c5m
+    #!@jungle
+    ```
+
+    Or off, on a unit that has it:
+
+    ```c5m
+    #!@jungle 0
+    ```
+
+=== ".c5se"
+
+    On:
+
+    ```c5se
+    jungle
+    ```
+
+    Or off, on a unit that has it:
+
+    ```c5se
+    jungle 0
+    ```
+
 ## Vanilla abilities
 
 Abilities that vanilla monsters already use, exposed here because the base game has no mod command for them.
@@ -745,6 +817,12 @@ Commands from other pages that work after `newmonster` or `selectmonster`.
     #!@itemslots "weapon" 2
     #!@itemslots "misc item" 2
     #!@keepweapons
+    forest
+
+    newmonster "Tracker of Far Harad"
+    copystats "Archer"
+    copyspr "Archer"
+    #!@jungle
     ```
 
 === ".c5se"
@@ -826,6 +904,12 @@ Commands from other pages that work after `newmonster` or `selectmonster`.
     itemslots "weapon" 2
     itemslots "misc item" 2
     keepweapons
+    forest
+
+    newmonster "Tracker of Far Harad"
+    copystats "Archer"
+    copyspr "Archer"
+    jungle
     ```
 
 ## Reference tables
