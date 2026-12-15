@@ -5,16 +5,16 @@ status: new
 
 # Weapon Traits
 
-Target weapons and spells at any monster trait or custom tag, widen beams, tint weapon visuals, or choose what slain victims turn into.
+Target weapons and spells at any monster trait or custom tag, set minimum ranges, chain hits to nearby units, widen beams, tint weapon visuals, or choose what slain victims turn into.
 
-Declare these commands after `newweapon` or `selectweapon`. Spells inherit them through their weapon. To stop a weapon's damage die from exploding, see [`noexplode`](noexplode.md).
+Declare these commands after `newweapon` or `selectweapon`. Spells inherit them through their weapon. A `clearwspec` line clears all of the commands on this page. To stop a weapon's damage die from exploding, see [`noexplode`](noexplode.md).
 
 !!! info "More in the CoE5 manual"
     Vanilla weapon commands are documented under ["Weapon Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=4).
 
 ## Targeting and damage by trait
 
-These commands match any vanilla monster trait, movement, or ability command (spelled as in ["Monster Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=14), such as `undead`, `inanimate`, `immortal`, `human`, `flying`, `stonebeing`, or `troll`), CoE5SE's [`small`](monster-traits.md#small) or [`combatcaster`](monster-traits.md#combatcaster), `fullhp` for a unit at full Hit Points, or `tag "<name>"` for a custom [tag](monster-traits.md#tag). Movement flags come from the monster or held items, traits and abilities also include temporary effects, and tags come from the monster only. `flying` does not include `float`, so list both if needed. A `clearwspec` line below these rules removes them.
+These commands match any vanilla monster trait, movement, or ability command (spelled as in ["Monster Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=14), such as `undead`, `inanimate`, `immortal`, `human`, `flying`, `stonebeing`, or `troll`), CoE5SE's [`small`](monster-traits.md#small) or [`combatcaster`](monster-traits.md#combatcaster), `fullhp` for a unit at full Hit Points, or `tag "<name>"` for a custom [tag](monster-traits.md#tag). Movement flags come from the monster or held items, traits and abilities also include temporary effects, and tags come from the monster only. `flying` does not include `float`, so list both if needed.
 
 <!-- vale CoE5SE.Reports = NO -->
 !!! warning "Match the manual's exact spelling and case"
@@ -127,11 +127,9 @@ Doubles the weapon's damage against units with this trait, like vanilla `stoneki
 **Declared in:** [Weapon](where-commands-work.md#weapon) only
 {: .declared-in }
 
-Sets the minimum range of the weapon. It never targets a unit closer than this, and does not fire in a round where every target is too close. `clearwspec` does not reset `minrange`.
+Sets the minimum range of the weapon, like the counterpart to vanilla `range`. The weapon never aims at a unit closer than this and skips firing if every target is too close, though an `aoe` can still catch nearer units. Pair a `range 4` weapon with a `minrange 5` weapon on the same monster for seamless close and long range with no gap; each fires when it has a target.
 
-A weapon with `range 4` and one with `minrange 5` leave no gap between them, and a monster with both fires each in a round where each has a target.
-
-- **squares:** Minimum range in squares. `0` or `1` removes it.
+- **squares:** Minimum range in squares. `0` or `1` removes the minimum.
 
 === ".c5m"
 
@@ -149,14 +147,14 @@ A weapon with `range 4` and one with `minrange 5` leave no gap between them, and
 
 ## Chaining
 
-Carry a weapon's hit on to one more unit, each time it wounds. `clearwspec` removes `chain`, `chainall`, `chainfriend` and `chainfrom`, but not `chainrange` and `chainchance`.
+Chain a weapon's attack to a nearby unit whenever it wounds, like chain lightning or spreading fire. The modifiers below require `chain` on the same weapon; without it they have no effect.
 
 ### chain <span class="new-badge">New</span> { #chain .command data-toc-label="chain" data-added="3.12" data-where="weapon" }
 
 **Declared in:** [Weapon](where-commands-work.md#weapon) only
 {: .declared-in }
 
-If the target is wounded by the weapon, the closest other enemy within the weapon's range of it is also hit by the same weapon. The projectile flies on from the wounded unit. The extra hit strikes one unit, even from a weapon with an `aoe`. It never chains again, and a `next` weapon follows only the first hit.
+Chains the weapon once whenever it wounds a target, firing the same weapon from the wounded unit to the closest living enemy within the weapon's range (never the attacker or the same unit). An `aoe` weapon can chain once per wounded unit, and each extra hit strikes a single target without parrying or evasion. Extra hits never chain again, and vanilla `next` triggers only on the initial hit.
 
 === ".c5m"
 
@@ -179,9 +177,9 @@ If the target is wounded by the weapon, the closest other enemy within the weapo
 **Declared in:** [Weapon](where-commands-work.md#weapon) only
 {: .declared-in }
 
-Sets how far from the wounded unit [`chain`](#chain) can reach, in place of the weapon's range.
+Sets how far from the wounded unit [`chain`](#chain) can reach, replacing the weapon's `range`.
 
-- **squares:** Range in squares, from 1 to 999.
+- **squares:** Reach in squares, from 1 to 999.
 
 === ".c5m"
 
@@ -202,9 +200,9 @@ Sets how far from the wounded unit [`chain`](#chain) can reach, in place of the 
 **Declared in:** [Weapon](where-commands-work.md#weapon) only
 {: .declared-in }
 
-Sets the chance for [`chain`](#chain) to carry on, rolled each time the weapon wounds a unit.
+Sets the percent chance for [`chain`](#chain) to trigger on each wound. Without this line, `chain` always triggers.
 
-- **percent:** Chance from 1 to 100. Without this line, `chain` always carries on.
+- **percent:** Chance from 1 to 100.
 
 === ".c5m"
 
@@ -225,7 +223,7 @@ Sets the chance for [`chain`](#chain) to carry on, rolled each time the weapon w
 **Declared in:** [Weapon](where-commands-work.md#weapon) only
 {: .declared-in }
 
-Makes [`chain`](#chain) carry on to the closest unit of either side, never the attacker. If a weapon has both `chainall` and [`chainfriend`](#chainfriend), the later line counts.
+Lets [`chain`](#chain) jump to the closest living unit on either side, never the attacker. If both `chainall` and [`chainfriend`](#chainfriend) appear on the same weapon, the later line wins.
 
 === ".c5m"
 
@@ -246,7 +244,7 @@ Makes [`chain`](#chain) carry on to the closest unit of either side, never the a
 **Declared in:** [Weapon](where-commands-work.md#weapon) only
 {: .declared-in }
 
-Makes [`chain`](#chain) carry on to the attacker's side only, never the attacker. It suits a weapon with vanilla `onlyfriend`, like a blessing.
+Restricts [`chain`](#chain) to the closest living unit on the attacker's side (including allies), never the attacker. Pairs with vanilla `onlyfriend` for chaining blessings and heals.
 
 === ".c5m"
 
@@ -269,9 +267,13 @@ Makes [`chain`](#chain) carry on to the attacker's side only, never the attacker
 **Declared in:** [Weapon](where-commands-work.md#weapon) only
 {: .declared-in }
 
-Makes [`chain`](#chain) carry on only from wounded units with this trait.
+Restricts [`chain`](#chain) so it triggers only from wounded units that had this trait before the hit.
 
-- **trait:** A monster trait, movement or ability command, `small`, `combatcaster`, `fullhp`, or `tag "<name>"`. Repeating `chainfrom` matches units with any listed trait.
+- **trait:** A monster trait, movement or ability command, `small`, `combatcaster`, `fullhp` (at full Hit Points before the hit), or `tag "<name>"`. Repeat `chainfrom` to allow any of several traits.
+
+<!-- vale CoE5SE.Reports = NO -->
+An unrecognized trait is ignored (logged in `coe5mod.log`), leaving the weapon to chain from every wound if no valid `chainfrom` remains.
+<!-- vale CoE5SE.Reports = YES -->
 
 === ".c5m"
 
@@ -310,7 +312,7 @@ Makes [`chain`](#chain) carry on only from wounded units with this trait.
 
 Widens a beam weapon beyond vanilla's one-square width, for breaths and beam spells that sweep multiple lanes. Works only on beam areas (`aoe` `10xx` or `50xx` in ["Weapon Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=6)) and has no effect on other `aoe` types.
 
-Like vanilla beams, side lanes hit friendly units unless the weapon has `onlyenemy`. Units aim wide beams as if they were one square wide (for now). `clearwspec` does not reset `beamwidth`. Use `beamwidth 1` to restore a single-square beam.
+Like vanilla beams, side lanes hit friendly units unless the weapon has `onlyenemy`. Units aim wide beams as if they were one square wide (for now). Use `beamwidth 1` to restore a single-square beam.
 
 - **width:** Beam width in squares, 1 to 15. Each lane runs the full beam length (`xx` of its `aoe`). Odd widths center on the aim line, and even widths put the extra lane on one side.
 - **lines:** Draws one narrow trail per lane instead of a single wide trail (optional). Best with thin looks like Energy Beam (`flylook 214`), since fire looks (`flylook 95`) blur together. Wide and multi-lane trails require a particle fly mode such as `flymode 4`, while a `flymode 1` sprite flies once down the center at normal size.
@@ -357,7 +359,7 @@ Like vanilla beams, side lanes hit friendly units unless the weapon has `onlyene
 **Declared in:** [Weapon](where-commands-work.md#weapon) only
 {: .declared-in }
 
-Tints the weapon's strike `look`, including its smoke particles. Dark colors barely show except on smoke. `clearwspec` leaves colors unchanged.
+Tints the weapon's strike `look`, including its smoke particles. Dark colors barely show except on smoke.
 
 - **smoke:** Tints only the smoke particles, overriding the color set by a plain `lookcolor` line (optional).
 - **red, green, blue:** Color channels from 0 to 255, like `playercolor`.
@@ -391,7 +393,7 @@ Tints the weapon's strike `look`, including its smoke particles. Dark colors bar
 **Declared in:** [Weapon](where-commands-work.md#weapon) only
 {: .declared-in }
 
-Tints the weapon's flight `flylook`, including its smoke particles. With `flymode 1`, the flying sprite keeps normal colors while its trail takes the tint. `clearwspec` leaves colors unchanged.
+Tints the weapon's flight `flylook`, including its smoke particles. With `flymode 1`, the flying sprite keeps normal colors while its trail takes the tint.
 
 - **smoke:** Tints only the flight smoke particles, overriding the color set by a plain `flylookcolor` line (optional).
 - **red, green, blue:** Color channels from 0 to 255.
@@ -427,7 +429,7 @@ Tints the weapon's flight `flylook`, including its smoke particles. With `flymod
 **Declared in:** [Weapon](where-commands-work.md#weapon) only
 {: .declared-in }
 
-Turns victims killed by the weapon into this monster instead of a Soulless. Like vanilla `reanimate`, it skips undead, tiny, ethereal, and inanimate victims, and the victim still leaves a corpse. A `clearwspec` line below it removes custom `reanimate` rules.
+Turns victims killed by the weapon into this monster instead of a Soulless. Like vanilla `reanimate`, it skips undead, tiny, ethereal, and inanimate victims, and the victim still leaves a corpse.
 
 - **type:** Restricts this line to victims leaving a specific [corpse type](corpses.md) or group (optional, vanilla or custom in double quotes). Typed lines are checked in order before an untyped fallback, and victims that match no line become Soulless. A second untyped line replaces the first. A word that isn't a type, like `Human`, makes the line a vanilla `reanimate`, and its monster is ignored.
 - **monster:** Target monster name in double quotes.
@@ -451,7 +453,7 @@ Turns victims killed by the weapon into this monster instead of a Soulless. Like
 **Declared in:** [Weapon](where-commands-work.md#weapon) only
 {: .declared-in }
 
-Turns victims killed by the weapon into this monster instead of the monster after the killer in the monster list. Like vanilla `mutate`, it skips inanimate and ethereal victims. A second `mutate` line replaces the first, and a `clearwspec` line below it removes custom `mutate` rules.
+Turns victims killed by the weapon into this monster instead of the monster after the killer in the monster list. Like vanilla `mutate`, it skips inanimate and ethereal victims. A second `mutate` line replaces the first.
 
 - **monster:** Target monster name in double quotes.
 

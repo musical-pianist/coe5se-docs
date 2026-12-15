@@ -10,7 +10,7 @@ Add afflictions to your mod, like the game's Diseased or Chest Wound. A unit's a
 !!! info "More in the game's manual"
     Vanilla affliction commands are in Illwinter's official modding manual, under ["Events"](https://www.illwinter.com/coe5/coe5modding.pdf#page=38) and ["Ritual Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=33).
 
-### newaffliction "&lt;name&gt;" <span class="new-badge">New</span> { #newaffliction .command data-toc-label="newaffliction" data-added="3.6" data-where="anywhere" }
+### newaffliction "&lt;name&gt;" { #newaffliction .command data-toc-label="newaffliction" data-added="3.6" data-where="anywhere" }
 
 **Declared in:** [Anywhere](where-commands-work.md#anywhere)
 {: .declared-in }
@@ -39,7 +39,7 @@ A Lua script gives it its effect with `coe5.afflictionEffect` ([`coe5_calls.lua`
     end
     ```
 
-### battleaff <span class="new-badge">New</span> { #battleaff .command data-toc-label="battleaff" data-added="3.6" data-where="affliction" }
+### battleaff { #battleaff .command data-toc-label="battleaff" data-added="3.6" data-where="affliction" }
 
 **Declared in:** [Affliction](where-commands-work.md#affliction) only
 {: .declared-in }
@@ -63,13 +63,13 @@ Makes the affliction a battle affliction: `regeneration`, `fastheal`, the Elixir
 **Declared in:** [Affliction](where-commands-work.md#affliction), [Anywhere](where-commands-work.md#anywhere) (vanilla command)
 {: .declared-in }
 
-Sets the affliction's icon on the unit stats screen, inside a `newaffliction` block. On a plain `.c5m` line outside the block, `icon` is the vanilla command for your mod's 256 x 64 image, and an icon number or a 32 x 32 image there stops the game with its Mod Error. Without `icon`, the affliction uses the Diseased icon.
+Sets the affliction's icon on the unit stats screen, declared inside a `newaffliction` block. Without `icon`, the affliction uses the Diseased icon.
 
-- **nbr:** A vanilla icon number from `res.trs` (for example, `32` for a gold star on a red disc, or `211` for Magic Shield).
+- **nbr:** A vanilla icon number from `res.trs`, `0` to `667` (for example, `32` for a gold star on a red disc, or `211` for Magic Shield).
 - **file:** A 32 x 32 `.tga` or `.png` image in your mod's folder, starting with `./`.
 
 <!-- vale CoE5SE.Reports = NO -->
-An invalid number or a missing file leaves the affliction with the Diseased icon, and an `icon` outside a block on a `#!@` line or in a `.c5se` is ignored (both logged in `coe5mod.log`). A second mod's `icon` for the same affliction must match the first's, or it is ignored (logged in `coe5mod.log`).
+Outside a `newaffliction` block, a plain `.c5m` `icon` line is vanilla's 256 x 64 mod banner command (so an icon number or 32 x 32 image triggers Mod Error), while a `#!@icon` or `.c5se` line is ignored. An invalid number or missing file falls back to the Diseased icon, and a conflicting `icon` on a later block with the same name is ignored; all silent failures are logged in `coe5mod.log`.
 <!-- vale CoE5SE.Reports = YES -->
 
 === ".c5m"

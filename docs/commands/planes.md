@@ -29,7 +29,7 @@ Declare a plane with `newplane`, followed by the commands below. Most can appear
 **Declared in:** [Anywhere](where-commands-work.md#anywhere)
 {: .declared-in }
 
-Declares a plane. Every plane needs a size and a base map: pair it with [`planesize`](#planesize) and [`planefill`](#planefill), [`planelike`](#planelike), or [`planefile`](#planefile).
+Declares a plane. Every plane needs a size and a base map: pair it with [`planesize`](#planesize) and [`planefill`](#planefill), [`planelike`](#planelike), or [`planefile`](#planefile). In new games, CoE5SE adds a 2-square border of Void outside every plane's edges (unless its outer squares are already Void) to keep ordinary independents on the map; monsters that like Void can still cross it.
 
 - **name:** In double quotes, case-insensitive. Must be unique across all planes, including vanilla full and short names (such as `"Celestial Plane"` and `"Celestial"`).
 
@@ -55,7 +55,7 @@ Sets the plane's dimensions in squares. Required unless `planefile` supplies the
 - **w:** Width in squares, 1 to 999.
 - **h:** Height in squares, 1 to 159.
 
-The plane also gets a border of Void, 2 squares wide on each side and outside this size, so no monster walks off it. A plane whose outer squares are already Void gets none.
+The automatic 2-square Void border sits outside these dimensions, so no drawn squares are lost (planes over 155 squares tall receive fewer border rows).
 
 === ".c5m"
 

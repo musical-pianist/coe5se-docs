@@ -5,7 +5,7 @@ status: new
 
 # Monster Traits
 
-Give monsters extra traits like Small, Combat Caster, or Hates, customize equipment slots, group alternate forms into one unique monster, or resize battlefield tokens up to 12 x 12 squares. You can also strip individual traits without clearing the rest.
+Give monsters extra traits like Small, Combat Caster, Hates, or Forest and Jungle Move, customize equipment slots, group alternate forms into one unique monster, or resize battlefield tokens up to 12 x 12 squares. You can also strip individual traits without clearing the rest.
 
 Declare these after `newmonster` or `selectmonster`. Commands that also work on magic items list **Magic item** under **Declared in**. Adding `0` after a trait removes it from the monster or magic item (for example, `small 0`); the same `0` removes a flag from a weapon, terrain, or ritual. CoE5SE also supports `0` on these vanilla traits:
 
@@ -202,20 +202,20 @@ Marks the unit as hated as that kind, so friendly units on the same square with 
 **Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item), [Terrain](where-commands-work.md#terrain) (vanilla command)
 {: .declared-in }
 
-Gives the unit Forest Move: its army pays 2 action points less to enter a forest square, to a minimum of 1. Every unit in the army must have it, from the monster or a held item. Units that fly, float or teleport count as having it. `copystats` and `clearmove` affect this.
+Gives the unit Forest Move, like vanilla `swamp`: an army pays 2 fewer action points to enter a forest square, to a minimum of 1. Every living unit in the army must have Forest Move (from the monster or a held item); flying, floating, and teleporting units count toward this, though an all-flying army still uses vanilla's air cost. `copystats` and `clearmove` affect this.
 
 === ".c5m"
 
     On:
 
     ```c5m
-    forest
+    #!@forest
     ```
 
     Or off, on a unit that has it:
 
     ```c5m
-    forest 0
+    #!@forest 0
     ```
 
 === ".c5se"
@@ -237,7 +237,7 @@ Gives the unit Forest Move: its army pays 2 action points less to enter a forest
 **Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
 {: .declared-in }
 
-Gives the unit Jungle Move: like [`forest`](#forest), but for jungle squares.
+Gives the unit Jungle Move. Works like [`forest`](#forest), but for jungle squares.
 
 === ".c5m"
 
@@ -637,7 +637,7 @@ Makes every equipped weapon item after the first add a new attack instead of rep
 
 ## Unique groups
 
-### uniquegroup "&lt;name&gt;" <span class="new-badge">New</span> { #uniquegroup .command data-toc-label="uniquegroup" data-added="3.6" data-where="monster" }
+### uniquegroup "&lt;name&gt;" { #uniquegroup .command data-toc-label="uniquegroup" data-added="3.6" data-where="monster" }
 
 **Declared in:** [Monster](where-commands-work.md#monster) only
 {: .declared-in }
@@ -817,7 +817,7 @@ Commands from other pages that work after `newmonster` or `selectmonster`.
     #!@itemslots "weapon" 2
     #!@itemslots "misc item" 2
     #!@keepweapons
-    forest
+    #!@forest
 
     newmonster "Tracker of Far Harad"
     copystats "Archer"
