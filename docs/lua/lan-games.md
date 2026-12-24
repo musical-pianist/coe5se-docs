@@ -108,11 +108,13 @@ Use [`nomultiplayer`](../commands/mod-loading.md#nomultiplayer) for single-playe
 
 ## Settings and keys
 
-`coe5.setting` returns the host's pick in a content mod and the local player's pick in a personal mod. On a LAN client, only a personal mod can set or rebind keys.
+`coe5.setting` returns the host's pick in a content mod and the local player's pick in a personal mod. On a LAN client, only a personal mod can set or rebind keys. Player picks never need to match across machines, though the settings each content mod declares must match (see below).
 
 ## Mod files must match
 
-If a content mod's `.c5m`, `.c5se`, or `.lua` files differ between machines, CoE5SE ends the game for everyone with `"CoE5SE: Mod files differ"`. In `.c5m` and `.c5se` files, `description`, comments, spacing, and settings blocks are ignored. Personal and `nomultiplayer` mods are not compared.
+If a content mod differs between machines in its `.c5m`, `.c5se`, included files, `.lua` scripts, declared settings (names, types, defaults, option counts, layout, and `selectsetting` defaults), or `transportmap` battle maps, CoE5SE ends the game for everyone with `"CoE5SE: Mod files differ"` (naming the mod and what differs: `scripts`, `settings`, `battle maps`, or `.c5m or .c5se`).
+
+In `.c5m` and `.c5se` files, `description`, comments, spacing, and setting text (labels, tips, option text, headings, and page labels) are ignored, so translated copies still join. Personal and `nomultiplayer` mods are not compared.
 
 !!! warning "Ship .lua changes to every player at once"
     Each `.lua` file in your mod's folder is hashed whole, comments included, loaded or not. One player with an edited copy ends the game. One player who injects Lua not hashed immediately crashes the game.

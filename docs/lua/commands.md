@@ -17,13 +17,13 @@ Normal `<ModName>.lua` scripts load on the first main menu frame, after CoE5 has
 
 ## Pass levels
 
-Handlers receive `level` (`t.level` on alter hooks) showing which mod pass is running:
+Handlers receive `level` (`line.level` on alter hooks) showing which mod pass is running:
 
 | Level | What CoE5 is reading |
 | --- | --- |
 | `1` | Mod info (`icon`, `description`, `modprio`, `coeversion`, `modversion`) |
 | `2` | Content definitions (monsters, weapons, items, classes, rituals, terrains) |
-| `3` | Event execution during play (`t.event`, `t.player`, `t.squareEvent`, `t.x`, `t.y`) |
+| `3` | Event execution during play (`line.event`, `line.player`, `line.squareEvent`, `line.x`, `line.y`) |
 | `4` | Asset checks (`spr1`, `spr2`, `spr`, `sample`) |
 
 ## Hook summary
@@ -52,7 +52,7 @@ end)
 ## Altering vanilla commands
 
 - **`coe5.alterCommand(command, fn)`:** Runs before parsing on every line starting with `command` across all enabled `.c5m` and `.c5se` files and map events, in mod load order. Return `nil` to keep the line unchanged, a single-line replacement string under 50,000 bytes (fed to later hooks and the parser, CoE5SE commands included), or `false` or `""` to drop it.
-- **`coe5.alterCommandAfter(command, fn)`:** Runs after a vanilla content command parses. Its table `t` carries the active record indices (`t.monster`, `t.weapon`, `t.item`, `t.class`, `t.terrain`, `t.ritual`, each `-1` if none) so you can adjust fields immediately with `coe5.set`.
+- **`coe5.alterCommandAfter(command, fn)`:** Runs after a vanilla content command parses. Its table `line` carries the active record indices (`line.monster`, `line.weapon`, `line.item`, `line.class`, `line.terrain`, `line.ritual`, each `-1` if none) so you can adjust fields immediately with `coe5.set`.
 
 ## Altering vanilla events
 

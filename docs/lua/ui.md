@@ -53,7 +53,7 @@ end
 - **`coe5.showMessageBox(title, text)`:** Displays a modal Ok box immediately during a human turn and blocks until closed. Lines do not wrap automatically, so insert `\n` manually. Returns `false` when refused (LAN host, LAN client outside a turn, wait screens, AI turns, or route planning).
 - **`coe5.sendMessage(player, title, text)`:** Adds a message to a human player's **Messages** window (or `coe5.message.everyHuman` for all humans). Refused on LAN clients.
 - **`coe5.setting(name)`:** Reads a setting declared in `<ModName>.c5se` ([Mod Settings](../commands/mod-settings.md)), matching case-insensitively. Returns `true` or `false` for `onoff`, a `0`-based index for `choice`, or a key code for `key`. Read it live each time you need it; if cached at startup, add `restart` to the setting declaration.
-- **`coe5.translate(text)`:** Returns the active translation from [language blocks](../commands/languages.md) (or `text` unchanged if none matches or `%` format codes differ). Store untranslated strings and translate where displayed. Translate format strings before calling `string.format`: `string.format(coe5.translate("Rolled %d of %d"), a, b)`.
+- **`coe5.translate(text)`:** Returns the active translation from [language blocks](../commands/languages.md) (or `text` unchanged if none matches or `%` format codes differ). Store untranslated strings and translate where displayed. Translate format strings before calling `string.format`: `string.format(coe5.translate("Rolled %d of %d"), rolled, needed)`.
 <!-- vale CoE5SE.Reports = YES -->
 
 ## Hotkeys and key actions

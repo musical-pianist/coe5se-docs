@@ -13,17 +13,21 @@ Each place in **Declared in** matches the start command above the line.
 | <span id="monster"></span>Monster | `newmonster` or `selectmonster` |
 | <span id="magic-item"></span>Magic item | `newitem` or `selectitem` |
 | <span id="weapon"></span>Weapon | `newweapon` or `selectweapon` |
-| <span id="spell"></span>Spell | `newspell` |
+| <span id="spell"></span>Spell | `newspell` or `selectspell` |
 | <span id="ritual"></span>Ritual | `newritual` or `selectritual` |
 | <span id="event"></span>Event | `playerevent` or `squareevent` |
 | <span id="class"></span>Class | `newclass` or `selectclass` |
 | <span id="terrain"></span>Terrain | `selectterr` |
 | <span id="plane"></span>Plane | `newplane` |
-| <span id="faction"></span>Faction | `newfaction` |
-| <span id="affliction"></span>Affliction | `newaffliction` |
-| <span id="blessing-pool"></span>Blessing pool | `newblesspool` or `selectblesspool` |
-| <span id="setting"></span>Setting | `newsetting` |
-| <span id="name-list"></span>Name list | `newnametype` |
+| <span id="faction"></span>Faction | `newfaction` or `selectfaction` |
+| <span id="affliction"></span>Affliction | `newaffliction` or `selectaffliction` |
+| <span id="blessing-pool"></span>Blessing pool | `newblesspool`, `selectglobalblesspool`, or `selectblesspool` |
+| <span id="setting"></span>Setting | `newsetting` or `selectsetting` |
+| <span id="language"></span>Language | `language` |
+| <span id="name-list"></span>Name list | `newnametype` or `selectnametype` |
+| <span id="sprite-pack"></span>Sprite pack | `newspritepack` or `selectspritepack` |
+| <span id="visual-effect"></span>Visual effect | `newvfx` or `selectvfx` |
+| <span id="corpse-type"></span>Corpse type | `newcorpsetype` or `selectcorpsetype` |
 | <span id="anywhere"></span>Anywhere | None (a start command, or a command that needs none) |
 
 ## Commands { #commands }
@@ -33,48 +37,89 @@ Each place in **Declared in** matches the start command above the line.
 | Command | Page | Declared in |
 | --- | --- | --- |
 | [`addbless`](blessing-pools.md#addbless) | Blessing Pools | Blessing pool only |
+| [`addcorpsetype`](corpses.md#addcorpsetype) | Corpses | Corpse type only |
 | [`addname`](commander-names.md#addname) | Commander Names | Name list only |
 | [`addresources`](factions.md#names) | Factions | Event only |
+| [`addstring`](afflictions.md#affliction-addstring) | Afflictions | Affliction, Event (vanilla command) |
+| [`addstring`](events.md#addstring) | Event Logic | Event only |
 | [`affres "<name>" <chance>`](afflictions.md#by-string) | Afflictions | Monster, Magic item |
 | [`afftarg "<name>"`](afflictions.md#by-string) | Afflictions | Ritual only |
 | [`aiclass`](classes.md#aiclass) | Classes | Class only |
 | [`aionlyplane`](planes.md#planereq) | Planes | Ritual only |
 | [`aiplayer`](factions.md#names) | Factions | Event only |
+| [`alterterrain`](events.md#alterterrain) | Event Logic | Event only |
+| [`armor <value>`](afflictions.md#stat-changes) | Afflictions | Affliction only |
 | [`armyowner`](factions.md#names) | Factions | Event only |
 | [`atavirec`](recruitment.md#atavirec) | Recruitment Bonuses | Class, Terrain |
 | [`banishplane`](monster-traits.md#banishplane) | Monster Traits | Monster, Magic item |
 | [`battleaff`](afflictions.md#battleaff) | Afflictions | Affliction only |
 | [`battlesize`](monster-traits.md#battlesize) | Monster Traits | Monster only |
+| [`beamlines`](weapon-traits.md#beamlines) | Weapon Traits | Weapon only |
 | [`beamwidth`](weapon-traits.md#beamwidth) | Weapon Traits | Weapon only |
+| [`blessname`](blessing-pools.md#blessname) | Blessing Pools | Blessing pool only |
 | [`bringerofplenty`](monster-traits.md#bringerofplenty) | Monster Traits | Monster, Magic item |
 | [`burnforest`](spell-modifiers.md#burnforest) | Spell Modifiers | Spell, Monster (vanilla command), Magic item (vanilla command) |
+| [`bypassnoheal`](army-healing.md#bypassnoheal) | Army Healing | Spell, Monster, Magic item |
 | [`castermaxcast`](ritual-effects.md#castermaxcast) | Ritual Effects | Ritual only |
 | [`chain`](weapon-traits.md#chain) | Weapon Traits | Weapon only |
 | [`chainall`](weapon-traits.md#chainall) | Weapon Traits | Weapon only |
 | [`chainchance`](weapon-traits.md#chainchance) | Weapon Traits | Weapon only |
 | [`chainfriend`](weapon-traits.md#chainfriend) | Weapon Traits | Weapon only |
-| [`chainfrom`](weapon-traits.md#chainfrom) | Weapon Traits | Weapon only |
 | [`chainrange`](weapon-traits.md#chainrange) | Weapon Traits | Weapon only |
+| [`chainreq`](weapon-traits.md#chainfrom) | Weapon Traits | Weapon only |
 | [`changeowner`](factions.md#names) | Factions | Event only |
 | [`choice`](mod-settings.md#choice) | Mod Settings | Setting only |
 | [`class`](factions.md#names) | Factions | Event only |
 | [`classhero`](classes.md#classhero) | Classes | Class only |
+| [`clearaffliction`](afflictions.md#clearaffliction) | Afflictions | Affliction only |
 | [`clearblesspool`](blessing-pools.md#clearblesspool) | Blessing Pools | Blessing pool only |
 | [`clearclasshero`](classes.md#clearclasshero) | Classes | Class only |
+| [`clearcorpsetype`](corpses.md#clearcorpsetype) | Corpses | Corpse type only |
+| [`clearfaction`](factions.md#clearfaction) | Factions | Faction only |
 | [`clearmove`](magic-items.md#clearmove) | Magic Items | Magic item, Monster (vanilla command) |
+| [`clearnametype`](commander-names.md#clearnametype) | Commander Names | Name list only |
 | [`clearspec`](magic-items.md#clearspec) | Magic Items | Magic item, Monster (vanilla command), Terrain (vanilla command) |
+| [`clearspell`](spells.md#clearspell) | Spells | Spell only |
+| [`clearvfx`](weapon-traits.md#clearvfx) | Weapon Traits | Visual effect only |
 | [`clearweapons`](magic-items.md#clearweapons) | Magic Items | Magic item, Monster (vanilla command) |
 | [`combatcaster`](monster-traits.md#combatcaster) | Monster Traits | Monster, Magic item |
 | [`consumableitem`](magic-items.md#consumableitem) | Magic Items | Magic item only |
+| [`copyblesspool`](blessing-pools.md#copyblesspool) | Blessing Pools | Blessing pool only |
+| [`copyvfx`](weapon-traits.md#copyvfx) | Weapon Traits | Visual effect only |
 | [`corpsetype`](corpses.md#corpsekind) | Corpses | Monster only |
 | [`cureoneaff`](magic-items.md#cureoneaff) | Magic Items | Magic item, Ritual (vanilla command), Event (vanilla command) |
 | [`cureoneaff "<name>"`](afflictions.md#by-string) | Afflictions | Event only |
 | [`cureoneaff "<name>" <chance>`](afflictions.md#by-string) | Afflictions | Ritual only |
 | [`default`](mod-settings.md#default) | Mod Settings | Setting only |
+| [`descr`](blessing-pools.md#descr) | Blessing Pools | Blessing pool, Monster (vanilla command), Magic item (vanilla command), Ritual (vanilla command) |
+| [`disableevent`](events.md#disableevent) | Event Logic | Anywhere |
+| [`dmg "<name>" [<chance>]`](afflictions.md#by-string) | Afflictions | Weapon only |
 | [`doesntaffect`](weapon-traits.md#doesntaffect) | Weapon Traits | Weapon only |
 | [`doubledmgvs`](weapon-traits.md#doubledmgvs) | Weapon Traits | Weapon only |
 | [`else`](events.md#else) | Event Logic | Event only |
 | [`elseif`](events.md#elseif) | Event Logic | Event only |
+| [`enchadventurer`](ritual-effects.md#enchadventurer) | Ritual Effects | Ritual only |
+| [`enchbrigand`](ritual-effects.md#enchbrigand) | Ritual Effects | Ritual only |
+| [`enchenemygold`](ritual-effects.md#enchenemygold) | Ritual Effects | Ritual only |
+| [`enchenemyiron`](ritual-effects.md#enchenemyiron) | Ritual Effects | Ritual only |
+| [`enchenemysummon`](ritual-effects.md#enchenemysummon) | Ritual Effects | Ritual only |
+| [`enchenemytrade`](ritual-effects.md#enchenemytrade) | Ritual Effects | Ritual only |
+| [`enchfort`](ritual-effects.md#enchfort) | Ritual Effects | Ritual only |
+| [`enchgold`](ritual-effects.md#enchgold) | Ritual Effects | Ritual only |
+| [`enchgoldbonus`](ritual-effects.md#enchgoldbonus) | Ritual Effects | Ritual only |
+| [`enchherereq`](ritual-effects.md#enchherereq) | Ritual Effects | Ritual only |
+| [`enchhide`](ritual-effects.md#enchhide) | Ritual Effects | Ritual only |
+| [`enchiron`](ritual-effects.md#enchiron) | Ritual Effects | Ritual only |
+| [`enchironbonus`](ritual-effects.md#enchironbonus) | Ritual Effects | Ritual only |
+| [`enchitem`](ritual-effects.md#enchitem) | Ritual Effects | Ritual only |
+| [`enchlibrary`](ritual-effects.md#enchlibrary) | Ritual Effects | Ritual only |
+| [`enchmerc`](ritual-effects.md#enchmerc) | Ritual Effects | Ritual only |
+| [`enchminebonus`](ritual-effects.md#enchminebonus) | Ritual Effects | Ritual only |
+| [`enchpirate`](ritual-effects.md#enchpirate) | Ritual Effects | Ritual only |
+| [`enchseabonus`](ritual-effects.md#enchseabonus) | Ritual Effects | Ritual only |
+| [`enchsummon`](ritual-effects.md#enchsummon) | Ritual Effects | Ritual only |
+| [`enchtrade`](ritual-effects.md#enchtrade) | Ritual Effects | Ritual only |
+| [`enchtradebonus`](ritual-effects.md#enchtradebonus) | Ritual Effects | Ritual only |
 | [`excludecorpses`](corpses.md#excludecorpses) | Corpses | Ritual only |
 | [`extralife`](magic-items.md#extralife) | Magic Items | Magic item only |
 | [`eyeitem`](magic-items.md#eyeitem) | Magic Items | Magic item only |
@@ -93,6 +138,9 @@ Each place in **Declared in** matches the start command above the line.
 | [`factionmonument`](factions.md#factionmonument) | Factions | Faction only |
 | [`factionmonumentevent`](factions.md#factionmonumentevent) | Factions | Faction only |
 | [`factionmonumentrule`](factions.md#factionmonumentrule) | Factions | Faction only |
+| [`factionname`](factions.md#factionname) | Factions | Faction only |
+| [`factionnews`](factions.md#factionnews) | Factions | Faction only |
+| [`factionplane`](factions.md#factionplane) | Factions | Faction only |
 | [`factionplaneshift`](factions.md#factionplaneshift) | Factions | Faction only |
 | [`factionpopulate`](factions.md#factionpopulate) | Factions | Faction only |
 | [`factionpopulateterrain`](factions.md#factionpopulateterrain) | Factions | Faction only |
@@ -112,7 +160,11 @@ Each place in **Declared in** matches the start command above the line.
 | [`feebleres`](immunities.md#feebleres) | Immunities | Monster, Magic item |
 | [`fixed`](mod-settings.md#fixed) | Mod Settings | Setting only |
 | [`fixedname`](commander-names.md#fixedname) | Commander Names | Monster only |
-| [`flylookcolor`](weapon-traits.md#flylookcolor) | Weapon Traits | Weapon only |
+| [`flyvfx`](weapon-traits.md#flyvfx) | Weapon Traits | Weapon only |
+| [`flyvfxcolor`](weapon-traits.md#flylookcolor) | Weapon Traits | Weapon only |
+| [`flyvfxsmokecolor`](weapon-traits.md#flyvfxsmokecolor) | Weapon Traits | Weapon only |
+| [`fontlanguage`](languages.md#fontlanguage) | Languages | Anywhere |
+| [`forcesociety`](other-commands.md#forcesociety) | Mod Files | Anywhere |
 | [`forest`](monster-traits.md#forest) | Monster Traits | Monster, Magic item, Terrain (vanilla command) |
 | [`fullforest`](terrain-scatter.md#fullforest) | Terrain Scatter | Terrain only |
 | [`gainbless`](blessing-pools.md#gainbless) | Blessing Pools | Ritual only |
@@ -120,7 +172,9 @@ Each place in **Declared in** matches the start command above the line.
 | [`group`](mod-settings.md#group) | Mod Settings | Setting only |
 | [`growkills`](growth.md#growkills) | Growth | Monster only |
 | [`growoffs`](growth.md#growoffs) | Growth | Monster only |
+| [`growtime`](afflictions.md#growtime) | Afflictions | Affliction, Monster (vanilla command) |
 | [`growxp`](growth.md#growxp) | Growth | Monster only |
+| [`guildsquareench`](ritual-effects.md#guildsquareench) | Ritual Effects | Ritual only |
 | [`hasaffunithere`](factions.md#names) | Factions | Event only |
 | [`+hasaffunithere <player> "<name>"`](afflictions.md#by-string) | Afflictions | Event only |
 | [`hascom`](factions.md#names) | Factions | Event only |
@@ -137,30 +191,42 @@ Each place in **Declared in** matches the start command above the line.
 | [`heallivingarmy`](army-healing.md#heallivingarmy) | Army Healing | Spell only |
 | [`heartclaim`](terrain-scatter.md#heartclaim) | Terrain Scatter | Terrain only |
 | [`heartitem`](magic-items.md#heartitem) | Magic Items | Magic item only |
+| [`holy`](blessing-pools.md#holy) | Blessing Pools | Monster, Magic item |
+| [`homeplane`](monster-traits.md#homeplane) | Monster Traits | Monster, Magic item |
 | [`hotconvert`](terrain-scatter.md#hotconvert) | Terrain Scatter | Terrain only |
+| [`hp <value>`](afflictions.md#stat-changes) | Afflictions | Affliction only |
 | [`humanplayer`](factions.md#names) | Factions | Event only |
 | [`humanrec`](recruitment.md#humanrec) | Recruitment Bonuses | Class, Terrain |
 | [`icon`](afflictions.md#icon) | Afflictions | Affliction, Anywhere (vanilla command) |
 | [`if`](events.md#if) | Event Logic | Event only |
 | [`include`](other-commands.md#include) | Mod Files | Anywhere |
+| [`incsquareench`](ritual-effects.md#incsquareench) | Ritual Effects | Ritual only |
 | [`indestructible`](magic-items.md#indestructible) | Magic Items | Magic item only |
+| [`itemgroup`](magic-items.md#itemgroup) | Magic Items | Magic item only |
+| [`itemgrouponly`](ritual-effects.md#itemgrouponly) | Ritual Effects | Ritual only |
 | [`itemslots`](monster-traits.md#itemslots) | Monster Traits | Monster only |
 | [`jungle`](monster-traits.md#jungle) | Monster Traits | Monster, Magic item |
+| [`keepspellpaths`](spell-paths.md#keepspellpaths) | Spell Paths | Monster only |
 | [`keepweapons`](monster-traits.md#keepweapons) | Monster Traits | Monster only |
 | [`key`](mod-settings.md#key) | Mod Settings | Setting only |
 | [`killres`](immunities.md#killres) | Immunities | Monster, Magic item |
+| [`killunit`](afflictions.md#killunit) | Afflictions | Affliction, Event (vanilla command) |
 | [`label`](mod-settings.md#label) | Mod Settings | Setting only |
 | [`language`](languages.md#language) | Languages | Anywhere |
+| [`languagename`](languages.md#languagename) | Languages | Language only |
 | [`level`](spells.md#level) | Spells | Spell, Ritual (vanilla command) |
 | [`libraryrec`](recruitment.md#libraryrec) | Recruitment Bonuses | Class, Terrain |
 | [`limitgem`](monster-traits.md#limitgem) | Monster Traits | Monster, Magic item |
-| [`lookcolor`](weapon-traits.md#lookcolor) | Weapon Traits | Weapon only |
 | [`magictattoo`](monster-traits.md#magictattoo) | Monster Traits | Monster only |
 | [`makeaff`](magic-items.md#makeaff) | Magic Items | Magic item, Event (vanilla command) |
 | [`makeaff "<name>"`](afflictions.md#by-string) | Afflictions | Event only |
+| [`makeaff "<name>" [<chance>]`](afflictions.md#by-string) | Afflictions | Magic item only |
 | [`makeben`](magic-items.md#makeben) | Magic Items | Magic item, Event (vanilla command) |
+| [`matchmod`](mod-loading.md#matchmod) | Mod Loading | Visual effect, Sprite pack, Setting |
+| [`matchspellpath`](spells.md#matchspellpath) | Spells | Spell only |
 | [`maxdata`](other-commands.md#maxdata) | Mod Files | Anywhere |
 | [`maxraise`](corpses.md#maxraise) | Corpses | Ritual only |
+| [`message`](afflictions.md#message) | Afflictions | Affliction, Event (vanilla command) |
 | [`message`](factions.md#names) | Factions | Event only |
 | [`+mincorpses`](corpses.md#mincorpses) | Corpses | Event only |
 | [`minrange`](weapon-traits.md#minrange) | Weapon Traits | Weapon only |
@@ -171,6 +237,8 @@ Each place in **Declared in** matches the start command above the line.
 | [`-minunits`](planes.md#planereq) | Planes | Event only |
 | [`minunitshere`](factions.md#names) | Factions | Event only |
 | [`mirrorcloaking`](monster-traits.md#mirrorcloaking) | Monster Traits | Monster, Magic item |
+| [`morale <value>`](afflictions.md#stat-changes) | Afflictions | Affliction only |
+| [`mr <value>`](afflictions.md#stat-changes) | Afflictions | Affliction only |
 | [`mutate`](weapon-traits.md#mutate) | Weapon Traits | Weapon only |
 | [`needcorpses`](corpses.md#needcorpses) | Corpses | Ritual only |
 | [`needs_script_extender`](mod-loading.md#needs-script-extender) | Mod Loading | Anywhere |
@@ -192,7 +260,11 @@ Each place in **Declared in** matches the start command above the line.
 | [`newspell3`](spell-paths.md#spellweapon) | Spell Paths | Ritual only |
 | [`newspellpath`](spell-paths.md#newspellpath) | Spell Paths | Anywhere |
 | [`newspritepack`](terrain-scatter.md#newspritepack) | Terrain Scatter | Anywhere |
+| [`newunits`](afflictions.md#affliction-newunits) | Afflictions | Affliction, Event (vanilla command) |
+| [`newunits`](events.md#newunits) | Event Logic | Event only |
 | [`newunits`](factions.md#names) | Factions | Event only |
+| [`newvfx`](weapon-traits.md#newvfx) | Weapon Traits | Anywhere |
+| [`noenchherereq`](ritual-effects.md#noenchherereq) | Ritual Effects | Ritual only |
 | [`noexplode`](noexplode.md#noexplode) | Exploding Dice | Weapon, Ritual, Anywhere |
 | [`nogathererrec`](recruitment.md#nogathererrec) | Recruitment Bonuses | Class, Terrain |
 | [`nomercs`](classes.md#nomercs) | Classes | Class only |
@@ -208,7 +280,6 @@ Each place in **Declared in** matches the start command above the line.
 | [`ownsloc`](factions.md#names) | Factions | Event only |
 | [`ownsloctarg`](factions.md#names) | Factions | Event only |
 | [`parent`](mod-settings.md#parent) | Mod Settings | Setting only |
-| [`path`](spells.md#path) | Spells | Spell only |
 | [`pathboost`](spell-paths.md#spellweapon) | Spell Paths | Magic item only |
 | [`personalmod`](mod-loading.md#personalmod) | Mod Loading | Anywhere |
 | [`petrifyres`](immunities.md#petrifyres) | Immunities | Monster, Magic item |
@@ -232,51 +303,78 @@ Each place in **Declared in** matches the start command above the line.
 | [`planezoneswap`](planes.md#planezoneswap) | Planes | Plane only |
 | [`planezoneunits`](planes.md#planezoneunits) | Planes | Plane only |
 | [`player`](factions.md#names) | Factions | Event only |
-| [`playercolor`](factions.md#names) | Factions | Event only |
+| [`playercolor`](factions.md#names) | Factions | Anywhere |
 | [`polymorphres`](immunities.md#polymorphres) | Immunities | Monster, Magic item |
 | [`priestrec`](recruitment.md#priestrec) | Recruitment Bonuses | Class, Terrain |
 | [`prioritylearn`](spell-modifiers.md#prioritylearn) | Spell Modifiers | Spell only |
 | [`promoteunits`](factions.md#names) | Factions | Event only |
 | [`promplayer`](factions.md#names) | Factions | Ritual only |
+| [`purgeguilds`](ritual-effects.md#purgeguilds) | Ritual Effects | Ritual only |
 | [`putcorpses`](corpses.md#putcorpses) | Corpses | Ritual, Event |
 | [`raiseanimals`](corpses.md#raisedead) | Corpses | Ritual only |
 | [`raisecorpses`](corpses.md#raisecorpses) | Corpses | Ritual only |
 | [`raisedead`](corpses.md#raisedead) | Corpses | Ritual only |
+| [`raiseinto`](corpses.md#raiseinto) | Corpses | Ritual only |
 | [`randartifact`](ritual-effects.md#randartifact) | Ritual Effects | Ritual only |
 | [`randitemloc`](ritual-effects.md#randitemloc) | Ritual Effects | Ritual only |
 | [`randloc`](planes.md#planereq) | Planes | Event only |
 | [`randnewitemloc`](ritual-effects.md#randnewitemloc) | Ritual Effects | Ritual only |
 | [`randomequip`](ritual-effects.md#randomequip) | Ritual Effects | Ritual only |
 | [`rangebonus`](monster-traits.md#rangebonus) | Monster Traits | Monster, Magic item |
+| [`rank <value>`](afflictions.md#stat-changes) | Afflictions | Affliction only |
 | [`reanimate`](weapon-traits.md#reanimate) | Weapon Traits | Weapon only |
+| [`reanimatecorpse`](weapon-traits.md#reanimatecorpse) | Weapon Traits | Weapon only |
+| [`reanimateinto`](weapon-traits.md#reanimateinto) | Weapon Traits | Weapon only |
 | [`reclimiter`](recruitment.md#reclimiter) | Recruitment Bonuses | Class, Terrain |
+| [`recname`](recruitment.md#recname) | Recruitment Bonuses | Class, Terrain |
+| [`recvariant`](recruitment.md#recvariant) | Recruitment Bonuses | Class, Terrain |
+| [`recxcom`](recruitment.md#recxcom) | Recruitment Bonuses | Class, Terrain |
+| [`recxunits`](recruitment.md#recxunits) | Recruitment Bonuses | Class, Terrain |
 | [`reformplane`](monster-traits.md#reformplane) | Monster Traits | Monster, Magic item |
 | [`removebless`](blessing-pools.md#removebless) | Blessing Pools | Blessing pool only |
 | [`removecorpses`](corpses.md#mincorpses) | Corpses | Event only |
+| [`remsquareench`](ritual-effects.md#remsquareench) | Ritual Effects | Ritual only |
 | [`requires`](mod-loading.md#requires) | Mod Loading | Anywhere |
 | [`restart`](mod-settings.md#restart) | Mod Settings | Setting only |
 | [`reveal`](factions.md#names) | Factions | Event only |
 | [`revertowner`](factions.md#names) | Factions | Monster only |
 | [`ritualmenu`](ritual-effects.md#ritualmenu) | Ritual Effects | Ritual only |
-| [`selectblesspool`](blessing-pools.md#selectblesspool) | Blessing Pools | Anywhere |
+| [`selectaffliction`](afflictions.md#selectaffliction) | Afflictions | Anywhere |
+| [`selectblesspool`](blessing-pools.md#selectblesspool) | Blessing Pools | Class only |
 | [`selectclass`](classes.md#selectclass) | Classes | Anywhere |
+| [`selectcorpsetype`](corpses.md#selectcorpsetype) | Corpses | Anywhere |
+| [`selectfaction`](factions.md#selectfaction) | Factions | Anywhere |
+| [`selectglobalblesspool`](blessing-pools.md#selectglobalblesspool) | Blessing Pools | Anywhere |
+| [`selectnametype`](commander-names.md#selectnametype) | Commander Names | Anywhere |
+| [`selectsetting`](mod-settings.md#selectsetting) | Mod Settings | Anywhere |
+| [`selectsettingpage`](mod-settings.md#selectsettingpage) | Mod Settings | Anywhere |
+| [`selectspell`](spells.md#selectspell) | Spells | Anywhere |
 | [`selectspellpath`](spell-paths.md#selectspellpath) | Spell Paths | Anywhere |
+| [`selectspritepack`](terrain-scatter.md#selectspritepack) | Terrain Scatter | Anywhere |
+| [`selectvfx`](weapon-traits.md#selectvfx) | Weapon Traits | Anywhere |
 | [`setplane`](planes.md#planereq) | Planes | Ritual only |
 | [`setplayer`](factions.md#names) | Factions | Ritual only |
 | [`+setting`](mod-settings.md#setting) | Mod Settings | Event only |
 | [`slowcast`](spell-modifiers.md#slowcast) | Spell Modifiers | Spell only |
 | [`small`](monster-traits.md#small) | Monster Traits | Monster, Magic item |
 | [`spawnoffs`](monster-names.md#spawnoffs) and the rest | Monsters and Rituals by Name | Monster only |
-| [`spellweapon`](spell-paths.md#spellweapon) | Spell Paths | Monster only |
+| [`spellpath`](spells.md#path) | Spells | Spell only |
+| [`spellweapon`](spell-paths.md#spellweapon) | Spell Paths | Monster, Ritual, Event, Magic item |
 | [`spellweapon50`](spell-paths.md#spellweapon) | Spell Paths | Monster only |
 | [`spellweapon50s`](spell-paths.md#spellweapon) | Spell Paths | Monster only |
 | [`spellweaponbonus`](spell-paths.md#spellweapon) | Spell Paths | Monster only |
+| [`spellweaponitem`](spell-paths.md#spellweaponitem) | Spell Paths | Magic item only |
 | [`spellweaponsingle`](spell-paths.md#spellweapon) | Spell Paths | Monster only |
+| [`split`](monster-traits.md#split) | Monster Traits | Monster only |
+| [`squareench`](ritual-effects.md#squareench) | Ritual Effects | Ritual only |
 | [`squareowner`](factions.md#names) | Factions | Event only |
 | [`startplane`](planes.md#planereq) | Planes | Class only |
+| [`str <value>`](afflictions.md#stat-changes) | Afflictions | Affliction only |
 | [`tag`](monster-traits.md#tag) | Monster Traits | Monster, Magic item |
 | [`templerec`](recruitment.md#templerec) | Recruitment Bonuses | Class, Terrain |
 | [`terraincenter`](terrain-scatter.md#terraincenter) | Terrain Scatter | Terrain only |
+| [`terrainclearcenter`](terrain-scatter.md#terrainclearcenter) | Terrain Scatter | Terrain only |
+| [`terrainrec`](recruitment.md#terrainrec) | Recruitment Bonuses | Class, Terrain |
 | [`terrainscatter`](terrain-scatter.md#terrainscatter) | Terrain Scatter | Terrain only |
 | [`tip`](mod-settings.md#tip) | Mod Settings | Setting only |
 | [`towerrec`](recruitment.md#towerrec) | Recruitment Bonuses | Class only |
@@ -285,6 +383,10 @@ Each place in **Declared in** matches the start command above the line.
 | [`transportland`](vehicles.md#transportland) | Vehicles | Monster only |
 | [`transportmap`](vehicles.md#transportmap) | Vehicles | Monster only |
 | [`transportterrain`](vehicles.md#transportterrain) | Vehicles | Monster only |
+| [`tripleentity`](monster-traits.md#tripleentity) | Monster Traits | Monster only |
+| [`tripleentityrejoin`](ritual-effects.md#tripleentityrejoin) | Ritual Effects | Ritual only |
+| [`tripleentityspellpath`](monster-traits.md#tripleentityspellpath) | Monster Traits | Monster only |
+| [`tripleentityterrain`](monster-traits.md#tripleentityterrain) | Monster Traits | Monster only |
 | [`uniquegroup`](monster-traits.md#uniquegroup) | Monster Traits | Monster only |
 | [`useableitem`](magic-items.md#useableitem) | Magic Items | Magic item only |
 | [`usebeanstalk`](magic-items.md#usebeanstalk) | Magic Items | Magic item only |
@@ -294,6 +396,25 @@ Each place in **Declared in** matches the start command above the line.
 | [`useplanetravel`](magic-items.md#useplanetravel) | Magic Items | Magic item only |
 | [`usereveal`](magic-items.md#usereveal) | Magic Items | Magic item only |
 | [`useteleport`](magic-items.md#useteleport) | Magic Items | Magic item only |
+| [`variantcom`](classes.md#variantcom) | Classes | Class only |
+| [`variantinto`](classes.md#variantinto) | Classes | Class only |
+| [`variantunit`](classes.md#variantunit) | Classes | Class only |
+| [`vfx`](weapon-traits.md#vfx) | Weapon Traits | Weapon only |
+| [`vfxcolor`](weapon-traits.md#lookcolor) | Weapon Traits | Weapon, Visual effect |
+| [`vfxduration`](weapon-traits.md#vfxduration) | Weapon Traits | Visual effect only |
+| [`vfxparticles`](weapon-traits.md#vfxparticles) | Weapon Traits | Visual effect only |
+| [`vfxrise`](weapon-traits.md#vfxrise) | Weapon Traits | Visual effect only |
+| [`vfxsize`](weapon-traits.md#vfxsize) | Weapon Traits | Visual effect only |
+| [`vfxsmokecolor`](weapon-traits.md#vfxsmokecolor) | Weapon Traits | Weapon, Visual effect |
+| [`vfxsmokeduration`](weapon-traits.md#vfxsmokeduration) | Weapon Traits | Visual effect only |
+| [`vfxsmokeparticles`](weapon-traits.md#vfxsmokeparticles) | Weapon Traits | Visual effect only |
+| [`vfxsmokerise`](weapon-traits.md#vfxsmokerise) | Weapon Traits | Visual effect only |
+| [`vfxsmokesize`](weapon-traits.md#vfxsmokesize) | Weapon Traits | Visual effect only |
+| [`vfxsmokespeed`](weapon-traits.md#vfxsmokespeed) | Weapon Traits | Visual effect only |
+| [`vfxsmokespr`](weapon-traits.md#vfxsmokespr) | Weapon Traits | Visual effect only |
+| [`vfxspeed`](weapon-traits.md#vfxspeed) | Weapon Traits | Visual effect only |
+| [`wallcover`](monster-traits.md#wallcover) | Monster Traits | Monster, Magic item |
+| [`wallrangebonus`](monster-traits.md#wallrangebonus) | Monster Traits | Monster, Magic item |
 | [`wanderattack`](factions.md#names) | Factions | Monster only |
 | [`weapon`](spells.md#weapon) | Spells | Spell only |
 | [`wildspawn`](terrain-scatter.md#wildspawn) | Terrain Scatter | Terrain only |

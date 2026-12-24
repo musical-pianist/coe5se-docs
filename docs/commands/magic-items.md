@@ -19,7 +19,7 @@ Declare these commands after `newitem` or `selectitem`.
 **Declared in:** [Magic item](where-commands-work.md#magic-item), [Monster](where-commands-work.md#monster) (vanilla command), [Terrain](where-commands-work.md#terrain) (vanilla command)
 {: .declared-in }
 
-Clears all special abilities from the active magic item: item flags, stat bonuses, combat spells and summons, afflictions, special benefits, `hates` and `hated`, CoE5SE immunities, and `affres`. It also removes every Use and passive ability on this page, so put `clearspec` before anything you add back. The item's name, sprite, slot type, rarity, and item groups are kept. Movement abilities and weapons stay untouched. Use [`clearmove`](#clearmove) and [`clearweapons`](#clearweapons) for those.
+Clears all special abilities from the active magic item: item flags, stat bonuses, `combatspell` and `combatsum`, afflictions, special benefits, `hates` and `hated`, CoE5SE immunities, `affres`, `tag`, `healarmy` (and `heal<trait>army`), `indestructible`, and any `newspell1` to `newspell3`, `spellweapon`, and `spellweaponitem` lines. It also removes every Use and passive ability on this page, so put `clearspec` before anything you add back. The item's name, sprite, slot type, rarity, and item groups are kept. Movement abilities and the `itemwep` weapon stay untouched; use [`clearmove`](#clearmove) and [`clearweapons`](#clearweapons) for those.
 
 === ".c5m"
 
@@ -63,7 +63,7 @@ Clears all movement abilities from the active magic item, such as `flying` and `
 **Declared in:** [Magic item](where-commands-work.md#magic-item), [Monster](where-commands-work.md#monster) (vanilla command)
 {: .declared-in }
 
-Removes the `itemwep` weapon from the active magic item, leaving the holder to fight with normal attacks.
+Removes the `itemwep` weapon from the active magic item, leaving the holder to fight with normal attacks. `combatspell` and `combatsum` stay; use [`clearspec`](#clearspec) for those.
 
 === ".c5m"
 
@@ -86,7 +86,7 @@ Removes the `itemwep` weapon from the active magic item, leaving the holder to f
 **Declared in:** [Magic item](where-commands-work.md#magic-item), [Event](where-commands-work.md#event) (vanilla command)
 {: .declared-in }
 
-Applies one or more afflictions to the holder while the item is equipped, like the Crystal Heart's Chest Wound. Repeatable to combine afflictions. Always supply a number (omitting it sets every affliction bit). `makeaff 0` removes nothing. Use [`clearspec`](#clearspec) to clear afflictions.
+Applies one or more afflictions to the holder while the item is equipped, like the Crystal Heart's Chest Wound. Repeatable to combine afflictions. Always supply a number (omitting it sets every affliction bit). `makeaff 0` removes nothing. Use [`clearspec`](#clearspec) to clear afflictions. For a custom affliction by string, see [Afflictions](afflictions.md#by-string).
 
 - **aff:** An affliction bitmask from the Special Afflictions table in ["Weapon Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=6), or several values added together.
 
@@ -147,7 +147,7 @@ Grants Extra Life, like the Soul Stone: when the holder dies, the item is destro
 **Declared in:** [Magic item](where-commands-work.md#magic-item) only
 {: .declared-in }
 
-Item is never destroyed. Where the game would destroy it, like a `nodrop` item whose holder dies, it lies on that square instead. The next commander to enter the square or win a battle there picks it up. Square terrain info (`i`) lists the items lying on it. An item used up, taken by `removeitem`, or an [`extralife`](#extralife) item that saves its holder, is still spent. Use `indestructible 0` to remove it.
+Item is never destroyed. Where the game would destroy it, like a `nodrop` item whose holder dies, it lies on that square instead. The next commander to enter the square or win a battle there picks it up. Square terrain info (`i`) lists the items lying on it. An item used up, taken by `removeitem`, or an [`extralife`](#extralife) item that saves its holder, is still spent. Use `indestructible 0` when desired.
 
 === ".c5m"
 
@@ -469,6 +469,61 @@ Breaks one of the seven seals, like the Heavenly Seal. Has no further effect onc
     usebreakseal
     ```
 
+## Item groups
+
+### itemgroup &lt;group&gt; <span class="new-badge">New</span> { #itemgroup .command data-toc-label="itemgroup" data-added="3.13" data-where="item" }
+
+**Declared in:** [Magic item](where-commands-work.md#magic-item) only
+{: .declared-in }
+
+Adds the active magic item to one or more [item groups](ritual-effects.md#item-groups) for [`randartifact`](ritual-effects.md#randartifact) rituals. Multiple lines are additive, allowing an item in several groups.
+
+- **group:** A group name (`fire`, `water`, `air`, `earth`, or `books`), or a number from 0 to 31 (add group numbers together for several, such as `3` for fire and water). Use `0` to remove the item from all groups.
+
+`copystats` copies an item's groups, and [`clearspec`](#clearspec) keeps them.
+
+=== ".c5m"
+
+    By name:
+
+    ```c5m
+    #!@itemgroup fire
+    ```
+
+    Or fire and water together, by number:
+
+    ```c5m
+    #!@itemgroup 3
+    ```
+
+    Or remove a vanilla item from all groups:
+
+    ```c5m
+    selectitem "Wand of Fire"
+    #!@itemgroup 0
+    ```
+
+=== ".c5se"
+
+    By name:
+
+    ```c5se
+    itemgroup fire
+    ```
+
+    Or fire and water together, by number:
+
+    ```c5se
+    itemgroup 3
+    ```
+
+    Or remove a vanilla item from all groups:
+
+    ```c5se
+    selectitem "Wand of Fire"
+    itemgroup 0
+    ```
+
 ## Other commands for magic items { #other-commands }
 
 Commands from other pages that work after `newitem` or `selectitem`.
@@ -478,23 +533,31 @@ Commands from other pages that work after `newitem` or `selectitem`.
 | Command | Page | On a magic item |
 | --- | --- | --- |
 | [`small`](monster-traits.md#small) | Monster Traits | A humanoid holder leaves a `small` corpse, but a holder slain and raised as a Soulless in battle does not become a Little Soulless. |
-| [`combatcaster`](monster-traits.md#combatcaster) | Monster Traits | Gives the Combat Caster trait. combatcaster 0 takes it off. |
+| [`combatcaster`](monster-traits.md#combatcaster) | Monster Traits | Grants the Combat Caster trait. Use combatcaster 0 to remove. |
 | [`hates`](monster-traits.md#hates) | Monster Traits | Makes the unit hate this kind: each turn, it has a 15% chance to kill one hated unit of its team on its square. |
 | [`hated`](monster-traits.md#hated) | Monster Traits | Makes the unit hated as this kind: each turn, a hater on its team and square has a 15% chance to kill it. |
 | [`forest`](monster-traits.md#forest) | Monster Traits | Gives the unit Forest Move: 2 fewer action points to enter forest squares (minimum 1) when every unit in the army has it. |
 | [`jungle`](monster-traits.md#jungle) | Monster Traits | Gives the unit Jungle Move: 2 fewer action points to enter jungle squares (minimum 1) when every unit in the army has it. |
 | [`rangebonus`](monster-traits.md#rangebonus) | Monster Traits | Adds bonus range to weapons and battle spells with range 2 or higher. Negative shortens range, and 0 removes it. |
+| [`wallcover`](monster-traits.md#wallcover) | Monster Traits | Adds Wall Cover while standing on a battlefield wall piece, stacking on the piece's cover. 0 removes. |
+| [`wallrangebonus`](monster-traits.md#wallrangebonus) | Monster Traits | Adds Wall Range Bonus on a wall piece during a siege (weapons with range 3+). 0 removes. |
 | [`mirrorcloaking`](monster-traits.md#mirrorcloaking) | Monster Traits | Disguises up to this many units on the square (including itself) as Vanara to other players. 0 removes. |
 | [`bringerofplenty`](monster-traits.md#bringerofplenty) | Monster Traits | Applies a one-time Blessing of Plenty (+1 permanent gold) to a matching gold-producing square at turn start. 0 removes. |
 | [`limitgem`](monster-traits.md#limitgem) | Monster Traits | Adds bonus gems per month for each gem type on the unit's square, at most doubling income. 0 removes. |
-| [`reformplane`](monster-traits.md#reformplane) | Monster Traits | Like homeplane, but the slain unit returns under its owner's control. Writing 0 picks Elysium. |
+| [`homeplane`](monster-traits.md#homeplane) | Monster Traits | Reforms the slain holder on that plane as an independent; slain in battle, the item stays behind as loot. |
+| [`reformplane`](monster-traits.md#reformplane) | Monster Traits | Reforms the slain holder on that plane under its owner's control; slain in battle, the item stays behind as loot. |
 | [`banishplane`](monster-traits.md#banishplane) | Monster Traits | Sends a banished unit (with banishsurv) to this plane and prevents banishment while there. Writing 0 picks Elysium. |
 | [`tag`](monster-traits.md#tag) | Monster Traits | Tags the magic item itself, not the unit holding it, for [`randitemloc`](ritual-effects.md#randitemloc). |
 | [`killres`](immunities.md#killres), [`polymorphres`](immunities.md#polymorphres), [`petrifyres`](immunities.md#petrifyres), [`feebleres`](immunities.md#feebleres) | Immunities | Gives the holder the immunity. |
+| [`holy`](blessing-pools.md#holy) | Blessing Pools | Grants this pool's blessings to the holder while equipped. |
+| [`spellweapon`](spell-paths.md#spellweapon) | Spell Paths | Permanently teaches the user on activation (requires `useableitem` or `consumableitem`). |
 | [`pathboost`](spell-paths.md#spellweapon) | Spell Paths | Takes the path's name where vanilla takes its number. |
+| [`spellweaponitem`](spell-paths.md#spellweaponitem) | Spell Paths | On a magic item: grants this magic path while held (0 suppresses while held). Up to 7 per item. |
 | [`heal<trait>army`](army-healing.md#heal-trait-army) | Army Healing | The holder heals units with the trait in its army between turns, with no path level needed. |
 | [`healarmy`](army-healing.md#healarmy) | Army Healing | The holder heals units with the trait in its army between turns, with no path level needed. |
-| [`affres "<name>" <chance>`](afflictions.md#by-string) | Afflictions | Chance of not receiving the affliction, 0 to 1000. At 100 or more the unit never receives it. The chances of a unit's monster and its items add up. |
+| [`bypassnoheal`](army-healing.md#bypassnoheal) | Army Healing | Follows heal<trait>army or healarmy: also heals noheal units (such as Longdead). |
+| [`makeaff "<name>" [<chance>]`](afflictions.md#by-string) | Afflictions | At each of the holder's turn starts, rolls this chance (1 to 100, default 100) to give the affliction. Unlike `makeaff <number>`, the affliction stays when the item goes. |
+| [`affres "<name>" <chance>`](afflictions.md#by-string) | Afflictions | Resistance against receiving the affliction (`0` to `1000`; `100`+ grants immunity). Monster and item values are additive. |
 
 <!-- vale Microsoft.Negative = YES -->
 
@@ -556,6 +619,7 @@ Commands from other pages that work after `newitem` or `selectitem`.
 
     newitem "Lore of the Istari"
     copyspr "Archmage's Spell Scroll"
+    #!@itemgroup books
     #!@consumableitem
     newspell3 2
 
@@ -592,6 +656,7 @@ Commands from other pages that work after `newitem` or `selectitem`.
 
     newitem "Book of Dunharrow"
     copyspr "Tome of Afterlife"
+    #!@itemgroup books
     #!@useableitem
     #!@useplanetravel -78
 
@@ -658,6 +723,7 @@ Commands from other pages that work after `newitem` or `selectitem`.
 
     newitem "Lore of the Istari"
     copyspr "Archmage's Spell Scroll"
+    itemgroup books
     consumableitem
     newspell3 2
 
@@ -694,6 +760,7 @@ Commands from other pages that work after `newitem` or `selectitem`.
 
     newitem "Book of Dunharrow"
     copyspr "Tome of Afterlife"
+    itemgroup books
     useableitem
     useplanetravel -78
 

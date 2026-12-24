@@ -2,7 +2,7 @@
 
 # Spell Modifiers
 
-Give your spells the limits and effects vanilla spells have: a slow cast, no casting at sea, Burn Forest for whoever knows it. Each modifier goes on a separate line in a [spell](spells.md). Spells that make the army of whoever knows them heal faster are on [Army Healing](army-healing.md).
+Give your spells the limits and effects vanilla spells have: a slow cast, no casting at sea, Burn Forest for whoever knows it. Each modifier goes on a separate line in a [spell](spells.md) (after `newspell` or `selectspell`; use [`clearspell`](spells.md#clearspell) to strip existing modifiers). Spells that make the army of whoever knows them heal faster are on [Army Healing](army-healing.md).
 
 ### slowcast { #slowcast .command data-toc-label="slowcast" data-added="1.2" data-where="spell" }
 
@@ -105,7 +105,7 @@ Gives the caster Burn Forest while it knows the spell. Inside a spell only; else
 
     ```c5m
     #!@newspell "Fire of Udun"
-    #!@path "Pyromancy"
+    #!@spellpath "Pyromancy"
     #!@level 3
     #!@weapon 20 "Fireball"
     #!@slowcast
@@ -114,7 +114,7 @@ Gives the caster Burn Forest while it knows the spell. Inside a spell only; else
     #!@burnforest
 
     #!@newspell "Athelas"
-    #!@path "White Magic"
+    #!@spellpath "White Magic"
     #!@level 1
     #!@weapon 4 "Heal"
     #!@prioritylearn
@@ -124,7 +124,7 @@ Gives the caster Burn Forest while it knows the spell. Inside a spell only; else
 
     ```c5se
     newspell "Fire of Udun"
-    path "Pyromancy"
+    spellpath "Pyromancy"
     level 3
     weapon 20 "Fireball"
     slowcast
@@ -133,7 +133,7 @@ Gives the caster Burn Forest while it knows the spell. Inside a spell only; else
     burnforest
 
     newspell "Athelas"
-    path "White Magic"
+    spellpath "White Magic"
     level 1
     weapon 4 "Heal"
     prioritylearn

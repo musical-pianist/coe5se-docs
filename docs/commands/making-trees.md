@@ -135,7 +135,7 @@ CoE5SE accepts `.png` or `.tga` files with transparency (an alpha channel, or an
 
 The most common goal is creating **one new tree terrain** for a region or custom plane, backed by a single sprite pack pointing at a folder of sprites, with sway set to `100` for vanilla Forest sway or `0` for still features.
 
-Declare the sprite pack with [`newspritepack`](terrain-scatter.md#newspritepack) and `spr`, then define the terrain with `selectterr` (numbers 356 to 1999; see ["Terrain Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=30)) and mark it `invisible` to hide its flat `spr` sprite. Add a [`terrainscatter`](terrain-scatter.md#terrainscatter) line inside `selectterr` and give the terrain blended ground with `terrainlooks`, prefixing CoE5SE lines with `#!@` in the same `.c5m` file. Explore both the **new custom terrain** setup (default) and the **replace vanilla Forest** alternative below:
+Declare the sprite pack with [`newspritepack`](terrain-scatter.md#newspritepack) and `spr`, then define the terrain with `selectterr` (numbers 356 to 1999; see ["Terrain Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=30)) and mark it `invisible` to hide its flat `spr` sprite. Add a [`terrainscatter`](terrain-scatter.md#terrainscatter) line inside `selectterr` and give the terrain blended ground with `terrainart`, prefixing CoE5SE lines with `#!@` in the same `.c5m` file. Explore both the **new custom terrain** setup (default) and the **replace vanilla Forest** alternative below:
 
 <div class="mod-explorer" markdown>
 <div class="mod-explorer__layouts">
@@ -187,7 +187,7 @@ invisible # (5)!
 #!@terrainscatter "Fangorn Trees" 35 50 100 50 # (6)!
 # #!@terrainscatter "Fangorn Trees" 35 50 0 50 # (7)!
 
-#!@terrainlooks 593 # (8)!
+#!@terrainart 593 # (8)!
 #!@terrainground 2
 #!@end
 ```
@@ -275,7 +275,7 @@ nosight
 invisible
 #!@terrainscatter "Petrified Wood" 15 50 0 50 # (1)!
 
-#!@terrainlooks 593
+#!@terrainart 593
 #!@terrainground 2
 #!@end
 ```
@@ -308,7 +308,7 @@ nosight
 invisible
 #!@terrainscatter "Fangorn Trees" 20 50 100 50
 
-#!@terrainlooks 593
+#!@terrainart 593
 #!@terrainground 2
 #!@end
 ```
@@ -320,7 +320,7 @@ invisible
 </figure>
 </div>
 
-Every `terrainscatter` line sets its count, size, sway, and shade, so warm, snow, cold, and dead forests can each use different numbers. You can also stack multiple lines in one `selectterr` block (up to the [per-terrain and per-square caps](limits.md#terrain-scatter)) to layer undergrowth, clear a circle in the middle with [`clearcenter`](terrain-scatter.md#terrainscatter), or place one still centerpiece with [`terraincenter`](terrain-scatter.md#terraincenter).
+Every `terrainscatter` line sets its count, size, sway, and shade, so warm, snow, cold, and dead forests can each use different numbers. You can also stack multiple lines in one `selectterr` block (up to the [per-terrain and per-square caps](limits.md#terrain-scatter)) to layer undergrowth, clear a circle in the middle with [`terrainclearcenter`](terrain-scatter.md#terrainclearcenter), or place one still centerpiece with [`terraincenter`](terrain-scatter.md#terraincenter).
 
 ## 5. Optional: Snow, cold, and dead versions { #versions }
 
@@ -329,7 +329,7 @@ Most mods stop at one plain `terrainscatter` line above. With only a plain line 
 - Winter snow squares and cold squares draw that same line (same sprites, count, size, sway, and shade). Cold squares stay at your line's `size` unless you add a `cold` version with a taller size like `75`.
 - Dead Forest (`36`) keeps vanilla bare trees.
 
-If you are building a full map overhaul and want distinct Winter, cold, or dead trees, declare a sprite pack for each version and put `snow`, `cold`, or `snowcold` version lines under the plain `terrainscatter` line they replace. Each version line applies to the nearest plain line above it on that terrain and sets its count, size, sway, and shade. On a snowy cold square, CoE5SE tries `snowcold`, then `cold`, then `snow`, then the plain line; on snow ground it tries `snow`, then the plain line, and on a cold square `cold`, then the plain line. Dead Forest (`36`) is its terrain, so replace it in its `selectterr 36` block. Within one mod, all lines on a terrain add up; if several mods put scatter lines on the same terrain, the mod latest in the load order wins.
+If you are building a full map overhaul and want distinct Winter, cold, or dead trees, declare a sprite pack for each version and put `snow`, `cold`, or `snowcold` version lines under the plain `terrainscatter` line they replace. Each version line applies to the nearest plain line above it on that terrain and sets its count, size, sway, and shade. On a snowy cold square, CoE5SE tries `snowcold`, then `cold`, then `snow`, then the plain line; on snow ground it tries `snow`, then the plain line, and on a cold square `cold`, then the plain line. Dead Forest (`36`) is its terrain, so replace it in its `selectterr 36` block. Within one mod, scatter lines on a terrain are additive; across mods, the latest mod in load order wins.
 
 ```c5m title="PackForest/PackForest.c5m"
 icon "./banner.png"

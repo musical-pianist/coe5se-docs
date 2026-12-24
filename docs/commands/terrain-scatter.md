@@ -8,7 +8,7 @@ status: new
 Give any terrain your trees, reeds or rocks, drawn on its squares the way the game draws Forest's trees: scattered over the square, swaying in the wind, with their snow and cold versions. Name the pictures in a sprite pack, then scatter the pack on a terrain with `terrainscatter` lines in its `selectterr` block. [Limits](limits.md#terrain-scatter).
 
 - **Pictures:** a .tga or .png in your mod's folder, named as `"./<file>"`, with transparency as in a `spr` picture. Paint the piece standing centred on the bottom row, with clear sides. CoE5SE cuts the clear edges and fits each picture to 64 x 64, or to 128 x 128 when a side is over 64, scaled down when it is bigger, never up.
-- **Which lines draw:** a terrain with lines draws only them, in place of the game's pieces; its ground stays. When several mods have lines on one terrain, the mod latest in the load order draws it.
+- **Which lines draw:** a terrain with lines draws only them, in place of the game's pieces; its ground stays. When several mods have lines on one terrain, the mod latest in the load order draws it. A terrain's `clearspec` leaves `terrainscatter` and `terraincenter` lines untouched.
 
 !!! info "More in the game's manual"
     Making a terrain with `selectterr` is in Illwinter's official modding manual, under ["Terrain Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=30).
@@ -22,9 +22,9 @@ Launch CoE5 once with the `--dumptrees` command-line option (in Steam: **Propert
 **Declared in:** [Anywhere](where-commands-work.md#anywhere)
 {: .declared-in }
 
-Starts a sprite pack: the pictures named by the `spr "./<file>"` lines right under it, one file or folder a line. A folder ends in `/` and gives every .tga and .png in it. The pack ends at the first line with another command. Declare it above the `terrainscatter` and `terraincenter` lines that use it.
+Starts a sprite pack from the following `spr "./<file>"` lines (one file or folder per line; folders end in `/` and load all `.tga` and `.png` images inside). The pack ends at the first line with another command; `end` isn't required, but adding it keeps your file clean and makes sure later lines aren't accidentally read as part of this pack. Declare it above the `terrainscatter` and `terraincenter` lines that use it.
 
-- **name:** The pack's name, in double quotes. One pack per name in a mod.
+- **name:** The pack's name, in double quotes. Declaring the same name again in your mod replaces the pack for `terrainscatter` and `terraincenter` lines below it (lines above keep the earlier pictures; an empty or invalid pack replaces nothing). Another mod's pack with the same name stays separate.
 
 === ".c5m"
 
@@ -54,9 +54,39 @@ Starts a sprite pack: the pictures named by the `spr "./<file>"` lines right und
     spr "./dead/tree.tga"
     ```
 
-### terrainscatter "&lt;pack&gt;" &lt;count&gt; &lt;size&gt; &lt;sway&gt; &lt;shade&gt; [clearcenter &lt;radius&gt;] [version] <span class="new-badge">New</span> { #terrainscatter .command data-toc-label="terrainscatter" data-added="3.10" data-where="terrain" }
+### selectspritepack "&lt;name&gt;" <span class="new-badge">New</span> { #selectspritepack .command data-toc-label="selectspritepack" data-added="3.13" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
+
+Replaces all sprites in a declared sprite pack while preserving each terrain's scatter settings. Cannot select Lua-created packs.
+
+- **name:** Pack name in double quotes, case-sensitive. Your mod takes priority; follow with [`matchmod`](mod-loading.md#matchmod) if ambiguous across other mods.
+
+Follow with `spr` lines; if none load, the pack remains unchanged.
+
+=== ".c5m"
+
+    ```c5m
+    #!@selectspritepack "Mallorn"
+    #!@spr "./autumn/"
+    #!@end
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    selectspritepack "Mallorn"
+    spr "./autumn/"
+    end
+    ```
+
+### terrainscatter "&lt;pack&gt;" &lt;count&gt; &lt;size&gt; &lt;sway&gt; &lt;shade&gt; [version] <span class="new-badge">New</span> { #terrainscatter .command data-toc-label="terrainscatter" data-added="3.10" data-where="terrain" }
 
 **Declared in:** [Terrain](where-commands-work.md#terrain) only
+{: .declared-in }
+
+**Legacy form:** `terrainscatter "<pack>" <count> <size> <sway> <shade> clearcenter <radius>`
 {: .declared-in }
 
 Scatters the pack's pictures over each square of the terrain selected with `selectterr`, each piece one of the pack's pictures. Forest's trees are `40 50 100 50`.
@@ -66,7 +96,6 @@ Scatters the pack's pictures over each square of the terrain selected with `sele
 - **size:** The pieces' height, 1 to 200 percent of a square.
 - **sway:** How far the pieces sway, 0 (still) to 500 percent of Forest's trees.
 - **shade:** 0 to 100: how much darker a piece may be drawn than its picture. 0 draws every piece as bright as its picture.
-- **clearcenter radius:** Keeps the pieces out of a circle in the middle of the square, as the Brigand Lair's trees stand around it. The radius is 0 to 100 percent of a square.
 - **version:** `snow` (snow ground: below temperature 1, so most Forest on Elysium in Winter), `cold` (a cold square) or `snowcold` (snow ground on a cold square). Makes the line a version of the nearest line above it with no version, drawn in its place on those squares. Snow ground on a cold square draws the `snowcold` version, else the `cold` one, else the `snow` one.
 
 === ".c5m"
@@ -84,7 +113,8 @@ Scatters the pack's pictures over each square of the terrain selected with `sele
     Or around a clear middle:
 
     ```c5m
-    #!@terrainscatter "Mallorn" 15 75 100 50 clearcenter 40
+    #!@terrainscatter "Mallorn" 15 75 100 50
+    #!@terrainclearcenter 40
     ```
 
 === ".c5se"
@@ -102,7 +132,34 @@ Scatters the pack's pictures over each square of the terrain selected with `sele
     Or around a clear middle:
 
     ```c5se
-    terrainscatter "Mallorn" 15 75 100 50 clearcenter 40
+    terrainscatter "Mallorn" 15 75 100 50
+    terrainclearcenter 40
+    ```
+
+### terrainclearcenter &lt;radius&gt; <span class="new-badge">New</span> { #terrainclearcenter .command data-toc-label="terrainclearcenter" data-added="3.13" data-where="terrain" }
+
+**Declared in:** [Terrain](where-commands-work.md#terrain) only
+{: .declared-in }
+
+**Legacy form:** `terrainscatter "<pack>" <count> <size> <sway> <shade> clearcenter <radius>`
+{: .declared-in }
+
+Keeps sprites from the preceding [`terrainscatter`](#terrainscatter) line clear of a center circle (like Brigand Lair trees). Applies only to that line; add another under any `cold` or `snow` variant that needs it (not valid for `terraincenter`).
+
+- **radius:** `0` to `100`, percent of a square.
+
+=== ".c5m"
+
+    ```c5m
+    #!@terrainscatter "Mallorn" 15 75 100 50
+    #!@terrainclearcenter 40
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    terrainscatter "Mallorn" 15 75 100 50
+    terrainclearcenter 40
     ```
 
 ### terraincenter "&lt;pack&gt;" &lt;size&gt; [version] <span class="new-badge">New</span> { #terraincenter .command data-toc-label="terraincenter" data-added="3.10" data-where="terrain" }
@@ -134,7 +191,7 @@ To check how your terrain looks without starting a game, launch CoE5 with `--dum
 
 ## Forest rules
 
-Vanilla ties three forest mechanics directly to Forest's terrain number (2), so adding `forest` to a mod's terrain does not give them to it. These four commands, used inside a `selectterr` block, add those rules to any terrain, forest or not. They don't change which terrains rituals target, though `fullforest`'s `forest` flag counts as `forest` does.
+Vanilla ties three forest mechanics directly to Forest's terrain number (2), so adding `forest` to a mod's terrain does not give them to it. These four commands, used inside a `selectterr` block, add those rules to any terrain, forest or not. They don't change which terrains rituals target, though `fullforest`'s `forest` flag counts as `forest` does. A `clearspec` line in the terrain block removes any of these four commands declared above it; rules added from Lua with `coe5.setTerrainForest` stay.
 
 CoE5SE also applies a terrain's vanilla `destroyto` when a square is chopped (Chop & Burn), drained of lifeforce, or withered in Hades, as the game already does when it burns or is ruined.
 
@@ -252,7 +309,8 @@ Mallorn trees on every Forest, firs on its cold squares, both under snow in Wint
 
     selectterr 4
     #!@terraincenter "Old Man Willow" 120
-    #!@terrainscatter "Mallorn" 15 75 100 50 clearcenter 40
+    #!@terrainscatter "Mallorn" 15 75 100 50
+    #!@terrainclearcenter 40
 
     selectterr 8
     #!@heartclaim
@@ -285,7 +343,8 @@ Mallorn trees on every Forest, firs on its cold squares, both under snow in Wint
 
     selectterr 4
     terraincenter "Old Man Willow" 120
-    terrainscatter "Mallorn" 15 75 100 50 clearcenter 40
+    terrainscatter "Mallorn" 15 75 100 50
+    terrainclearcenter 40
 
     selectterr 8
     heartclaim

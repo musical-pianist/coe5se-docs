@@ -4,9 +4,35 @@
 
 The commands and pages each CoE5SE release added, newest first.
 
+## CoE5SE 3.13 { #v3-13 }
+
+- **[Mod Loading](commands/mod-loading.md)**: [`matchmod`](commands/mod-loading.md#matchmod)
+- **[Mod Files](commands/other-commands.md)**: [`forcesociety`](commands/other-commands.md#forcesociety)
+- **[Mod Settings](commands/mod-settings.md)**: [`selectsetting`](commands/mod-settings.md#selectsetting), [`selectsettingpage`](commands/mod-settings.md#selectsettingpage)
+- **[Languages](commands/languages.md)**: [`languagename`](commands/languages.md#languagename), [`fontlanguage`](commands/languages.md#fontlanguage)
+- **[Weapon Traits](commands/weapon-traits.md)**: [`beamlines`](commands/weapon-traits.md#beamlines), [`vfxsmokecolor`](commands/weapon-traits.md#vfxsmokecolor), [`flyvfxsmokecolor`](commands/weapon-traits.md#flyvfxsmokecolor), [`vfx`](commands/weapon-traits.md#vfx), [`flyvfx`](commands/weapon-traits.md#flyvfx), [`newvfx`](commands/weapon-traits.md#newvfx), [`copyvfx`](commands/weapon-traits.md#copyvfx), [`selectvfx`](commands/weapon-traits.md#selectvfx), [`vfxparticles`](commands/weapon-traits.md#vfxparticles), [`vfxspeed`](commands/weapon-traits.md#vfxspeed), [`vfxrise`](commands/weapon-traits.md#vfxrise), [`vfxduration`](commands/weapon-traits.md#vfxduration), [`vfxsize`](commands/weapon-traits.md#vfxsize), [`vfxsmokeparticles`](commands/weapon-traits.md#vfxsmokeparticles), [`vfxsmokespeed`](commands/weapon-traits.md#vfxsmokespeed), [`vfxsmokerise`](commands/weapon-traits.md#vfxsmokerise), [`vfxsmokeduration`](commands/weapon-traits.md#vfxsmokeduration), [`vfxsmokesize`](commands/weapon-traits.md#vfxsmokesize), [`vfxsmokespr`](commands/weapon-traits.md#vfxsmokespr), [`clearvfx`](commands/weapon-traits.md#clearvfx), [`reanimatecorpse`](commands/weapon-traits.md#reanimatecorpse), [`reanimateinto`](commands/weapon-traits.md#reanimateinto)
+- **[Magic Items](commands/magic-items.md)**: [`itemgroup`](commands/magic-items.md#itemgroup)
+- **[Monster Traits](commands/monster-traits.md)**: [`wallcover`](commands/monster-traits.md#wallcover), [`wallrangebonus`](commands/monster-traits.md#wallrangebonus), [`homeplane`](commands/monster-traits.md#homeplane), [`split`](commands/monster-traits.md#split), [`tripleentity`](commands/monster-traits.md#tripleentity), [`tripleentityspellpath`](commands/monster-traits.md#tripleentityspellpath), [`tripleentityterrain`](commands/monster-traits.md#tripleentityterrain)
+- **[Commander Names](commands/commander-names.md)**: [`selectnametype`](commands/commander-names.md#selectnametype), [`clearnametype`](commands/commander-names.md#clearnametype)
+- **[Classes](commands/classes.md)**: [`variantcom`](commands/classes.md#variantcom), [`variantunit`](commands/classes.md#variantunit), [`variantinto`](commands/classes.md#variantinto)
+- **[Recruitment Bonuses](commands/recruitment.md)**: [`terrainrec`](commands/recruitment.md#terrainrec), [`recxunits`](commands/recruitment.md#recxunits), [`recxcom`](commands/recruitment.md#recxcom), [`recname`](commands/recruitment.md#recname), [`recvariant`](commands/recruitment.md#recvariant)
+- **[Factions](commands/factions.md)**: [`selectfaction`](commands/factions.md#selectfaction), [`clearfaction`](commands/factions.md#clearfaction), [`factionname`](commands/factions.md#factionname), [`factionplane`](commands/factions.md#factionplane), [`factionnews`](commands/factions.md#factionnews)
+- **[Terrain Scatter](commands/terrain-scatter.md)**: [`selectspritepack`](commands/terrain-scatter.md#selectspritepack), [`terrainclearcenter`](commands/terrain-scatter.md#terrainclearcenter)
+- **[Ritual Effects](commands/ritual-effects.md)**: [`itemgrouponly`](commands/ritual-effects.md#itemgrouponly), [`tripleentityrejoin`](commands/ritual-effects.md#tripleentityrejoin), [`squareench`](commands/ritual-effects.md#squareench), [`guildsquareench`](commands/ritual-effects.md#guildsquareench), [`incsquareench`](commands/ritual-effects.md#incsquareench), [`remsquareench`](commands/ritual-effects.md#remsquareench), [`enchherereq`](commands/ritual-effects.md#enchherereq), [`noenchherereq`](commands/ritual-effects.md#noenchherereq), [`purgeguilds`](commands/ritual-effects.md#purgeguilds), [`enchhide`](commands/ritual-effects.md#enchhide), [`enchgold`](commands/ritual-effects.md#enchgold), [`enchiron`](commands/ritual-effects.md#enchiron), [`enchtrade`](commands/ritual-effects.md#enchtrade), [`enchenemygold`](commands/ritual-effects.md#enchenemygold), [`enchenemyiron`](commands/ritual-effects.md#enchenemyiron), [`enchenemytrade`](commands/ritual-effects.md#enchenemytrade), [`enchlibrary`](commands/ritual-effects.md#enchlibrary), [`enchsummon`](commands/ritual-effects.md#enchsummon), [`enchenemysummon`](commands/ritual-effects.md#enchenemysummon), [`enchitem`](commands/ritual-effects.md#enchitem), [`enchgoldbonus`](commands/ritual-effects.md#enchgoldbonus), [`enchironbonus`](commands/ritual-effects.md#enchironbonus), [`enchtradebonus`](commands/ritual-effects.md#enchtradebonus), [`enchminebonus`](commands/ritual-effects.md#enchminebonus), [`enchseabonus`](commands/ritual-effects.md#enchseabonus), [`enchpirate`](commands/ritual-effects.md#enchpirate), [`enchadventurer`](commands/ritual-effects.md#enchadventurer), [`enchbrigand`](commands/ritual-effects.md#enchbrigand), [`enchmerc`](commands/ritual-effects.md#enchmerc), [`enchfort`](commands/ritual-effects.md#enchfort)
+- **[Blessing Pools](commands/blessing-pools.md)**: [`selectglobalblesspool`](commands/blessing-pools.md#selectglobalblesspool), [`copyblesspool`](commands/blessing-pools.md#copyblesspool), [`holy`](commands/blessing-pools.md#holy), [`blessname`](commands/blessing-pools.md#blessname), [`descr`](commands/blessing-pools.md#descr)
+- **[Spells](commands/spells.md)**: [`selectspell`](commands/spells.md#selectspell), [`matchspellpath`](commands/spells.md#matchspellpath), [`clearspell`](commands/spells.md#clearspell)
+- **[Spell Paths](commands/spell-paths.md)**: [`spellweaponitem`](commands/spell-paths.md#spellweaponitem), [`keepspellpaths`](commands/spell-paths.md#keepspellpaths)
+- **[Event Logic](commands/events.md)**: [`newunits`](commands/events.md#newunits), [`addstring`](commands/events.md#addstring), [`alterterrain`](commands/events.md#alterterrain), [`disableevent`](commands/events.md#disableevent)
+- **[Army Healing](commands/army-healing.md)**: [`bypassnoheal`](commands/army-healing.md#bypassnoheal)
+- **[Corpses](commands/corpses.md)**: [`addcorpsetype`](commands/corpses.md#addcorpsetype), [`selectcorpsetype`](commands/corpses.md#selectcorpsetype), [`clearcorpsetype`](commands/corpses.md#clearcorpsetype), [`raiseinto`](commands/corpses.md#raiseinto)
+- **[Afflictions](commands/afflictions.md)**: [`selectaffliction`](commands/afflictions.md#selectaffliction), [`clearaffliction`](commands/afflictions.md#clearaffliction), [`growtime`](commands/afflictions.md#growtime), [`killunit`](commands/afflictions.md#killunit), [`newunits`](commands/afflictions.md#affliction-newunits), [`addstring`](commands/afflictions.md#affliction-addstring), [`message`](commands/afflictions.md#message)
+- **Renamed**: [`chainreq`](commands/weapon-traits.md#chainfrom) (was `chainfrom`), [`vfxcolor`](commands/weapon-traits.md#lookcolor) (was `lookcolor`), [`flyvfxcolor`](commands/weapon-traits.md#flylookcolor) (was `flylookcolor`), [`spellpath`](commands/spells.md#path) (was `path`)
+
 ## CoE5SE 3.12 { #v3-12 }
 
-- **[Weapon Traits](commands/weapon-traits.md)**: [`minrange`](commands/weapon-traits.md#minrange), [`chain`](commands/weapon-traits.md#chain), [`chainrange`](commands/weapon-traits.md#chainrange), [`chainchance`](commands/weapon-traits.md#chainchance), [`chainall`](commands/weapon-traits.md#chainall), [`chainfriend`](commands/weapon-traits.md#chainfriend), [`chainfrom`](commands/weapon-traits.md#chainfrom)
+[Release notes on GitHub](https://github.com/musical-pianist/coe5se/releases/tag/CoE5SE-v3.12.0)
+
+- **[Weapon Traits](commands/weapon-traits.md)**: [`minrange`](commands/weapon-traits.md#minrange), [`chain`](commands/weapon-traits.md#chain), [`chainrange`](commands/weapon-traits.md#chainrange), [`chainchance`](commands/weapon-traits.md#chainchance), [`chainall`](commands/weapon-traits.md#chainall), [`chainfriend`](commands/weapon-traits.md#chainfriend)
 - **[Monster Traits](commands/monster-traits.md)**: [`forest`](commands/monster-traits.md#forest), [`jungle`](commands/monster-traits.md#jungle)
 
 ## CoE5SE 3.11 { #v3-11 }
@@ -59,7 +85,6 @@ The commands and pages each CoE5SE release added, newest first.
 
 [Release notes on GitHub](https://github.com/musical-pianist/coe5se/releases/tag/CoE5SE-v3.5.0)
 
-- **[Weapon Traits](commands/weapon-traits.md)**: [`lookcolor`](commands/weapon-traits.md#lookcolor), [`flylookcolor`](commands/weapon-traits.md#flylookcolor)
 - **[Corpses](commands/corpses.md)**: [`farraisedead`](commands/corpses.md#farraisedead), [`farraiseanimals`](commands/corpses.md#farraiseanimals), [`farraisecorpses`](commands/corpses.md#farraisecorpses)
 
 ## CoE5SE 3.4 { #v3-4 }
@@ -83,6 +108,7 @@ The commands and pages each CoE5SE release added, newest first.
 
 - **[Weapon Traits](commands/weapon-traits.md)**: [`reanimate`](commands/weapon-traits.md#reanimate), [`mutate`](commands/weapon-traits.md#mutate)
 - **[Corpses](commands/corpses.md)**: [`maxraise`](commands/corpses.md#maxraise), [`needcorpses`](commands/corpses.md#needcorpses), [`excludecorpses`](commands/corpses.md#excludecorpses)
+- **Renamed**: [`newcorpsetype`](commands/corpses.md#newcorpsekind) (was `newcorpsekind`), [`corpsetype`](commands/corpses.md#corpsekind) (was `corpsekind`)
 
 ## CoE5SE 3.1 { #v3-1 }
 
@@ -154,7 +180,7 @@ The commands and pages each CoE5SE release added, newest first.
 
 ## CoE5SE 1.2 { #v1-2 }
 
-- **[Spells](commands/spells.md)**: [`newspell`](commands/spells.md#newspell), [`path`](commands/spells.md#path), [`level`](commands/spells.md#level), [`weapon`](commands/spells.md#weapon)
+- **[Spells](commands/spells.md)**: [`newspell`](commands/spells.md#newspell), [`level`](commands/spells.md#level), [`weapon`](commands/spells.md#weapon)
 - **[Spell Modifiers](commands/spell-modifiers.md)**: [`slowcast`](commands/spell-modifiers.md#slowcast), [`notsea`](commands/spell-modifiers.md#notsea), [`notunderground`](commands/spell-modifiers.md#notunderground), [`prioritylearn`](commands/spell-modifiers.md#prioritylearn), [`burnforest`](commands/spell-modifiers.md#burnforest)
 
 ## CoE5SE 1.0 { #v1-0 }

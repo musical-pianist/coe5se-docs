@@ -7,7 +7,7 @@ needs_work: true
 
 Add new planes alongside the vanilla planes. Generate one using a vanilla plane's recipe, load a hand-built `.coem` map, or populate a blank map with custom terrain, set pieces, and monsters.
 
-Declare a plane with `newplane`, followed by the commands below. Most can appear in any order, except zones: declare each `planepiece` before any `planezone` referencing it, and place zone modifiers directly below the `planezone` they belong to. Each plane gets a button on the map's top bar. If a plane has no portals leading off it after world generation, CoE5SE places a two-way Gateway linking it to Elysium. See [Limits](limits.md#planes) for plane and command caps.
+Declare a plane with `newplane`, followed by the commands below. Most can appear in any order, except zones: declare each `planepiece` before any `planezone` referencing it, and place zone modifiers directly below the `planezone` they belong to. `end` isn't required, but adding it keeps your file clean and makes sure later lines aren't accidentally read as part of this plane (any open `planezone` ends with the plane). Each plane gets a button on the map's top bar. If a plane has no portals leading off it after world generation, CoE5SE places a two-way Gateway linking it to Elysium. See [Limits](limits.md#planes) for plane and command caps.
 
 - **File paths:** Relative to your mod's folder, formatted as `"./<file>"` and case-sensitive.
 - **Terrains:** A terrain number, or a terrain name in double quotes.
@@ -466,7 +466,7 @@ In `+minunits` and `-minunits`, a quoted plane name must be followed by the mons
 **Declared in:** [Monster](where-commands-work.md#monster) only
 {: .declared-in }
 
-Transforms the active monster into another monster while on a modded plane, like `elysiumshape` through `voidshape` do on vanilla planes. Declared after `newmonster` or `selectmonster`.
+Transforms the active monster into another monster while on a modded plane, like `elysiumshape` through `voidshape` do on vanilla planes. Declared after `newmonster` or `selectmonster`. `copystats` and `clearspec` affect this (the copy keeps the same target monster).
 
 - **plane:** A modded plane by string.
 - **monster:** The target monster in double quotes, or `""` to clear an existing shape.

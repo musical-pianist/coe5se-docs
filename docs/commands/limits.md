@@ -17,7 +17,7 @@ Every cap CoE5SE sets, in one place. It covers what all enabled mods can add tog
 | Monsters | 3,999 | 4,999 |
 | Magic items | 699 | 1,699 |
 | Classes | 169 | 219 |
-| [Corpse kinds](corpses.md) | none | 200 |
+| [Corpse types](corpses.md) | none | 200 |
 
 ## Mod Settings { #mod-settings }
 
@@ -51,6 +51,8 @@ Every cap CoE5SE sets, in one place. It covers what all enabled mods can add tog
 
 | Command | Limit |
 | --- | --- |
+| [`variantcom`](classes.md#variantcom) | 32 per class |
+| [`variantunit`](classes.md#variantunit) | 16 per starting commander added with `variantcom` |
 | [`classhero`](classes.md#classhero) | 32 per class, including vanilla heroes |
 
 ## Planes { #planes }
@@ -97,6 +99,9 @@ All enabled mods together can add 16 factions.
 | [`newblesspool`](blessing-pools.md#newblesspool) | 200 custom pools per session (across mods and loaded saves) |
 | [`newblesspool`](blessing-pools.md#newblesspool) | 63 characters in a pool's name |
 | [`addbless`](blessing-pools.md#addbless) | 200 entries per pool, including the default entries in Blessed and Dark Blessing |
+| [`selectblesspool`](blessing-pools.md#selectblesspool) | 40,000 pool list commands (addbless, removebless, clearblesspool, copyblesspool) across all class selectblesspool blocks in one load |
+| [`blessname`](blessing-pools.md#blessname) | 63 characters in a blessname (or a class name set with coe5.setClassBlessedDisplay) |
+| [`descr`](blessing-pools.md#descr) | 511 characters in a pool's descr (or a description set with coe5.setClassBlessedDisplay) |
 
 ## Spells { #spells }
 
@@ -114,9 +119,16 @@ All enabled mods together can add 400 magic paths.
 | --- | --- |
 | [`newspellpath`](spell-paths.md#newspellpath) | 32 characters in a path's name |
 
+## Event Logic { #events }
+
+| Command | Limit |
+| --- | --- |
+| [`newunits`](events.md#newunits) | 64 options for one newunits (its string plus addstring lines) |
+| [`alterterrain`](events.md#alterterrain) | 64 options on one line |
+
 ## Corpses { #corpses }
 
-All enabled mods together can add 200 corpse kinds.
+All enabled mods together can add 200 corpse types.
 
 | Command | Limit |
 | --- | --- |

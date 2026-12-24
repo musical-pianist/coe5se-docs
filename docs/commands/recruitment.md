@@ -166,6 +166,51 @@ With CoE5SE you set the amount.
     atavirec 6    # 4 Atavi villages at 34%
     ```
 
+### terrainrec &lt;terrain&gt; &lt;amount&gt; [&lt;cap&gt;] <span class="new-badge">New</span> { #terrainrec .command data-toc-label="terrainrec" data-added="3.13" data-where="class terrain" }
+
+**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+{: .declared-in }
+
+Raises the preceding recruitment offer's chance per owned square of this terrain, like `libraryrec` does for libraries. Distinct terrains are additive; repeating a terrain replaces the earlier line.
+
+- **terrain:** Terrain number (`0` to `1999`; negative terrain groups are not accepted).
+- **amount:** Chance added per owned square (`0%` to `100%`).
+- **cap:** Maximum squares counted (`0` to `1000`; uncapped if omitted).
+
+=== ".c5m"
+
+    +5% for each owned Guard tower (terrain 20), up to 4:
+
+    ```c5m
+    addunitrec "Ranger of Ithilien" 10 5 60 0 5
+    #!@terrainrec 20 5 4   # 6 Guard towers owned at 30%
+    ```
+
+    Or stack Forest (2) and Ancient Forest (4) on the same offer:
+
+    ```c5m
+    addunitrec "Ranger of Ithilien" 10 5 60 0 5
+    #!@terrainrec 2 2 10
+    #!@terrainrec 4 5
+    ```
+
+=== ".c5se"
+
+    +5% for each owned Guard tower (terrain 20), up to 4:
+
+    ```c5se
+    addunitrec "Ranger of Ithilien" 10 5 60 0 5
+    terrainrec 20 5 4   # 6 Guard towers owned at 30%
+    ```
+
+    Or stack Forest (2) and Ancient Forest (4) on the same offer:
+
+    ```c5se
+    addunitrec "Ranger of Ithilien" 10 5 60 0 5
+    terrainrec 2 2 10
+    terrainrec 4 5
+    ```
+
 ### reclimiter "$&lt;monster&gt;" &lt;amount&gt; [&lt;cap&gt;] { #reclimiter .command data-toc-label="reclimiter" data-added="2.10" data-where="class terrain" }
 
 **Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
@@ -217,17 +262,17 @@ With CoE5SE you set the amount.
     reclimiter "$Tower Guard of Minas Tirith" 3   # 20 Tower Guards at 62%
     ```
 
-A `-` limiter, `humancost 999` or a priest level the offer needs sets the chance to 0 after `templerec`, `libraryrec` and `atavirec` count, so it wipes their bonus. A `$` line counts later, in its place among the `reclimiter` lines, so it lifts that 0, unless a `-` line below it sets 0 again.
+A `-` limiter, `humancost 999` or a priest level the offer needs sets the chance to 0 after `templerec`, `libraryrec`, `atavirec` and `terrainrec` count, so it wipes their bonus. A `$` line counts later, in its place among the `reclimiter` lines, so it lifts that 0, unless a `-` line below it sets 0 again.
 
 !!! tip "For players without CoE5SE"
-    Their game reads the command without the numbers and uses its table.
+    For `templerec`, `libraryrec`, `atavirec` and `reclimiter`, their game reads the command without the numbers and uses its table.
 
 ## Offer conditions { #offer-conditions }
 
 Declare these commands right after `addunitrec`, `addmercrec` or `addcomrec`, in a class list or a `selectterr` block ([Terrain Recruitment](#terrain-recruitment)).
 
 <!-- vale CoE5SE.Reports = NO -->
-Bad arguments, or a `towerrec` line that cannot apply, do nothing (logged in `coe5mod.log`).
+Invalid arguments, or an inapplicable `towerrec` line, are ignored (shown in the Mod Error box and `coe5mod.log`).
 <!-- vale CoE5SE.Reports = YES -->
 
 ### humanrec <span class="new-badge">New</span> { #humanrec .command data-toc-label="humanrec" data-added="3.9" data-where="class terrain" }
@@ -320,16 +365,127 @@ After `recterr -81` to `-84`, the previous entry in the recruitment list can als
     towerrec
     ```
 
+## Mixed offers and variants { #mixed-offers }
+
+Bundle additional troops or commanders into one recruitment offer at a single price, or define selectable variants. Declare immediately after `addunitrec`, `addmercrec`, or `addcomrec` in a class or `selectterr` block (`clearrec` removes them with their offers).
+
+Any offer using `recxunits` or `recxcom` (including inside variants) **requires [`recname`](#recname)**; otherwise players receive only the base offer. The recruit row displays up to three sprites (base unit plus the first two added types) and the total headcount, with the full roster on hover.
+
+### recxunits "&lt;monster&gt;" &lt;nbr&gt; <span class="new-badge">New</span> { #recxunits .command data-toc-label="recxunits" data-added="3.13" data-where="class terrain" }
+
+**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+{: .declared-in }
+
+Appends extra units to the preceding offer at no extra cost. Multiple lines are additive.
+
+- **monster:** Monster name in double quotes.
+- **nbr:** Units to add (`1` or more).
+
+=== ".c5m"
+
+    ```c5m
+    addunitrec "Archer" 100 9 10 0 0
+    #!@recxunits "Knight" 2
+    #!@recname "Hunting Party"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    addunitrec "Archer" 100 9 10 0 0
+    recxunits "Knight" 2
+    recname "Hunting Party"
+    ```
+
+### recxcom "&lt;monster&gt;" <span class="new-badge">New</span> { #recxcom .command data-toc-label="recxcom" data-added="3.13" data-where="class terrain" }
+
+**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+{: .declared-in }
+
+Appends one commander to the preceding offer at no extra cost. Subsequent `recxunits` lines join that commander's squad (in `addcomrec` offers, units join the offer's commander until another `recxcom`; before any commander, they spawn unattached).
+
+- **monster:** Commander's monster name in double quotes.
+
+=== ".c5m"
+
+    ```c5m
+    addunitrec "Archer" 100 9 10 0 0
+    #!@recxcom "Captain"
+    #!@recxunits "Knight" 2
+    #!@recname "Hunting Party"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    addunitrec "Archer" 100 9 10 0 0
+    recxcom "Captain"
+    recxunits "Knight" 2
+    recname "Hunting Party"
+    ```
+
+### recname "&lt;name&gt;" <span class="new-badge">New</span> { #recname .command data-toc-label="recname" data-added="3.13" data-where="class terrain" }
+
+**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+{: .declared-in }
+
+Sets the offer's display name on the Recruit screen and monthly Recruitment Offer message. Required whenever [`recxunits`](#recxunits) or [`recxcom`](#recxcom) is present.
+
+- **name:** Display name in double quotes (up to 47 characters). Last line wins; `""` clears it.
+
+=== ".c5m"
+
+    ```c5m
+    #!@recname "Hunting Party"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    recname "Hunting Party"
+    ```
+
+### recvariant "&lt;name&gt;" <span class="new-badge">New</span> { #recvariant .command data-toc-label="recvariant" data-added="3.13" data-where="class terrain" }
+
+**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+{: .declared-in }
+
+Opens a selectable variant of the preceding offer at the same price. Following `recxunits` and `recxcom` lines belong to this variant; lines before the first `recvariant` apply to all variants. Players cycle variants via arrows beside the price (AI selects at random).
+
+- **name:** Variant label in double quotes. Reusing a name appends to that variant.
+
+=== ".c5m"
+
+    ```c5m
+    addunitrec "Spearman" 100 10 50 0 5
+    #!@recname "Baron's Muster"
+    #!@recvariant "Lances"
+    #!@recxunits "Knight" 2
+    #!@recvariant "Bows"
+    #!@recxunits "Archer" 5
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    addunitrec "Spearman" 100 10 50 0 5
+    recname "Baron's Muster"
+    recvariant "Lances"
+    recxunits "Knight" 2
+    recvariant "Bows"
+    recxunits "Archer" 5
+    ```
+
 ## Terrain Recruitment { #terrain-recruitment }
 
 Give any terrain recruitment offers for every class, like Fortified Hoburg's Hoburg Militia and Hoburg Slingers or Baron's Castle's Pikeneers. Inside a `selectterr` block (vanilla or custom, `500` to `1999`), `addunitrec`, `addmercrec` and `addcomrec` add offers with the same arguments as in a class list. Only terrains with `citadel` allow recruitment.
 
-The commands after an offer change it as in a class list: `recxcost`, `templerec`, `libraryrec`, `atavirec`, `reclimiter` (including CoE5SE bonus numbers), `recterr`, [`humanrec`](#humanrec), [`nogathererrec`](#nogathererrec) and [`priestrec`](#priestrec). `clearrec` removes every offer for that terrain, vanilla offers included, keeping only offers added after it.
+The commands after an offer change it as in a class list: `recxcost`, `templerec`, `libraryrec`, `atavirec`, [`terrainrec`](#terrainrec), `reclimiter` (including CoE5SE bonus numbers), `recterr`, [`humanrec`](#humanrec), [`nogathererrec`](#nogathererrec), [`priestrec`](#priestrec), [`recxunits`](#recxunits), [`recxcom`](#recxcom), [`recname`](#recname), and [`recvariant`](#recvariant). `clearrec` removes every offer for that terrain, vanilla offers included, keeping only offers added after it.
 
 Each month, an offer rolls for every player holding a citadel of that terrain, or for every player at 100% chance or higher. A player who already has an offer for that monster this month (from class, standard, mercenary, hero, wizard or earlier terrain offers) skips it. The terrain recruitment list holds 99 offers in total across all mods (44 used by vanilla).
 
 <!-- vale CoE5SE.Reports = NO -->
-An unknown monster name adds nothing, and the commands after it change the offer before it, as vanilla does. An offer past the 99-offer limit also adds nothing; both are logged in `coe5mod.log`.
+Unknown monster names are ignored (shown in the Mod Error box and `coe5mod.log`), so subsequent modifiers apply to the preceding offer as in vanilla. Offers past the 99-offer limit are also skipped (shown in the `"CoE5SE: Content left out"` box and `coe5mod.log`).
 <!-- vale CoE5SE.Reports = YES -->
 
 === ".c5m"
@@ -393,6 +549,9 @@ An unknown monster name adds nothing, and the commands after it change the offer
     addunitrec "Tower Guard of Minas Tirith" 5 5 60 10 10
     templerec 4
     reclimiter "$Ranger of Ithilien" 2
+    addunitrec "Ranger of Ithilien" 10 5 60 0 5
+    #!@terrainrec 2 2 10
+    #!@terrainrec 4 5
     addcomrec "Elven Mage" 3 120 20 0
     libraryrec 5
     #!@nogathererrec
@@ -429,6 +588,9 @@ An unknown monster name adds nothing, and the commands after it change the offer
     addunitrec "Tower Guard of Minas Tirith" 5 5 60 10 10
     templerec 4
     reclimiter "$Ranger of Ithilien" 2
+    addunitrec "Ranger of Ithilien" 10 5 60 0 5
+    terrainrec 2 2 10
+    terrainrec 4 5
     addcomrec "Elven Mage" 3 120 20 0
     libraryrec 5
     nogathererrec

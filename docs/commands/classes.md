@@ -5,7 +5,7 @@ status: new
 
 # Classes
 
-Pick any mod's class by string, hide classes from player and AI selection, remove generic mercenary and guild recruitment offers, or give a class custom random heroes. See [Limits](limits.md#classes) for the hero limit per class.
+Pick any mod's class by string, hide it from players and AI, or add alternate starting commanders and armies. You can also remove generic mercenary and guild offers or give the class custom random heroes. [Limits](limits.md#classes).
 
 ## Selecting and hiding classes
 
@@ -59,6 +59,77 @@ Leave enough classes for every Random player. With "unique random players" on an
 !!! info "More in the game's manual"
     `aiclass` and the game's other class commands are in Illwinter's official modding manual, under ["Class Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=27).
 
+## Starting commander
+
+### variantcom "&lt;monster&gt;" <span class="new-badge">New</span> { #variantcom .command data-toc-label="variantcom" data-added="3.13" data-where="class" }
+
+**Declared in:** [Class](where-commands-work.md#class) only
+{: .declared-in }
+
+Adds an alternate starting commander. Each player gets `setmaincom` or a `variantcom` line at random, with equal odds.
+
+- **monster:** Monster name in double quotes. Repeat a line to raise its odds.
+
+Variants stack across mods. `clearstartunits` clears them too, so put `variantcom` after it. Warlock and Kobold King count as four vanilla commanders, so one `variantcom` has 1-in-5 odds.
+
+=== ".c5m"
+
+    ```c5m
+    #!@variantcom "Aragorn"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    variantcom "Aragorn"
+    ```
+
+### variantunit "&lt;from&gt;" <span class="new-badge">New</span> { #variantunit .command data-toc-label="variantunit" data-added="3.13" data-where="class" }
+
+**Declared in:** [Class](where-commands-work.md#class) only
+{: .declared-in }
+
+Replaces every starting unit of one type when the preceding [`variantcom`](#variantcom) is picked. Requires [`variantinto`](#variantinto) on the next line.
+
+- **from:** Starting unit or extra commander (`addstartcom`) to replace. Can't swap the main commander.
+
+Swaps don't chain, so two units can trade places.
+
+=== ".c5m"
+
+    ```c5m
+    #!@variantunit "Hobbit Archer"
+    #!@variantinto "Ranger of the North"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    variantunit "Hobbit Archer"
+    variantinto "Ranger of the North"
+    ```
+
+### variantinto "&lt;to&gt;" <span class="new-badge">New</span> { #variantinto .command data-toc-label="variantinto" data-added="3.13" data-where="class" }
+
+**Declared in:** [Class](where-commands-work.md#class) only
+{: .declared-in }
+
+Sets the replacement monster for the preceding [`variantunit`](#variantunit).
+
+- **to:** Replacement monster name in double quotes.
+
+=== ".c5m"
+
+    ```c5m
+    #!@variantinto "Ranger of the North"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    variantinto "Ranger of the North"
+    ```
+
 ## Recruitment
 
 ### nomercs [0] <span class="new-badge">New</span> { #nomercs .command data-toc-label="nomercs" data-added="3.11" data-where="class" }
@@ -108,7 +179,7 @@ Once a class has any random hero, it no longer receives the Unexpected Hero or O
 - **terrain:** Optional terrain number or quoted terrain name (case-insensitive) where the hero can arrive. Supply up to two, or omit both to allow any terrain. Negative terrain numbers and groups are not accepted.
 
 <!-- vale CoE5SE.Reports = NO -->
-If the monster or terrain does not exist, the line is ignored (logged in `coe5mod.log`).
+Unknown monsters or terrains are ignored (shown in the Mod Error box and `coe5mod.log`).
 <!-- vale CoE5SE.Reports = YES -->
 
 === ".c5m"
@@ -165,12 +236,18 @@ Commands from other pages that work after `newclass` or `selectclass`.
 | [`templerec`](recruitment.md#templerec) | Recruitment Bonuses | Sets the chance each temple adds; every temple counts, not vanilla's 5. |
 | [`libraryrec`](recruitment.md#libraryrec) | Recruitment Bonuses | Sets the chance each library level adds; every level counts, not vanilla's 10. |
 | [`atavirec`](recruitment.md#atavirec) | Recruitment Bonuses | Sets the chance each Atavi Tribe Village adds. |
+| [`terrainrec`](recruitment.md#terrainrec) | Recruitment Bonuses | Raises the previous recruitment offer's chance for each owned square of this terrain (0 to 1999). Repeat for more terrains. |
 | [`reclimiter`](recruitment.md#reclimiter) | Recruitment Bonuses | Sets the chance each unit of the $ monster adds. |
 | [`humanrec`](recruitment.md#humanrec) | Recruitment Bonuses | Human recruitment: scales gold price by the player's class's humancost / 100; a class with humancost 999 or more never gets it. |
 | [`nogathererrec`](recruitment.md#nogathererrec) | Recruitment Bonuses | Adds twice the offer's chance, up to 10%, while none of the player's living commanders gathers a special resource. |
 | [`priestrec`](recruitment.md#priestrec) | Recruitment Bonuses | Sets the offer's chance to 0% unless the player's class or a living unit they own has at least this priest level. |
 | [`towerrec`](recruitment.md#towerrec) | Recruitment Bonuses | After recterr -81 to -84 in a class list: lets the offer also recruit at towers once the player owns that gem's location. |
+| [`recxunits`](recruitment.md#recxunits) | Recruitment Bonuses | Adds extra units to the previous recruitment offer for the same price. Offer requires recname. |
+| [`recxcom`](recruitment.md#recxcom) | Recruitment Bonuses | Adds a commander to the previous recruitment offer for the same price. Following recxunits join its squad. |
+| [`recname`](recruitment.md#recname) | Recruitment Bonuses | Display name for the previous recruitment offer (up to 47 characters). Required whenever recxunits or recxcom is used. |
+| [`recvariant`](recruitment.md#recvariant) | Recruitment Bonuses | Opens a selectable variant for the previous recruitment offer. Players cycle variants by price; all cost the same. |
 | [`startplane`](planes.md#planereq) | Planes | Takes the plane's name where vanilla takes its number. |
+| [`selectblesspool`](blessing-pools.md#selectblesspool) | Blessing Pools | Inside a class block: selects a pool (custom, "Blessed", "Dark Blessing", or "Magic Tattoo") to customize for that class alone. |
 
 <!-- vale Microsoft.Negative = YES -->
 
@@ -189,6 +266,15 @@ Commands from other pages that work after `newclass` or `selectclass`.
     #!@nomercs
     #!@clearclasshero
     #!@classhero "Gimli" 33 15
+
+    newclass
+    setclassname "The Fellowship"
+    hometerr 156
+    setmaincom "Grey Wizard"
+    addstartunits "Hobbit Archer" 4
+    #!@variantcom "Aragorn"
+    #!@variantunit "Hobbit Archer"
+    #!@variantinto "Ranger of the North"
     ```
 
 === ".c5se"
@@ -204,4 +290,13 @@ Commands from other pages that work after `newclass` or `selectclass`.
     nomercs
     clearclasshero
     classhero "Gimli" 33 15
+
+    newclass
+    setclassname "The Fellowship"
+    hometerr 156
+    setmaincom "Grey Wizard"
+    addstartunits "Hobbit Archer" 4
+    variantcom "Aragorn"
+    variantunit "Hobbit Archer"
+    variantinto "Ranger of the North"
     ```

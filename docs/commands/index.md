@@ -7,32 +7,36 @@ Mod commands CoE5SE adds to `.c5m` and `.c5se` files, plus vanilla commands CoE5
 
 Each command's entry opens with a **Declared in** line showing where it works (for example, Magic item means after `newitem` or `selectitem`). [Where Commands Work](where-commands-work.md) lists the commands by place.
 
+<!-- vale CoE5SE.Reports = NO -->
+Invalid or refused mod lines do not halt loading (except a bad `include` or unknown `selectclass`, which still trigger vanilla's Mod Error): CoE5SE skips them, reports them once per new error in the **CoE5SE: Mod Error** box at the main menu, and lists all of them under **Lines left out** on the mod's Mod Settings page and in `coe5mod.log`. When a shared table fills across mods, **CoE5SE: Content left out** names the affected mods. For afflictions, factions, corpse types, commander nametypes, and blessing pools, a subsequent `new...` with the same name replaces the earlier one while `select...` edits it in place (`newvfx` and `newspritepack` replace only within one mod; `newspell` creates a second spell, and duplicate `newsetting` blocks in one mod are ignored).
+<!-- vale CoE5SE.Reports = YES -->
+
 ### Pages { #pages }
 
 | Section | Page | Covers |
 | --- | --- | --- |
-| Mod Info | [Mod Loading](mod-loading.md) | Requiring CoE5SE, ordering script loads, and marking personal or single-player-only mods for LAN games |
-| | [Mod Files](other-commands.md) | Splitting a mod across multiple files and folders, and setting Lua data storage limits |
-| | [Mod Settings](mod-settings.md) | Player-configurable settings for events and Lua scripts |
+| Mod Info | [Mod Loading](mod-loading.md) | Requiring CoE5SE, ordering script loads, matching mods by name, and LAN mod modes |
+| | [Mod Files](other-commands.md) | Splitting a mod across files, setting Lua storage limits, and locking random worlds to one society |
+| | [Mod Settings](mod-settings.md) | Player-configurable settings for events and Lua scripts, plus editing another mod's settings |
 | | [Languages](languages.md) | Translating mod text into other languages and loading fallback fonts |
-| Weapon Modding | [Weapon Traits](weapon-traits.md) | Targeting traits or custom tags, widening beams, tinting visuals, and choosing what slain units turn into |
-| Magic Item Modding | [Magic Items](magic-items.md) | Clearing copied item stats and building scrolls, tomes, maps, hearts, eyes, and Soul Stone items |
-| Monster Modding | [Monster Traits](monster-traits.md) | Extra monster and item traits, custom item slots, unique groups, battlefield token sizes, and removing traits |
+| Weapon Modding | [Weapon Traits](weapon-traits.md) | Targeting traits or custom tags, chaining, widening beams, custom visual effects, and kill transforms |
+| Magic Item Modding | [Magic Items](magic-items.md) | Clearing copied item stats and building scrolls, tomes, maps, hearts, eyes, item groups, and Soul Stone items |
+| Monster Modding | [Monster Traits](monster-traits.md) | Extra monster and item traits, splitting on death, Triple Entity, custom item slots, unique groups, battlefield sizes, and removing traits |
 | | [Immunities](immunities.md) | Making monsters immune to instant death, polymorph, petrification, or Feeblemind |
 | | [Commander Names](commander-names.md) | Custom lists of commander names |
 | | [Growth](growth.md) | Growing monsters by kills or XP, with weighted random outcomes |
 | | [Vehicles](vehicles.md) | Land and air transports with battle decks and mobile recruitment |
-| Class Modding | [Classes](classes.md) | Selecting classes by string and disabling vanilla classes for players |
-| | [Recruitment Bonuses](recruitment.md) | Customizing recruitment bonus tables, setting offer conditions, and adding recruitment to terrain |
+| Class Modding | [Classes](classes.md) | Selecting or hiding classes, alternate starting commanders and armies, blocking mercenaries, and custom random heroes |
+| | [Recruitment Bonuses](recruitment.md) | Customizing recruitment bonus tables, offer conditions, mixed offers and variants, and terrain recruitment |
 | World Modding | [Planes](planes.md) | Adding custom planes, loading `.coem` maps, placing set pieces, and referencing planes by string |
-| | [Factions](factions.md) | Creating non-playable independent factions that inhabit terrain and react to events |
+| | [Factions](factions.md) | Creating and editing non-playable independent factions that inhabit terrain and react to events |
 | | [Terrain Scatter](terrain-scatter.md) | Scattering custom trees, reeds or rocks on any terrain, with snow and cold versions |
 | | [Making Trees](making-trees.md) | Building a forest of custom trees for a terrain, from the sprites to density, sway and seasonal versions |
-| Ritual Modding | [Ritual Effects](ritual-effects.md) | Additional ritual effects not supported by vanilla CoE5, plus custom ritual menus |
-| Spell Modding | [Spells](spells.md) | Defining custom combat spells with paths, levels, and weapons |
+| Ritual Modding | [Ritual Effects](ritual-effects.md) | Extra ritual effects, custom square enchantments, Triple Entity summoning, and ritual menus |
+| Spell Modding | [Spells](spells.md) | Creating new combat spells and editing existing ones |
 | | [Spell Modifiers](spell-modifiers.md) | Spell limits and passive effects such as slow cast, no sea casting, or Burn Forest |
-| | [Spell Paths](spell-paths.md) | Adding custom magic paths and referencing paths by string |
-| Event Modding | [Event Logic](events.md) | Branching `if`/`elseif`/`else` and `or` trigger logic for events |
+| | [Spell Paths](spell-paths.md) | Adding custom magic paths, referencing paths by string, and teaching or granting paths |
+| Event Modding | [Event Logic](events.md) | Branching `if`/`elseif`/`else` and `or` trigger logic, plus random options for `newunits` and `alterterrain` |
 | Across Sections | [Army Healing](army-healing.md) | Spells, monsters and magic items that increase between-turn healing for their army |
 | | [Corpses](corpses.md) | Assigning corpse types, defining custom corpse types, and targeting them in rituals and events |
 | | [Afflictions](afflictions.md) | Defining custom afflictions and wiring them into monsters, rituals, events, and Lua |

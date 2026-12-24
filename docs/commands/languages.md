@@ -27,7 +27,8 @@ Launch CoE5 with the `--dumpstrings` command-line option (in Steam: **Properties
 # fill in the second quoted string and remove the leading #.
 # Copy this file into your mod before editing (CoE5SE overwrites this template whenever mods reload).
 # No language selected in Mod Settings. Start your file with a language tag and display name:
-# language "fr" "Français"
+# language "fr"
+# languagename "Français"
 
 # Istari.c5m
 # translation "Istari" ""
@@ -50,7 +51,8 @@ Launch CoE5 with the `--dumpstrings` command-line option (in Steam: **Properties
 Copy the template into your mod's folder as `lang/de.c5se`. Start it with a [`language`](#language) line, fill in each second quoted string, and remove the leading `#`. Leaving an uncommented line with an empty second string (`""`) blanks that text in-game.
 
 ```c5se title="Istari/lang/de.c5se"
-language "de" "Deutsch"
+language "de"
+languagename "Deutsch"
 
 # Istari.c5m
 translation "Istari" "Istari"
@@ -151,7 +153,8 @@ Launch CoE5 with `--dumpstrings` and Istari enabled, as in [step 1 above](#your-
 ```c5se title="IstariFrench/IstariFrench.c5se"
 personalmod # (1)!
 
-language "fr" "Français"
+language "fr"
+languagename "Français"
 description "Le mod Istari en français." # (2)!
 
 # Istari.c5m
@@ -206,68 +209,131 @@ Missing: "Once per game. Dunedain Rangers or Rohirrim Riders join Gandalf." (Ist
 
 ## The commands { #commands }
 
-### language "&lt;tag&gt;" ["&lt;name&gt;"] <span class="new-badge">New</span> { #language .command data-toc-label="language" data-added="3.6" data-where="anywhere" }
+### language "&lt;tag&gt;" { #language .command data-toc-label="language" data-added="3.6" data-where="anywhere" }
 
 **Declared in:** [Anywhere](where-commands-work.md#anywhere)
 {: .declared-in }
 
-Opens a block of translation lines for one language, ending at the next `language` line or the end of the file. Lines apply whenever a player selects that language in Mod Settings. A content-free translation mod with only one language tag (note that `pt` and `pt-BR` count as two) applies under **Default** as well.
+**Legacy form:** `language "<tag>" "<name>"`
+{: .declared-in }
+
+Opens a block of translation lines for one language. Lines apply whenever a player selects that language in Mod Settings. `end` isn't required, but adding it keeps your file clean and makes sure later lines aren't accidentally read as part of this block; `end` also closes any open `selectmonster`, `selectclass`, or other selection inside the block, so lines after `end` apply to every language. Without `end`, the block runs to the next `language` line or the end of the file. A content-free translation mod with only one language tag (note that `pt` and `pt-BR` count as two) applies under **Default** as well.
 
 - **tag:** BCP 47 language code such as `de`, `fr`, `pt-BR`, or `zh-Hans`, case-insensitive. If a string has no `pt-BR` translation, it falls back to `pt`.
-- **name:** Display name shown in Mod Settings, written in that language (for example, `"Deutsch"`, `"日本語"`). Defaults to `tag` when omitted.
 
-Only lines listed in [What a block holds](#block) are valid inside a language block. Untranslated strings display as written. <!-- vale CoE5SE.Reports = NO -->Any other line does nothing (logged in `coe5mod.log`).<!-- vale CoE5SE.Reports = YES -->
+Set the display name shown in Mod Settings with [`languagename`](#languagename) (defaults to `tag`). Only `end` and the lines listed in [What a block holds](#block) are valid inside a language block. Untranslated strings display as written. <!-- vale CoE5SE.Reports = NO -->Other commands are ignored (shown in the Mod Error box and `coe5mod.log`).<!-- vale CoE5SE.Reports = YES -->
 
 === ".c5m"
 
     ```c5m
-    #!@language "de" "Deutsch"
+    #!@language "de"
+    #!@languagename "Deutsch"
     translation "Hobbit Archer" "Hobbit-Bogenschütze"
     ```
 
 === ".c5se"
 
     ```c5se
-    language "de" "Deutsch"
+    language "de"
+    languagename "Deutsch"
     translation "Hobbit Archer" "Hobbit-Bogenschütze"
     ```
 
-### fallbackfont "&lt;file&gt;" ["&lt;tag&gt;"] <span class="new-badge">New</span> { #fallbackfont .command data-toc-label="fallbackfont" data-added="3.6" data-where="anywhere" }
+### languagename "&lt;name&gt;" <span class="new-badge">New</span> { #languagename .command data-toc-label="languagename" data-added="3.13" data-where="language" }
+
+**Declared in:** [Language](where-commands-work.md#language) only
+{: .declared-in }
+
+**Legacy form:** `language "<tag>" "<name>"`
+{: .declared-in }
+
+Sets the language's display name in Mod Settings, written in that language. Valid anywhere inside the `language` block; if multiple mods name the same language, the earliest in load order takes precedence.
+
+- **name:** Display name in double quotes, up to 48 bytes (multi-byte scripts like Japanese take 2 to 4 bytes per character).
+
+=== ".c5m"
+
+    ```c5m
+    #!@language "de"
+    #!@languagename "Deutsch"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    language "de"
+    languagename "Deutsch"
+    ```
+
+### fallbackfont "&lt;file&gt;" { #fallbackfont .command data-toc-label="fallbackfont" data-added="3.6" data-where="anywhere" }
 
 **Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
+
+**Legacy form:** `fallbackfont "<file>" "<tag>"`
 {: .declared-in }
 
 Adds a fallback font for characters the vanilla fonts lack, such as Chinese, Japanese, Korean, Thai, or emoji. Declare in your `.c5se`, an included file, or on a `#!@` line in your `.c5m`. Unlike vanilla `fontfile`, it leaves all vanilla fonts intact. Inside a `language` block, it applies only to that language.
 
 - **file:** Path to a `.ttf` or `.otf` font relative to your `.c5m`'s folder, case-sensitive, using the same path rules as `include` (letters, digits, `_`, `-`, `.`, and `/`).
-- **tag:** Language tag this font prioritizes (optional). When active, this font is checked first among mod fonts (after vanilla fonts). That way Japanese draws kanji from a Japanese font even with a Chinese font enabled.
 
-Greek, Cyrillic, and Western/Central European accented characters are already covered by vanilla fonts and need no `fallbackfont`.
+Follow with [`fontlanguage`](#fontlanguage) to prioritize this font for a specific language. Greek, Cyrillic, and Western/Central European accented characters are already covered by vanilla fonts and need no `fallbackfont`.
 
 === ".c5m"
 
     ```c5m
-    #!@fallbackfont "NotoSansJP-Regular.otf" "ja"
+    #!@fallbackfont "NotoSansJP-Regular.otf"
+    #!@fontlanguage "ja"
     ```
 
 === ".c5se"
 
     ```c5se
-    fallbackfont "NotoSansJP-Regular.otf" "ja"
+    fallbackfont "NotoSansJP-Regular.otf"
+    fontlanguage "ja"
+    ```
+
+### fontlanguage "&lt;tag&gt;" <span class="new-badge">New</span> { #fontlanguage .command data-toc-label="fontlanguage" data-added="3.13" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
+
+**Legacy form:** `fallbackfont "<file>" "<tag>"`
+{: .declared-in }
+
+Prioritizes the preceding [`fallbackfont`](#fallbackfont) whenever this language is active, checking it ahead of other mod fonts (after vanilla fonts) so Japanese renders with a Japanese font even alongside a Chinese font. Optional; when omitted, the font applies to all languages in load order. Does not register a language in Mod Settings.
+
+- **tag:** Language tag in double quotes (same format as [`language`](#language), up to 35 characters).
+
+Declare in `.c5se`, an included file, or a `#!@` line.
+
+=== ".c5m"
+
+    ```c5m
+    #!@fallbackfont "NotoSansJP-Regular.otf"
+    #!@fontlanguage "ja"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    fallbackfont "NotoSansJP-Regular.otf"
+    fontlanguage "ja"
     ```
 
 ## What a block holds { #block }
 
 | Line | Behavior inside a language block |
 | --- | --- |
+| `languagename "name"` | Display name shown in Mod Settings (applies even while another language is picked). |
 | `translation "from" "to"` | Same as vanilla `translation`, scoped to this language. `^` in either string becomes a line break for multi-paragraph text. `#` inside quotes stays part of the text. |
-| `include "file"` | Includes a `.c5se` or `.c5m` file from your ROOT `.c5se` or `#!@` lines in `.c5m` (optional leading `./`). The included file inherits the active language block, and is skipped while that language is inactive. |
-| `fontfile`, `fallbackfont` | Same as outside a block, scoped to this language. |
-| `description "text"` | Translates the mod's description on the Mods screen (applies while off too, when this language is selected). |
+| `include "file"` | Includes a `.c5se` or `.c5m` file from your ROOT `.c5se` or `#!@` lines in `.c5m` (optional leading `./`). The included file inherits the active language block; while that language is inactive, everything in the file is skipped except its [Mod Settings](mod-settings.md#setting-types) blocks. |
+| `fontfile`, `fallbackfont`, `fontlanguage` | Same as outside a block, scoped to this language. |
+| `description "text"` | Translates the mod's description on the Mods screen (applies while off too, when this language is selected). Needs a default `description` outside the language blocks. |
 | `selectmonster`, `selectitem`, `selectritual`, or `selectaffliction`, followed by `descr "text"` | Translates that monster, item, ritual, or affliction description (matched by name). |
 | `selectclass`, followed by `classdescr`, `classabdescr`, `libbonusdescr`, `townbonusdescr`, or `templebonusdescr` | Translates that class description field. |
 
-Language blocks are independent of load order, so a translation mod can load before the mod it translates. A translation mod can also be a plain `.c5m` starting with `#!@language`, which vanilla ignores as a comment. Because language blocks add no gameplay content, pairing them with `personalmod` lets each player in a LAN game use a different language or none.
+Language blocks are independent of load order, so a translation mod can load before the mod it translates. You can also write `#!@language` blocks directly in a `.c5m`: plain lines inside the block belong to that language (including `description`, leaving any `description` outside the blocks as the default). Because language blocks add no gameplay content, pairing them with `personalmod` lets each player in a LAN game use a different language or none.
 
 Text shown by Lua scripts translates automatically through the same table, and `coe5.translate` lets scripts translate strings they format dynamically.
 
@@ -293,7 +359,8 @@ When launched with `--dumpstrings`, CoE5SE writes two outputs beside your mods d
     ```
 
 ```c5se title="lang/de.c5se"
-language "de" "Deutsch"
+language "de"
+languagename "Deutsch"
 description "Die Zauberer, Reiche und Völker Mittelerdes. Braucht CoE5SE."
 translation "The Eye of Sauron awakens" "Das Auge Saurons erwacht"
 translation "Never" "Nie"
@@ -380,7 +447,8 @@ stdtroops
 <div class="mod-explorer__pane" data-file="de-c5se" markdown>
 
 ```c5se title="Istari/lang/de.c5se"
-language "de" "Deutsch"
+language "de"
+languagename "Deutsch"
 
 # Istari.c5m
 translation "Istari" "Istari"
@@ -416,7 +484,8 @@ description "The Istari mod in French."
 ```c5se title="IstariFrench/IstariFrench.c5se"
 personalmod
 
-language "fr" "Français"
+language "fr"
+languagename "Français"
 description "Le mod Istari en français."
 
 # Istari.c5m

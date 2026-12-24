@@ -28,7 +28,7 @@ Caps the dice in the `addstring` above it, for `summoning` and `farsummon`.
 </div>
 
 <!-- vale CoE5SE.Reports = NO -->
-- **parts:** Parts of the string above, by number, counted from 1 at each ` & `. Name more than one with spaces: `noexplode 1 3`. With no number, no die in the string explodes. A part needs dice (`2d6*Wight` has them, `c*Mound King` doesn't). A part without dice, or a number past the last part, makes the line change nothing (logged in `coe5mod.log`).
+- **parts:** Parts of the string above, by number, counted from 1 at each ` & `. Name more than one with spaces: `noexplode 1 3`. With no number, no die in the string explodes. A part needs dice (`2d6*Wight` has them, `c*Mound King` doesn't). A part without dice, or a number past the last part, leaves the line out (shown in the Mod Error box and `coe5mod.log`).
 <!-- vale CoE5SE.Reports = YES -->
 - **start**, **end:** `noexplode start` covers every weapon and every `addstring` down to the `noexplode end` line. It skips the weapon whose block it sits in, so put it above the first `newweapon` or `selectweapon` it's for. Without an `end`, it runs to the end of your mod's files. Inside a range, `clearwspec` takes that weapon out of the range; a later `selectweapon` of the same weapon inside the range covers it again.
 
@@ -72,7 +72,7 @@ Caps the dice in the `addstring` above it, for `summoning` and `farsummon`.
 
 <!-- vale CoE5SE.Reports = NO -->
 !!! warning "Put it right under its addstring"
-    Each `noexplode` under a ritual changes the last `addstring` above it in that block, so put one right under each string it's for. With no `addstring` above it in the block, it changes nothing (logged in `coe5mod.log`), even on a vanilla ritual with its string, and your players' summons still explode.
+    Each `noexplode` under a ritual changes the last `addstring` above it in that block, so put one right under each string it's for. With no `addstring` above it in the block, it is left out (shown in the Mod Error box and `coe5mod.log`), even on a vanilla ritual with its string, and your players' summons still explode.
 <!-- vale CoE5SE.Reports = YES -->
 
 !!! tip "For players without CoE5SE"
@@ -181,7 +181,7 @@ The spell's number sets the die, and the weapon carries `noexplode`.
     #!@noexplode
 
     #!@newspell "Wrath of the Balrog"
-    #!@path "Pyromancy"
+    #!@spellpath "Pyromancy"
     #!@level 3
     #!@weapon 30 "Whip of Udun"
     ```
@@ -193,7 +193,7 @@ The spell's number sets the die, and the weapon carries `noexplode`.
     noexplode
 
     newspell "Wrath of the Balrog"
-    path "Pyromancy"
+    spellpath "Pyromancy"
     level 3
     weapon 30 "Whip of Udun"
     ```

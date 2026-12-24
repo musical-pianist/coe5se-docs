@@ -5,7 +5,7 @@ status: new
 
 # Ritual Effects
 
-Give your rituals additional effects not supported by the base game.
+Give your rituals additional effects not supported by the base game. CoE5SE also raises the per-commander known ritual limit from 64 to 96 automatically (saves opened without CoE5SE keep the first 64).
 
 These go after `newritual` or `selectritual`. To cap a summoning string's dice at their highest roll, use [`noexplode`](noexplode.md). To raise only the corpses of a type, use the ritual commands on [Corpses](corpses.md). To teach a ritual by its name, use [`gainrit`](monster-names.md#gainrit).
 
@@ -45,7 +45,7 @@ Gives the caster one item, picked at random from the ritual's `addstring "|<item
 
 Gives the caster a random magic item, like the game's Create Artifact.
 
-- **group:** An [item group](#item-groups), by name or number. Items in no group, your mod's new items included, can come too. Each item's group is in "Magic Item Data" in the [CoE5 Data thread](https://steamcommunity.com/app/1606340/discussions/1/3198114142283463845/).
+- **group:** An [item group](#item-groups), by name or number. By default, ungrouped items (including mod items without [`itemgroup`](magic-items.md#itemgroup)) can still roll; add [`itemgrouponly`](#itemgrouponly) to exclude them. Each vanilla item's group is in "Magic Item Data" in the [CoE5 Data thread](https://steamcommunity.com/app/1606340/discussions/1/3198114142283463845/).
 
 === ".c5m"
 
@@ -75,6 +75,47 @@ Gives the caster a random magic item, like the game's Create Artifact.
     randartifact fire
     ```
 
+### itemgrouponly <span class="new-badge">New</span> { #itemgrouponly .command data-toc-label="itemgrouponly" data-added="3.13" data-where="ritual" }
+
+**Declared in:** [Ritual](where-commands-work.md#ritual) only
+{: .declared-in }
+
+Restricts all preceding [`randartifact`](#randartifact) lines in the ritual to grouped items, excluding ungrouped ones. With plain `randartifact` (no group named), any grouped item can roll. Any `randartifact` placed after `itemgrouponly` still allows ungrouped items.
+
+Also works on a vanilla Create Artifact ritual via `selectritual` or `copyritual`. Assign mod items to groups with [`itemgroup`](magic-items.md#itemgroup). Rare items (rarity 1 or 2) roll less often than common ones, so a group with only rare items fails frequently; an empty group always fails.
+
+=== ".c5m"
+
+    Only fire items, excluding ungrouped items:
+
+    ```c5m
+    #!@randartifact fire
+    #!@itemgrouponly
+    ```
+
+    Or any item that belongs to a group:
+
+    ```c5m
+    #!@randartifact
+    #!@itemgrouponly
+    ```
+
+=== ".c5se"
+
+    Only fire items, excluding ungrouped items:
+
+    ```c5se
+    randartifact fire
+    itemgrouponly
+    ```
+
+    Or any item that belongs to a group:
+
+    ```c5se
+    randartifact
+    itemgrouponly
+    ```
+
 ### castermaxcast <value> { #castermaxcast .command data-toc-label="castermaxcast" data-added="3.4" data-where="ritual" }
 
 **Declared in:** [Ritual](where-commands-work.md#ritual) only
@@ -101,7 +142,7 @@ Ritual cannot be cast more than this number of times per commander. Unlike `forg
 **Declared in:** [Ritual](where-commands-work.md#ritual) only
 {: .declared-in }
 
-Like `randterrloc`, but sets loc to a random square on active plane where this magic item is, lying on the ground or carried by a commander of an enemy player. Ritual fails when no such item is there. Windows only (for now).
+Like `randterrloc`, but sets loc to a random square on active plane where this magic item is, lying on the ground or carried by a commander of an enemy player. Ritual fails when no such item is there.
 
 - **item:** `tag "<name>"` for any item with that [`tag`](monster-traits.md#tag), a magic item command like [`indestructible`](magic-items.md#indestructible) or `extralife` for any item that has it, or `"<item name>"` for that one item.
 
@@ -197,6 +238,108 @@ When the commander knows only one of the menu's rituals, the ritual screen lists
     ritualmenu "Elven Treasures"
     ```
 
+### tripleentityrejoin <span class="new-badge">New</span> { #tripleentityrejoin .command data-toc-label="tripleentityrejoin" data-added="3.13" data-where="ritual" }
+
+**Declared in:** [Ritual](where-commands-work.md#ritual) only
+{: .declared-in }
+
+Summons the caster's other two [`tripleentity`](monster-traits.md#tripleentity) parts onto the caster's square under the caster's control (followers remain behind). Only Triple Entity parts can learn or cast it.
+
+`unique` parts pull from any owner and plane; non-`unique` parts pull only units the caster's player owns (up to 25 per cast). If none qualify, the cast is still spent and displays `"No one answered the summoning"`.
+
+=== ".c5m"
+
+    ```c5m
+    newritual "Reunite the Trinity"
+    free
+    #!@tripleentityrejoin
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    newritual "Reunite the Trinity"
+    free
+    tripleentityrejoin
+    ```
+
+## Custom enchantments { #enchantments }
+
+Create named square enchantments (like guilds) and set their monthly income, summons, recruits, and defenses. Enchantment names (1 to 63 characters) are shared across all mods. Put monthly effect lines on the ritual that creates the enchantment; a player can't cast that ritual twice on the same square. If you copy an enchantment ritual with `copyritual`, clear the copied enchantment with `squareench 0`, `guildsquareench 0`, or `incsquareench 0` before setting a new name.
+
+### squareench, guildsquareench, incsquareench, remsquareench, enchherereq, noenchherereq, purgeguilds, enchhide <span class="new-badge">New</span> { #enchantment-setup .command data-toc-label="Enchantment setup" data-added="3.13" data-where="ritual" data-toc-rows="squareench guildsquareench incsquareench remsquareench enchherereq noenchherereq purgeguilds enchhide" }
+
+**Declared in:** [Ritual](where-commands-work.md#ritual) only
+{: .declared-in }
+
+Place, require, or remove named enchantments. The first six also accept a vanilla enchantment number; `squareench 0`, `guildsquareench 0`, `incsquareench 0`, and `enchherereq 0` clear those lines.
+
+| Command | On square or cast |
+| --- | --- |
+| <span id="squareench"></span>`squareench "<name>"` | Places the enchantment on the square; ends if the square changes hands. |
+| <span id="guildsquareench"></span>`guildsquareench "<name>"` | Places the enchantment on the square; persists when the square changes hands. |
+| <span id="incsquareench"></span>`incsquareench "<name>"` | Places the enchantment if absent; extra levels only affect vanilla traps, not a named enchantment's monthly effects. |
+| <span id="remsquareench"></span>`remsquareench "<name>"` | Removes the player's enchantment from the square. |
+| <span id="enchherereq"></span>`enchherereq "<name>"` | Requires the player to have this enchantment on the square (last line wins). |
+| <span id="noenchherereq"></span>`noenchherereq "<name>"` | Requires the player not to have this enchantment on the square (lines stack). |
+| <span id="purgeguilds"></span>`purgeguilds [0]` | Removes every vanilla guild from the square. |
+| <span id="enchhide"></span>`enchhide [0]` | Hides the enchantment's name from other players. |
+
+### Monthly enchantment effects <span class="new-badge">New</span> { #enchantment-effects .command data-toc-label="Monthly enchantment effects" data-added="3.13" data-where="ritual" data-toc-rows="enchgold enchiron enchtrade enchenemygold enchenemyiron enchenemytrade enchlibrary enchsummon enchenemysummon enchitem enchgoldbonus enchironbonus enchtradebonus enchminebonus enchseabonus enchpirate enchadventurer enchbrigand enchmerc enchfort" }
+
+**Declared in:** [Ritual](where-commands-work.md#ritual) only
+{: .declared-in }
+
+Declare on the ritual that creates the enchantment. Later lines override earlier ones across mods; `0` disables the effect. `enchenemy*` lines require [`guildsquareench`](#guildsquareench).
+
+| Command | Range | Monthly effect |
+| --- | --- | --- |
+| <span id="enchgold"></span>`enchgold`, <span id="enchiron"></span>`enchiron`, <span id="enchtrade"></span>`enchtrade` | -1000 to 1000 | Resource income while the owner's team holds the square. |
+| <span id="enchenemygold"></span>`enchenemygold`, <span id="enchenemyiron"></span>`enchenemyiron`, <span id="enchenemytrade"></span>`enchenemytrade` | -1000 to 1000 | Resource income while another team holds the square. |
+| <span id="enchlibrary"></span>`enchlibrary` | 0 to 10 | Library levels on the square. |
+| <span id="enchsummon"></span>`enchsummon` | 0 to 100 | Percent chance to summon one of the ritual's `addstring` lines while the owner's team holds the square. |
+| <span id="enchenemysummon"></span>`enchenemysummon` | 0 to 100 | Same, while another team holds the square. |
+| <span id="enchitem"></span>`enchitem` | 0 to 100 | Percent bonus chance for a magic item for sale. |
+| <span id="enchgoldbonus"></span>`enchgoldbonus`, <span id="enchironbonus"></span>`enchironbonus`, <span id="enchtradebonus"></span>`enchtradebonus` | 0 to 100 | Percent bonus to all owner income of that resource (total caps at 100%). |
+| <span id="enchminebonus"></span>`enchminebonus`, <span id="enchseabonus"></span>`enchseabonus` | -100 to 100 | Percent income modifier on mine squares or sea squares. |
+| <span id="enchpirate"></span>`enchpirate` | 0 to 2 | Pirate Port only: spawns pirates (`2` for a larger crew). |
+| <span id="enchadventurer"></span>`enchadventurer` | 0 or 1 | 50% monthly chance to spawn an adventurer (none while 8 are present). |
+| <span id="enchbrigand"></span>`enchbrigand` | 0 to 4 | Spawns brigands (25% per point each month). |
+| <span id="enchmerc"></span>`enchmerc` | 0 to 4 | Spawns mercenaries (25% per point each month). |
+| <span id="enchfort"></span>`enchfort` | 0 or 1 | Adds walls and a gate on a village or oasis without them; elsewhere upgrades a wooden gate to iron (does nothing with no gate). |
+
+=== ".c5m"
+
+    ```c5m
+    newritual "Raise Harvest Shrine"
+    level 1
+    squareench "Harvest Shrine"
+    #!@enchgold 50
+    #!@enchsummon 100
+    addstring "2*Wolf"
+
+    newritual "Bless the Harvest"
+    level 1
+    enchherereq "Harvest Shrine"
+    gainbless 100
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    newritual "Raise Harvest Shrine"
+    level 1
+    squareench "Harvest Shrine"
+    enchgold 50
+    enchsummon 100
+    addstring "2*Wolf"
+
+    newritual "Bless the Harvest"
+    level 1
+    enchherereq "Harvest Shrine"
+    gainbless 100
+    ```
+
 ### Item groups { #item-groups }
 
 ??? info "Names and numbers of the five item groups"
@@ -221,15 +364,17 @@ Commands from other pages that work after `newritual` or `selectritual`.
 | [`noplanereq`](planes.md#planereq), [`setplane`](planes.md#planereq), [`planeloc`](planes.md#planereq), [`planeswap`](planes.md#planereq), [`aionlyplane`](planes.md#planereq) | Planes | Takes the plane's name where vanilla takes its number. |
 | [`setplayer`](factions.md#names), [`failplayer`](factions.md#names), [`promplayer`](factions.md#names) | Factions | Takes the faction's name where vanilla takes the player number. |
 | [`gainbless`](blessing-pools.md#gainbless) | Blessing Pools | Gives a random bless effect from the named pool instead of "Blessed", at the given percent chance (0 to 100). |
+| [`spellweapon`](spell-paths.md#spellweapon) | Spell Paths | Permanently teaches the target unit (or caster) the path, running in order among the ritual's effects. |
 | [`newspell1`](spell-paths.md#spellweapon), [`newspell2`](spell-paths.md#spellweapon), [`newspell3`](spell-paths.md#spellweapon) | Spell Paths | Takes the path's name where vanilla takes its number. |
-| [`raisecorpses`](corpses.md#raisecorpses) | Corpses | Like raisedead, but turns the corpses on the caster's square into this monster. A number after the name sets the max. |
+| [`raisecorpses`](corpses.md#raisecorpses) | Corpses | Like raisedead, turning matching corpses into the monster named by the following raiseinto. Optional number after type sets the cap. |
+| [`raiseinto`](corpses.md#raiseinto) | Corpses | Required immediately after raisecorpses or farraisecorpses: sets the raised monster (prefix c* for commanders). |
 | [`raisedead`](corpses.md#raisedead), [`raiseanimals`](corpses.md#raisedead) | Corpses | With a type, Raise Dead will only use corpses of this type; same for raiseanimals. A number after the type sets the max. |
 | [`farraisedead`](corpses.md#farraisedead) | Corpses | Like raisedead, but at the ritual's target location, as farsummon is to summoning. A number after the type sets the max. |
 | [`farraiseanimals`](corpses.md#farraiseanimals) | Corpses | Like raiseanimals, but at the ritual's target location, as farraisedead. A number after the type sets the max. |
-| [`farraisecorpses`](corpses.md#farraisecorpses) | Corpses | Like raisecorpses, but at the ritual's target location, as farraisedead. A number after the name sets the max. |
+| [`farraisecorpses`](corpses.md#farraisecorpses) | Corpses | Like raisecorpses, at the ritual's target square. Optional number after type sets the cap; requires raiseinto on the next line. |
 | [`maxraise`](corpses.md#maxraise) | Corpses | Ritual cannot create more than this number of units in one cast, from all its raisedead, raiseanimals and raisecorpses commands together, far forms included. |
 | [`needcorpses`](corpses.md#needcorpses) | Corpses | Ritual cannot be cast unless the caster's square has a corpse its raisedead, raiseanimals or raisecorpses commands can use. |
-| [`excludecorpses`](corpses.md#excludecorpses) | Corpses | raisedead, raiseanimals, raisecorpses and their far forms in this ritual will not use corpses of this type, except a raisecorpses naming it. |
+| [`excludecorpses`](corpses.md#excludecorpses) | Corpses | Stops raise commands in this ritual from using this custom type or group, unless raisecorpses or farraisecorpses names it. |
 | [`putcorpses`](corpses.md#putcorpses) | Corpses | Creates corpses of the given type on the ritual's target square. |
 | [`afftarg "<name>"`](afflictions.md#by-string) | Afflictions | Gives the affliction to the target unit. |
 | [`cureoneaff "<name>" <chance>`](afflictions.md#by-string) | Afflictions | Has this chance of curing it on the target unit, 0 to 100. |
@@ -265,6 +410,7 @@ Commands from other pages that work after `newritual` or `selectritual`.
     descr "The house of Elrond gives a scholar a book of the old lore."
     level 2
     #!@randartifact books
+    #!@itemgrouponly
     #!@ritualmenu "Elven Treasures"
 
     newritpow
@@ -307,6 +453,7 @@ Commands from other pages that work after `newritual` or `selectritual`.
     descr "The house of Elrond gives a scholar a book of the old lore."
     level 2
     randartifact books
+    itemgrouponly
     ritualmenu "Elven Treasures"
 
     newritpow

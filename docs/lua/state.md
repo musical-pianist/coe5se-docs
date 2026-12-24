@@ -43,7 +43,7 @@ In LAN games, a content script's string-key iteration seed is shared across mach
 For data that lives outside a single match (such as campaign presets or user preferences), use CoE5SE's isolated INI storage:
 
 - **`coe5.readIni(name)`:** Returns `t[section][key] = value`. Values are always strings (use `tonumber` for numbers), and keys before the first section live in `t[""]`.
-- **`coe5.writeIni(name, t)`:** Writes sections and keys in sorted order, replacing the file.
+- **`coe5.writeIni(name, data)`:** Writes sections and keys in sorted order, replacing the file.
 - **`coe5.listIni()`:** Returns sorted file names without `.ini`.
 - **`coe5.deleteIni(name)`:** Deletes `<name>.ini`.
 - **`coe5.dataFolder(name)`:** Selects a subfolder inside your mod's data area.

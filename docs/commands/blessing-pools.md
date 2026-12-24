@@ -5,27 +5,33 @@ status: new
 
 # Blessing Pools
 
-Vanilla locks blessings to two fixed pools: Blessed and Dark Blessing. CoE5SE lets you edit both or build custom pools from over 100 [bless effects](#bless-effects), including most monster traits.
+Vanilla limits blessings to Blessed, Dark Blessing, and Magic Tattoo. With CoE5SE, blessing pools become an upgrade system for any group of units you choose, pulling from over 100 [bless effects](#bless-effects) (stats, resistances, movement, and monster traits) with a custom name, icon, and description. Upgrade Space Marine chapters with chapter traits, unlock technology upgrades for tanks, or build separate blessings for different orders within a class.
 
-Use `gainbless` in a ritual to grant a player a random effect from a pool. For now, a player shares one blessing list across all pools. Every `holy`, `darkbless`, and `magictattoo` unit gets every effect the player has gained, no matter which pool it came from. See [Limits](limits.md#blessing-pools) for the caps on pools, names, and entries.
+- **Edit vanilla pools:** Change `"Blessed"`, `"Dark Blessing"`, or `"Magic Tattoo"`.
+- **Create custom blessing pools:** Define a pool with [`newblesspool`](#newblesspool) and grant upgrades from it with [`gainbless`](#gainbless).
+
+Both vanilla and custom pools can then be edited at two levels:
+
+- **Globally:** Change a pool for every class with [`selectglobalblesspool`](#selectglobalblesspool).
+- **Per class:** Override a pool inside a class block with [`selectblesspool`](#selectblesspool) for different effects, name, icon, or description while other classes keep the global version.
+
+See [Limits](limits.md#blessing-pools) for caps, or jump to [An Example Blessing Walkthrough](#walkthrough) for a full worked case study.
 
 !!! info "More in the CoE5 manual"
-    Vanilla `gainbless` and `gaindarkbless` are in Illwinter's official modding manual under ["Ritual Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=33), and `holy` and `darkbless` under ["Monster Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=14).
+    Vanilla `gainbless` and `gaindarkbless` are under ["Ritual Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=33); `holy` and `darkbless` are under ["Monster Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=14).
 
 ## Defining and editing pools
+
+Pool blocks (`newblesspool`, `selectglobalblesspool`, `selectblesspool`) take pool commands on the lines below. `end` closes a block explicitly (optional, though useful to keep later lines out of it).
 
 ### newblesspool "&lt;name&gt;" <span class="new-badge">New</span> { #newblesspool .command data-toc-label="newblesspool" data-added="3.11" data-where="anywhere" }
 
 **Declared in:** [Anywhere](where-commands-work.md#anywhere)
 {: .declared-in }
 
-Creates a custom blessing pool. Follow it with `addbless` entries and close the block with `end`.
+Creates a custom blessing pool.
 
-- **name:** Place in double quotes (case-insensitive). Two mods using the same name share one pool and combine their entries.
-
-<!-- vale CoE5SE.Reports = NO -->
-Use `selectblesspool` to edit vanilla `"Blessed"` or `"Dark Blessing"`.
-<!-- vale CoE5SE.Reports = YES -->
+- **name:** Pool name in double quotes (case-insensitive). Reusing a name replaces the earlier pool entirely across mods; use [`selectglobalblesspool`](#selectglobalblesspool) to edit or extend an existing pool.
 
 === ".c5m"
 
@@ -45,30 +51,25 @@ Use `selectblesspool` to edit vanilla `"Blessed"` or `"Dark Blessing"`.
     end
     ```
 
-| Example line | Effect | Chance | Amount | Cap |
-| --- | --- | --- | --- | --- |
-| `addbless leadership 30 1 3` | `leadership` | `30` | `1` | `3` |
-| `addbless foreststealth 20` | `foreststealth` | `20` | | |
-
-### selectblesspool "&lt;name&gt;" <span class="new-badge">New</span> { #selectblesspool .command data-toc-label="selectblesspool" data-added="3.11" data-where="anywhere" }
+### selectglobalblesspool "&lt;name&gt;" <span class="new-badge">New</span> { #selectglobalblesspool .command data-toc-label="selectglobalblesspool" data-added="3.13" data-where="anywhere" }
 
 **Declared in:** [Anywhere](where-commands-work.md#anywhere)
 {: .declared-in }
 
-Selects an existing pool to edit. Follow it with `addbless`, `removebless`, or `clearblesspool` commands and close the block with `end`.
+Edits an existing pool globally for every class. Closes any open class block.
 
-- **name:** Pool name in double quotes (case-insensitive): `"Blessed"`, `"Dark Blessing"`, or a custom pool already declared earlier in your mod or in a mod loaded before it.
+- **name:** `"Blessed"`, `"Dark Blessing"`, `"Magic Tattoo"` (display fields only; effects cannot be edited), or a declared custom pool, in double quotes (case-insensitive).
 
-Both vanilla pools start with [their default entries](#vanilla-pools). Changes to `"Blessed"` affect vanilla `gainbless`, Bolster Devotion, and starting Celestial blessings at world generation. Changes to `"Dark Blessing"` affect vanilla `gaindarkbless`.
+`"Blessed"` and `"Dark Blessing"` start from [their vanilla entries](#vanilla-pools): edits to `"Blessed"` affect `gainbless`, Bolster Devotion, and starting Celestial blessings, and edits to `"Dark Blessing"` affect `gaindarkbless`.
 
 <!-- vale CoE5SE.Reports = NO -->
-If the pool has not been declared yet, the whole block is ignored (logged in `coe5mod.log`).
+Undeclared pool names are ignored (shown in the Mod Error box and `coe5mod.log`).
 <!-- vale CoE5SE.Reports = YES -->
 
 === ".c5m"
 
     ```c5m
-    #!@selectblesspool "Blessed"
+    #!@selectglobalblesspool "Blessed"
     #!@removebless awe
     #!@addbless spiritsight 10
     #!@end
@@ -77,7 +78,50 @@ If the pool has not been declared yet, the whole block is ignored (logged in `co
 === ".c5se"
 
     ```c5se
+    selectglobalblesspool "Blessed"
+    removebless awe
+    addbless spiritsight 10
+    end
+    ```
+
+### selectblesspool "&lt;name&gt;" <span class="new-badge">New</span> { #selectblesspool .command data-toc-label="selectblesspool" data-added="3.11" data-where="class" }
+
+**Declared in:** [Class](where-commands-work.md#class) only
+{: .declared-in }
+
+Overrides an existing pool for the active class alone (after `newclass` or `selectclass`).
+
+- **name:** Same pool names as [`selectglobalblesspool`](#selectglobalblesspool).
+
+Class edits layer on top of the finalized global pool (after all `selectglobalblesspool` blocks across mods). Units use their current owner's class version, and unset display fields fall back individually to the global pool or vanilla; classless players and independent factions use the global pool.
+
+`selectblesspool` leaves the class block open so one class can declare multiple pool overrides; `end` closes only the pool block. Keep `selectclass` or `newclass` in the same file, as any other block opener or `include` closes the class.
+
+<!-- vale CoE5SE.Reports = NO -->
+Outside a class block, or for an undeclared pool, the block is skipped (shown in the Mod Error box and `coe5mod.log`).
+<!-- vale CoE5SE.Reports = YES -->
+
+=== ".c5m"
+
+    ```c5m
+    #!@selectclass "Demonologist"
+    #!@selectblesspool "Blessed"
+    #!@blessname "Void Touched"
+    #!@icon 166
+    #!@descr "Touched by the Void."
+    #!@removebless awe
+    #!@addbless spiritsight 10
+    #!@end
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    selectclass "Demonologist"
     selectblesspool "Blessed"
+    blessname "Void Touched"
+    icon 166
+    descr "Touched by the Void."
     removebless awe
     addbless spiritsight 10
     end
@@ -88,14 +132,14 @@ If the pool has not been declared yet, the whole block is ignored (logged in `co
 **Declared in:** [Blessing pool](where-commands-work.md#blessing-pool) only
 {: .declared-in }
 
-Adds an effect to the pool.
+Adds an effect to the open pool.
 
-- **effect:** An entry from the [bless effects table](#bless-effects), copied verbatim (either its command name or its quoted label).
-- **chance:** Relative weight from `1` to `1000`. Higher numbers make this effect more likely compared to the other entries in the same pool.
-- **amount:** How much to add each time the player gains this effect (`1` or more). Required alongside `cap` for numeric effects. Leave both out for on/off traits (marked **No** in the [bless effects table](#bless-effects)).
+- **effect:** Exact name or quoted label from the [bless effects table](#bless-effects).
+- **chance:** Relative weight (`1` to `1000`) against other entries in the same pool.
+- **amount:** Amount added per gain (`1` or more).
 - **cap:** Maximum total this entry can raise the effect to (`1` or more). Another entry for the same effect with a higher cap can still raise it further.
 
-Effects already at cap are skipped (up to 1,000 retries), and a single gain stops at the cap rather than going past it. Caps count the player's total for that effect across all pools and vanilla blessings.
+Include `<amount>` and `<cap>` for additive effects (marked **Yes** in the [bless effects table](#bless-effects)); omit both for binary traits (marked **No**). Capped entries are skipped (up to 1,000 retries), and gains clamp at the cap. Binary traits count as capped once gained. Caps track only blessing gains, never base monster or item stats.
 
 === ".c5m"
 
@@ -120,11 +164,6 @@ Effects already at cap are skipped (up to 1,000 retries), and a single gain stop
     ```c5se
     addbless flying 20
     ```
-
-| Example line | Effect | Chance | Amount | Cap |
-| --- | --- | --- | --- | --- |
-| `addbless fireres 20 25 50` | `fireres` | `20` | `25` | `50` |
-| `addbless flying 20` | `flying` | `20` | | |
 
 ### removebless &lt;effect&gt; <span class="new-badge">New</span> { #removebless .command data-toc-label="removebless" data-added="3.11" data-where="blesspool" }
 
@@ -152,7 +191,7 @@ Removes every entry for an effect from the pool, including duplicates like the t
 **Declared in:** [Blessing pool](where-commands-work.md#blessing-pool) only
 {: .declared-in }
 
-Removes all entries from the pool.
+Removes all entries from the open pool, including vanilla entries and earlier mods' entries. The pool's name, icon, and description stay.
 
 === ".c5m"
 
@@ -166,6 +205,186 @@ Removes all entries from the pool.
     clearblesspool
     ```
 
+### copyblesspool "&lt;pool&gt;" <span class="new-badge">New</span> { #copyblesspool .command data-toc-label="copyblesspool" data-added="3.13" data-where="blesspool" }
+
+**Declared in:** [Blessing pool](where-commands-work.md#blessing-pool) only
+{: .declared-in }
+
+Replaces the open pool's entries with another pool's (including vanilla `"Blessed"` or `"Dark Blessing"`), without copying name, icon, or description. Place before any `addbless` or `removebless` lines you want to keep. Inside `selectblesspool`, copies the source's finalized global entries rather than another class's overrides.
+
+- **pool:** Declared custom pool, `"Blessed"`, or `"Dark Blessing"`, in double quotes (case-insensitive).
+
+<!-- vale CoE5SE.Reports = NO -->
+Naming an undeclared pool, the open pool itself, or using `copyblesspool` inside `"Magic Tattoo"` is ignored (shown in the Mod Error box and `coe5mod.log`).
+<!-- vale CoE5SE.Reports = YES -->
+
+=== ".c5m"
+
+    ```c5m
+    #!@copyblesspool "Blessed"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    copyblesspool "Blessed"
+    ```
+
+## Assigning monsters and items to a pool
+
+### holy "&lt;blessingpoolname&gt;" [0] <span class="new-badge">New</span> { #holy .command data-toc-label="holy" data-added="3.13" data-where="monster item" }
+
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
+
+Assigns a custom blessing pool to the active monster or magic item (after `newmonster`, `selectmonster`, `newitem`, or `selectitem`). `copystats` and `clearspec` affect these pools.
+
+<div class="places" markdown>
+
+**Monster**
+
+Grants this pool's blessings to the monster.
+
+**Magic item**
+
+Grants this pool's blessings to the holder while equipped.
+
+</div>
+
+- **blessingpoolname:** Declared custom pool or `"Blessed"`, in double quotes (case-insensitive).
+- **0:** Optional. Removes this pool from the monster or magic item.
+
+By default, a custom pool joins the shared blessing list received by every `holy`, `darkbless`, and `magictattoo` unit, sharing caps with vanilla blessings. Once any monster or item declares `holy "<blessingpoolname>"`, that pool isolates itself: only marked units and item holders receive it, its caps track only its own grants, it follows the owner's `selectblesspool` overrides, and it displays a dedicated icon and window on unit stats screens and item cards.
+
+- **Isolated pools only:** Units with only `holy "<blessingpoolname>"` receive no vanilla Blessed effects and are ignored by sacred-gathering commanders (the battle Blessing spell can still grant shared blessings for that fight).
+- **Multiple pools:** Stacking multiple `holy "<blessingpoolname>"` lines (and plain `holy`) displays each icon and combines effects. Numeric effects are additive across assigned pools (including plain `holy`), capped at the highest cap among the pools granting that effect. Receiving the same pool from both monster and held item applies it once.
+- **`holy "Blessed"`** is equivalent to plain `holy`.
+
+<!-- vale CoE5SE.Reports = NO -->
+`"Dark Blessing"` and `"Magic Tattoo"` are not accepted here (use vanilla `darkbless` or [`magictattoo`](monster-traits.md#magictattoo) instead). Undeclared pool names are ignored (shown in the Mod Error box and `coe5mod.log`).
+<!-- vale CoE5SE.Reports = YES -->
+
+=== ".c5m"
+
+    Assign a group of units to one custom pool (Royal Guard inherits it via copystats):
+
+    ```c5m
+    selectmonster "Spearman"
+    holy "Gifts of the Valar"
+
+    selectmonster "Archer"
+    holy "Gifts of the Valar"
+
+    newmonster "Royal Guard"
+    copystats "Spearman"
+
+    ```
+
+    Give a second unit group a separate pool, or combine pools on one unit:
+
+    ```c5m
+    selectmonster "Knight"
+    holy "Order of the Sun"
+
+    selectmonster "Baron"
+    holy
+    holy "Order of the Sun"
+
+    ```
+
+    Remove a pool:
+
+    ```c5m
+    selectmonster "Spearman"
+    holy "Gifts of the Valar" 0
+    ```
+
+=== ".c5se"
+
+    Assign a group of units to one custom pool (Royal Guard inherits it via copystats):
+
+    ```c5se
+    selectmonster "Spearman"
+    holy "Gifts of the Valar"
+
+    selectmonster "Archer"
+    holy "Gifts of the Valar"
+
+    newmonster "Royal Guard"
+    copystats "Spearman"
+
+    ```
+
+    Give a second unit group a separate pool, or combine pools on one unit:
+
+    ```c5se
+    selectmonster "Knight"
+    holy "Order of the Sun"
+
+    selectmonster "Baron"
+    holy
+    holy "Order of the Sun"
+
+    ```
+
+    Remove a pool:
+
+    ```c5se
+    selectmonster "Spearman"
+    holy "Gifts of the Valar" 0
+    ```
+
+!!! tip "For players without CoE5SE"
+    In a `.c5m`, vanilla CoE5 reads `holy "<blessingpoolname>"` as plain `holy`.
+
+## Pool name, icon, and description
+
+Set a pool's display name, icon, and description for unit stats screens and the Bless Effects window; later lines and later-loaded mods win.
+
+Set the icon inside a pool block with [`icon`](afflictions.md#icon) `<nbr>` (`0` to `667` from `res.trs`) or `icon "./<file>"` (32 x 32 `.tga` or `.png`). Without `icon`, custom pools use the vanilla Blessed icon. Outside a pool or affliction block, a plain `.c5m` `icon` line remains vanilla's 256 x 64 mod banner command. <!-- vale CoE5SE.Reports = NO -->Invalid numbers or missing files are ignored (shown in the Mod Error box and `coe5mod.log`), leaving any previous icon in place.<!-- vale CoE5SE.Reports = YES -->
+
+### blessname "&lt;name&gt;" <span class="new-badge">New</span> { #blessname .command data-toc-label="blessname" data-added="3.13" data-where="blesspool" }
+
+**Declared in:** [Blessing pool](where-commands-work.md#blessing-pool) only
+{: .declared-in }
+
+Sets the player-facing display name (unit stats label, window title, and gain messages for vanilla or isolated pools; section header in Bless Effects for shared pools). Commands still reference the declared pool name.
+
+- **name:** Display name in double quotes (defaults to the declared name).
+
+=== ".c5m"
+
+    ```c5m
+    #!@blessname "Valar's Favor"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    blessname "Valar's Favor"
+    ```
+
+### descr "&lt;text&gt;" <span class="new-badge">New</span> { #descr .command data-toc-label="descr" data-added="3.13" data-where="blesspool monster item ritual" }
+
+**Declared in:** [Blessing pool](where-commands-work.md#blessing-pool), [Monster](where-commands-work.md#monster) (vanilla command), [Magic item](where-commands-work.md#magic-item) (vanilla command), [Ritual](where-commands-work.md#ritual) (vanilla command)
+{: .declared-in }
+
+Sets the one-line description shown in the pool's window (or under its header in Bless Effects for shared pools). Custom pools omit it by default; vanilla pools keep their vanilla text. Long lines widen the window.
+
+- **text:** Description in double quotes.
+
+=== ".c5m"
+
+    ```c5m
+    #!@descr "The Valar watch over these warriors."
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    descr "The Valar watch over these warriors."
+    ```
+
 ## Granting blessings
 
 ### gainbless "&lt;pool&gt;" &lt;percent&gt; <span class="new-badge">New</span> { #gainbless .command data-toc-label="gainbless" data-added="3.11" data-where="ritual" }
@@ -173,19 +392,19 @@ Removes all entries from the pool.
 **Declared in:** [Ritual](where-commands-work.md#ritual) only
 {: .declared-in }
 
-Like vanilla `gainbless`, but gives a random effect from the named pool instead of `"Blessed"`.
+Like vanilla `gainbless`, but grants a random effect from the named pool instead of `"Blessed"`.
 
 <!-- vale CoE5SE.Reports = NO -->
-- **pool:** Pool name in double quotes (case-insensitive): `"Blessed"`, `"Dark Blessing"`, or a custom pool. If no such pool exists, nothing is granted (logged in `coe5mod.log`).
+- **pool:** `"Blessed"`, `"Dark Blessing"`, or a custom pool, in double quotes (case-insensitive). Undeclared pools are ignored (shown in the Mod Error box and `coe5mod.log`).
 <!-- vale CoE5SE.Reports = YES -->
 - **percent:** Percent chance (`0` to `100`) of gaining an effect.
 
-In Lua, use `coe5.giveRandomBlessing` to grant a random effect from a pool (see [`coe5_calls.lua`](https://github.com/musical-pianist/coe5se/blob/main/coe5_calls.lua)).
+In Lua, call `coe5.giveRandomBlessing` (see [`coe5_calls.lua`](https://github.com/musical-pianist/coe5se/blob/main/coe5_calls.lua)).
 
 === ".c5m"
 
     ```c5m
-    gainbless "Gifts of the Valar" 100
+    #!@gainbless "Gifts of the Valar" 100
     ```
 
 === ".c5se"
@@ -198,11 +417,14 @@ In Lua, use `coe5.giveRandomBlessing` to grant a random effect from a pool (see 
 
 ### Bless effects { #bless-effects }
 
-Use the name in the first column with `addbless` and `removebless`. A name in double quotes is the game's label for an effect with no mod command. `shield`, `largeshield`, `magicshield`, `ethereal`, `teleport`, and `holy` cannot be used as bless effects.
+Use the first column verbatim with `addbless` and `removebless` (quoted names are the game's labels for effects with no mod command). `shield`, `largeshield`, `magicshield`, `ethereal`, `teleport`, and `holy` cannot be used as bless effects. `"Wall Cover"` and `"Wall Range Bonus"` count only while standing on a battlefield wall piece.
+
+- **Additive (Yes):** Numeric effects (`hp`, `str`, `morale`, etc.) stack with each gain up to the cap, on top of base monster and item stats. Any `hp` blessing also adds a one-time +5% of base Hit Points (rounded up), regardless of how many gains or pools grant `hp` (matching vanilla: 10 base hp becomes 12 at `hp` 1, and 13 at 2).
+- **Binary (No):** Traits (`berserker`, `flying`, `stealth`, etc.) are on/off: units already carrying the trait from their monster or an item gain nothing extra, though a pool can still roll `berserker`. Exception: `"Double damage"` and `"Double damage vs ..."` double once across all blessing sources, and multiply with external doubling (`holykill`, `undkill`, `stonekill`) for 4x damage.
 
 ??? info "Names <span class="new-badge">New</span>"
 
-    | Effect | Bless Effects window | Amount and cap |
+    | Effect | Bless Effects window | Additive (amount and cap) |
     | --- | --- | --- |
     | `morale` | Morale | Yes |
     | `str` | Strength | Yes |
@@ -312,34 +534,39 @@ Use the name in the first column with `addbless` and `removebless`. A name in do
 
 ### Vanilla pools { #vanilla-pools }
 
-The starting entries and weights in `"Blessed"` and `"Dark Blessing"`.
+Default entries and weights in `"Blessed"` and `"Dark Blessing"`.
 
-??? info "Effects and chances <span class="new-badge">New</span>"
+??? info "Vanilla Blessed pool <span class="new-badge">New</span>"
 
-    | Pool | Effect | Chance | Amount | Cap |
+    | Effect | Chance weight | Odds | Amount | Cap |
     | --- | --- | --- | --- | --- |
-    | `"Blessed"` | `morale` | 126 (18%) | 1 | 3 |
-    | `"Blessed"` | `hp` | 252 (36%) | 1 | 50 |
-    | `"Blessed"` | `mr` | 126 (18%) | 1 | 3 |
-    | `"Blessed"` | `str` | 126 (18%) | 1 | 1 |
-    | `"Blessed"` | `str` | 10 (1.43%) | 1 | 2 |
-    | `"Blessed"` | `protection` | 10 (1.43%) | 1 | 2 |
-    | `"Blessed"` | `awe` | 10 (1.43%) | 1 | 3 |
-    | `"Blessed"` | `fireaura` | 10 (1.43%) | 2 | 3 |
-    | `"Blessed"` | `pierceres` | 10 (1.43%) | | |
-    | `"Blessed"` | `"Divine Protection"` | 10 (1.43%) | 3 | 6 |
-    | `"Blessed"` | `holyvengeance` | 10 (1.43%) | 1 | 3 |
-    | `"Dark Blessing"` | `str` | 1 (7.69%) | 1 | 4 |
-    | `"Dark Blessing"` | `protection` | 1 (7.69%) | 1 | 3 |
-    | `"Dark Blessing"` | `fear` | 1 (7.69%) | 1 | 1 |
-    | `"Dark Blessing"` | `fireaura` | 1 (7.69%) | 2 | 6 |
-    | `"Dark Blessing"` | `fireres` | 1 (7.69%) | 50 | 100 |
-    | `"Dark Blessing"` | `coldres` | 1 (7.69%) | 50 | 100 |
-    | `"Dark Blessing"` | `shockres` | 1 (7.69%) | 50 | 50 |
-    | `"Dark Blessing"` | `poisonres` | 1 (7.69%) | 50 | 50 |
-    | `"Dark Blessing"` | `varregen` | 1 (7.69%) | 5 | 10 |
-    | `"Dark Blessing"` | `acutesenses` | 1 (7.69%) | | |
-    | `"Dark Blessing"` | `hp` | 3 (23.1%) | 2 | 80 |
+    | `morale` | 126 | 18% | 1 | 3 |
+    | `hp` | 252 | 36% | 1 | 50 |
+    | `mr` | 126 | 18% | 1 | 3 |
+    | `str` | 126 | 18% | 1 | 1 |
+    | `str` | 10 | 1.43% | 1 | 2 |
+    | `protection` | 10 | 1.43% | 1 | 2 |
+    | `awe` | 10 | 1.43% | 1 | 3 |
+    | `fireaura` | 10 | 1.43% | 2 | 3 |
+    | `pierceres` | 10 | 1.43% | | |
+    | `"Divine Protection"` | 10 | 1.43% | 3 | 6 |
+    | `holyvengeance` | 10 | 1.43% | 1 | 3 |
+
+??? info "Vanilla Dark Blessing pool <span class="new-badge">New</span>"
+
+    | Effect | Chance weight | Odds | Amount | Cap |
+    | --- | --- | --- | --- | --- |
+    | `str` | 1 | 7.69% | 1 | 4 |
+    | `protection` | 1 | 7.69% | 1 | 3 |
+    | `fear` | 1 | 7.69% | 1 | 1 |
+    | `fireaura` | 1 | 7.69% | 2 | 6 |
+    | `fireres` | 1 | 7.69% | 50 | 100 |
+    | `coldres` | 1 | 7.69% | 50 | 100 |
+    | `shockres` | 1 | 7.69% | 50 | 50 |
+    | `poisonres` | 1 | 7.69% | 50 | 50 |
+    | `varregen` | 1 | 7.69% | 5 | 10 |
+    | `acutesenses` | 1 | 7.69% | | |
+    | `hp` | 3 | 23.1% | 2 | 80 |
 
 ## Example blessing pools { #example }
 
@@ -353,12 +580,12 @@ The starting entries and weights in `"Blessed"` and `"Dark Blessing"`.
     #!@addbless fireres 20 25 50
     #!@end
 
-    #!@selectblesspool "Blessed"
+    #!@selectglobalblesspool "Blessed"
     #!@removebless awe
     #!@addbless spiritsight 10
     #!@end
 
-    #!@selectblesspool "Dark Blessing"
+    #!@selectglobalblesspool "Dark Blessing"
     #!@clearblesspool
     #!@addbless str 2 1 4
     #!@addbless fear 2 1 3
@@ -370,7 +597,7 @@ The starting entries and weights in `"Blessed"` and `"Dark Blessing"`.
     descr "The Elves sing to Elbereth, and the Valar send a gift to every blessed unit."
     level 2
     maxcast 7
-    gainbless "Gifts of the Valar" 100
+    #!@gainbless "Gifts of the Valar" 100
     ```
 
 === ".c5se"
@@ -383,12 +610,12 @@ The starting entries and weights in `"Blessed"` and `"Dark Blessing"`.
     addbless fireres 20 25 50
     end
 
-    selectblesspool "Blessed"
+    selectglobalblesspool "Blessed"
     removebless awe
     addbless spiritsight 10
     end
 
-    selectblesspool "Dark Blessing"
+    selectglobalblesspool "Dark Blessing"
     clearblesspool
     addbless str 2 1 4
     addbless fear 2 1 3
@@ -402,3 +629,113 @@ The starting entries and weights in `"Blessed"` and `"Dark Blessing"`.
     maxcast 7
     gainbless "Gifts of the Valar" 100
     ```
+
+## An Example Blessing Walkthrough { #walkthrough }
+
+Here `"Mark of the Eye"` blesses a Mordor unit group, while a custom Isengard class overrides the same pool as `"White Hand"`:
+
+=== ".c5m"
+
+    ```c5m
+    #!@newblesspool "Mark of the Eye"
+    #!@icon "./EyeOfSauron.png"
+    #!@descr "The Eye of Sauron watches over these warriors."
+    #!@addbless berserker 10
+    #!@addbless str 20 1 5
+    #!@end
+
+    newmonster "Black Uruk"
+    copystats "Heavy Infantry"
+    copyspr "Goblin Hero"
+    holy "Mark of the Eye"
+
+    newmonster "Black Uruk Captain"
+    copystats "Black Uruk"
+    hp 14
+
+    newmonster "Uruk Archer"
+    copystats "Longbowman"
+    copyspr "Goblin Archer"
+    holy "Mark of the Eye"
+
+    newritual "Mark the Uruks"
+    level 1
+    cost 0 50
+    #!@gainbless "Mark of the Eye" 100
+
+    newclass
+    setclassname "Isengard"
+    #!@selectblesspool "Mark of the Eye"
+    #!@blessname "White Hand"
+    #!@icon "./WhiteHand.png"
+    #!@descr "Saruman has set his hand on these warriors."
+    #!@removebless berserker
+    #!@addbless hp 10 2 20
+    #!@end
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    newblesspool "Mark of the Eye"
+    icon "./EyeOfSauron.png"
+    descr "The Eye of Sauron watches over these warriors."
+    addbless berserker 10
+    addbless str 20 1 5
+    end
+
+    newmonster "Black Uruk"
+    copystats "Heavy Infantry"
+    copyspr "Goblin Hero"
+    holy "Mark of the Eye"
+
+    newmonster "Black Uruk Captain"
+    copystats "Black Uruk"
+    hp 14
+
+    newmonster "Uruk Archer"
+    copystats "Longbowman"
+    copyspr "Goblin Archer"
+    holy "Mark of the Eye"
+
+    newritual "Mark the Uruks"
+    level 1
+    cost 0 50
+    gainbless "Mark of the Eye" 100
+
+    newclass
+    setclassname "Isengard"
+    selectblesspool "Mark of the Eye"
+    blessname "White Hand"
+    icon "./WhiteHand.png"
+    descr "Saruman has set his hand on these warriors."
+    removebless berserker
+    addbless hp 10 2 20
+    end
+    ```
+
+When Isengard charms a Mordor Black Uruk in battle, its icon, window, and active blessings switch to **White Hand** at once (no wait for the next turn), and revert if charmed back:
+
+<div class="coe5se-shots" markdown>
+<figure markdown>
+![Black Uruk unit stats screen under Mark of the Eye: Hit Points 8/8, Berserker icon, and the Mark of the Eye icon](../assets/blessing-pools/uruk-mark-of-the-eye.png)
+<figcaption>Under Mark of the Eye</figcaption>
+</figure>
+<figure markdown>
+![The same Black Uruk after being charmed by Isengard: Hit Points 10/15, White Hand icon, and no Berserker icon](../assets/blessing-pools/uruk-white-hand.png)
+<figcaption>After Isengard charms the unit in battle (one turn later)</figcaption>
+</figure>
+</div>
+
+<div class="coe5se-shots coe5se-shots--row" markdown>
+<figure markdown>
+![Mark of the Eye blessing window: The Eye of Sauron watches over these warriors, Strength +5, Berserker](../assets/blessing-pools/window-mark-of-the-eye.png)
+<figcaption>Mark of the Eye window</figcaption>
+</figure>
+<figure markdown>
+![White Hand blessing window: Saruman has set his hand on these warriors, Strength +5, Hit Points +6](../assets/blessing-pools/window-white-hand.png)
+<figcaption>White Hand window</figcaption>
+</figure>
+</div>
+
+Max Hit Points rises from 8 to 15 (+6 from White Hand plus the one-time 5% bonus, rounded up); `hp` blessings raise maximum Hit Points only, so the shot one turn later shows `10/15` after 2 points of monthly healing.

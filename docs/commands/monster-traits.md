@@ -5,9 +5,9 @@ status: new
 
 # Monster Traits
 
-Give monsters extra traits like Small, Combat Caster, Hates, or Forest and Jungle Move, customize equipment slots, group alternate forms into one unique monster, or resize battlefield tokens up to 12 x 12 squares. You can also strip individual traits without clearing the rest.
+Give monsters extra traits like Small, Combat Caster, Hates, or Forest and Jungle Move, customize equipment slots, group alternate forms into one unique monster, split on death, build a Triple Entity, or resize battlefield tokens up to 12 x 12 squares. You can also strip individual traits without clearing the rest.
 
-Declare these after `newmonster` or `selectmonster`. Commands that also work on magic items list **Magic item** under **Declared in**. Adding `0` after a trait removes it from the monster or magic item (for example, `small 0`); the same `0` removes a flag from a weapon, terrain, or ritual. CoE5SE also supports `0` on these vanilla traits:
+Declare these after `newmonster` or `selectmonster`. Commands that also work on magic items list **Magic item** under **Declared in**. `copystats` affects every command on this page, and `clearspec` removes all of them except [`forest`](#forest) and [`jungle`](#jungle), which use `clearmove` instead (as vanilla keeps movement commands separate). Adding `0` after a trait removes it from the monster or magic item (for example, `small 0`); the same `0` removes a flag from a weapon, terrain, or ritual. CoE5SE also supports `0` on these vanilla traits:
 
 ??? note "Vanilla traits"
 
@@ -113,7 +113,7 @@ Makes the unit hate a kind. Each turn, it has a 15% chance to kill one unit on i
 
 <!-- vale CoE5SE.Reports = NO -->
 !!! warning
-    `hates` and `hated` only take the vanilla [kinds](#hated-kinds). Any other, like `hates "tanks"`, is a silent failure that does nothing (logged in `coe5mod.log`), and the mod still loads.
+    `hates` and `hated` only take the vanilla [kinds](#hated-kinds). Any other, like `hates "tanks"`, is left out (shown in the Mod Error box and `coe5mod.log`), and the mod still loads.
 <!-- vale CoE5SE.Reports = YES -->
 
 === ".c5m"
@@ -202,7 +202,7 @@ Marks the unit as hated as that kind, so friendly units on the same square with 
 **Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item), [Terrain](where-commands-work.md#terrain) (vanilla command)
 {: .declared-in }
 
-Gives the unit Forest Move, like vanilla `swamp`: an army pays 2 fewer action points to enter a forest square, to a minimum of 1. Every living unit in the army must have Forest Move (from the monster or a held item); flying, floating, and teleporting units count toward this, though an all-flying army still uses vanilla's air cost. `copystats` and `clearmove` affect this.
+Gives the unit Forest Move, like vanilla `swamp`: an army pays 2 fewer action points to enter a forest square, to a minimum of 1. Every living unit in the army must have Forest Move (from the monster or a held item); flying, floating, and teleporting units count toward this, though an all-flying army still uses vanilla's air cost. `clearspec` leaves this, as vanilla keeps movement commands separate; use `clearmove` to remove it.
 
 === ".c5m"
 
@@ -237,7 +237,7 @@ Gives the unit Forest Move, like vanilla `swamp`: an army pays 2 fewer action po
 **Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
 {: .declared-in }
 
-Gives the unit Jungle Move. Works like [`forest`](#forest), but for jungle squares.
+Gives the unit Jungle Move. Works like [`forest`](#forest), but for jungle squares (`clearspec` leaves it; use `clearmove`).
 
 === ".c5m"
 
@@ -292,6 +292,58 @@ Increases the range of the unit's weapons and battle spells that have range 2 or
     rangebonus 2
     ```
 
+### wallcover &lt;value&gt; <span class="new-badge">New</span> { #wallcover .command data-toc-label="wallcover" data-added="3.13" data-where="monster item" }
+
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
+
+Adds Wall Cover while standing on a battlefield wall piece (parapet, rampart, or ship deck), stacking with the piece's cover. Does nothing off a wall. On a magic item, the holder receives the bonus. Displays **Wall Cover** on the unit stats screen.
+
+Before armor, each incoming ranged hit deals `0` to `3 x value` less damage, and each melee hit deals `0` to `3` less regardless of the value. Armor-negating weapons ignore Wall Cover.
+
+- **value:** Cover added on walls (negative values lower the piece's cover; `0` removes it). Vanilla parapets use `1`, `2`, and `3` for light, medium, and heavy cover.
+
+=== ".c5m"
+
+    +2 cover while standing on a wall:
+
+    ```c5m
+    #!@wallcover 2
+    ```
+
+=== ".c5se"
+
+    +2 cover while standing on a wall:
+
+    ```c5se
+    wallcover 2
+    ```
+
+### wallrangebonus &lt;value&gt; <span class="new-badge">New</span> { #wallrangebonus .command data-toc-label="wallrangebonus" data-added="3.13" data-where="monster item" }
+
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
+
+Adds Wall Range Bonus while standing on a battlefield wall piece (parapet, rampart, or ship deck) during a siege, stacking with the piece's bonus for weapons with range 3 or higher. Does nothing off a wall or outside sieges. On a magic item, the holder receives the bonus. Displays **Wall Range Bonus** on the unit stats screen.
+
+- **value:** Extra range on walls in sieges (negative values shorten range; `0` removes it).
+
+=== ".c5m"
+
+    +3 range while on a wall during a siege:
+
+    ```c5m
+    #!@wallrangebonus 3
+    ```
+
+=== ".c5se"
+
+    +3 range while on a wall during a siege:
+
+    ```c5se
+    wallrangebonus 3
+    ```
+
 ### mirrorcloaking &lt;value&gt; <span class="new-badge">New</span> { #mirrorcloaking .command data-toc-label="mirrorcloaking" data-added="3.11" data-where="monster item" }
 
 **Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
@@ -323,7 +375,7 @@ Units larger than 1 square cannot be cloaked. If a mod renames or removes either
 Like `darkbless 1`, except the unit stats screen displays **Magic Tattoo** (as on Painted Amazons). The unit receives all tattoos its owner has designed, along with every other active [blessing](blessing-pools.md).
 
 <!-- vale CoE5SE.Reports = NO -->
-Monsters only. Inside a magic item block, this command does nothing (logged in `coe5mod.log`).
+Monsters only; ignored inside a magic item block (shown in the Mod Error box and `coe5mod.log`).
 <!-- vale CoE5SE.Reports = YES -->
 
 === ".c5m"
@@ -401,14 +453,81 @@ Adds bonus gem income to the unit's square, like the Onyx Oracle. It can at most
     limitgem 1
     ```
 
+### homeplane "&lt;plane&gt;" <span class="new-badge">New</span> { #homeplane .command data-toc-label="homeplane" data-added="3.13" data-where="monster item" }
+
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
+
+Like vanilla `homeplane <plane nbr>`, reforms the unit on the chosen plane when slain elsewhere and turns it over to that plane's independents (Inferno's faction for Inferno). Takes a vanilla or [modded](planes.md) plane by string, and works on magic items as well as monsters. Because vanilla cannot parse plane names, write this in a `.c5se` or on `#!@` lines.
+
+<div class="places" markdown>
+
+**Monster**
+
+Reforms the slain monster on that plane as an independent, like vanilla `homeplane <plane nbr>`.
+
+**Magic item**
+
+Reforms the slain holder on that plane as an independent; slain in battle, the item stays behind as loot.
+
+</div>
+
+- **plane:** A vanilla or [modded](planes.md) plane by string, in double quotes.
+
+Dying on the named plane is permanent death; if set to Elysium, the Sky, or Agartha, dying on any of those three planes kills the unit permanently. A later `homeplane <plane nbr>` or [`reformplane`](#reformplane) in the same block wins.
+
+On a magic item, use the quoted plane name (vanilla `homeplane <plane nbr>` fails on battle deaths because the item is looted first; CoE5SE leaves the numbered form unchanged). When slain in battle, the item stays behind as loot and the holder reforms without it; outside battle (such as by an event or script), the holder reforms still carrying it. Monster `homeplane` or `reformplane`, `immortal` (reviving at home or `reformloc`), and soul contracts all take precedence over an item's `homeplane`.
+
+<!-- vale CoE5SE.Reports = NO -->
+Unknown plane names are ignored (shown in the Mod Error box and `coe5mod.log`).
+<!-- vale CoE5SE.Reports = YES -->
+
+=== ".c5m"
+
+    ```c5m
+    homeplane "Inferno"
+    ```
+
+    Or a modded plane:
+
+    ```c5m
+    homeplane "Mordor"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    homeplane "Inferno"
+    ```
+
+    Or a modded plane:
+
+    ```c5se
+    homeplane "Mordor"
+    ```
+
 ### reformplane ["&lt;plane&gt;"] <span class="new-badge">New</span> { #reformplane .command data-toc-label="reformplane" data-added="3.11" data-where="monster item" }
 
 **Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
 {: .declared-in }
 
-Like `homeplane`, reforms the unit on the chosen plane when slain elsewhere. Unlike `homeplane`, the unit stays under its owner's control (like the Renatus) instead of turning independent or joining the plane's faction. If set to Elysium, the Sky, or Agartha, dying on any of those three planes still kills the unit permanently.
+Like [`homeplane`](#homeplane), reforms the unit on the chosen plane when slain elsewhere. Unlike `homeplane`, the unit stays under its owner's control (like the Renatus) instead of turning independent or joining the plane's faction. Dying on the named plane is permanent death; if set to Elysium, the Sky, or Agartha, dying on any of those three planes kills the unit permanently.
 
-- **plane:** Plane name in double quotes (vanilla or [modded](planes.md)), or a vanilla plane number from `0` to `9` (Plane Numbers in ["Monster Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=24)). Leave it out to share the plane from `banishplane` in the same block, or default to Elysium. If a modded plane is not in the current game, no destination is set.
+<div class="places" markdown>
+
+**Monster**
+
+Reforms the slain monster on that plane under its owner's control.
+
+**Magic item**
+
+Reforms the slain holder on that plane under its owner's control; slain in battle, the item stays behind as loot.
+
+</div>
+
+- **plane:** Plane name in double quotes (vanilla or [modded](planes.md)), or a vanilla plane number from `0` to `9` (Plane Numbers in ["Monster Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=24)). Omit to share the plane from `banishplane` in the same block, or default to Elysium. If a modded plane is not in the current game, no destination is set.
+
+On a magic item, battle deaths leave the item behind as loot while out-of-battle deaths let the holder reform carrying it. Monster `homeplane` or `reformplane`, `immortal` (reviving at home or `reformloc`), and soul contracts all take precedence over an item's `reformplane`.
 
 Writing `0` picks Elysium instead of removing this ability. To remove it, add `homeplane` or `clearspec` later in the block.
 
@@ -431,7 +550,7 @@ Writing `0` picks Elysium instead of removing this ability. To remove it, add `h
 
 Sets which plane an `undead` or `demonic` unit with `banishsurv` is sent to when banished, like the Tzitzimitl returning to Aztlan. The unit cannot be banished while already standing on that plane.
 
-- **plane:** Plane name in double quotes (vanilla or [modded](planes.md)), or a vanilla plane number from `0` to `9` (Plane Numbers in ["Monster Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=24)). Leave it out to share the plane from `reformplane` in the same block, or default to Elysium. If a modded plane is not in the current game, no destination is set.
+- **plane:** Plane name in double quotes (vanilla or [modded](planes.md)), or a vanilla plane number from `0` to `9` (Plane Numbers in ["Monster Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=24)). Omit to share the plane from `reformplane` in the same block, or default to Elysium. If a modded plane is not in the current game, no destination is set.
 
 Writing `0` picks Elysium instead of removing this ability. To remove it, use `clearspec`.
 
@@ -461,6 +580,124 @@ Writing `0` picks Elysium instead of removing this ability. To remove it, use `c
     banishplane
     ```
 
+## Splitting and Triple Entity
+
+### split "&lt;monster&gt;" <span class="new-badge">New</span> { #split .command data-toc-label="split" data-added="3.13" data-where="monster" }
+
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
+
+Splits the unit on death into one or more monsters at full Hit Points. The unit transforms into the first line's monster (retaining items, XP, afflictions, and army); each additional line spawns a separate unit at full Hit Points for the same owner without items. Leaves no corpse, and bypasses death explosions and Extra Life. Vanilla `split <value>` is unchanged.
+
+- **monster:** Replacement monster name in double quotes (one per line, up to 16; names may repeat). Cannot reference itself or form a cycle.
+
+Lines are additive across mods. `copystats` replaces them; `split 0` or `clearspec` clears them.
+
+=== ".c5m"
+
+    ```c5m
+    newmonster "Pink Horror"
+    copystats "Archer"
+    split "Blue Horror"
+    split "Blue Horror"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    newmonster "Pink Horror"
+    copystats "Archer"
+    split "Blue Horror"
+    split "Blue Horror"
+    ```
+
+### tripleentity &lt;part&gt; <span class="new-badge">New</span> { #tripleentity .command data-toc-label="tripleentity" data-added="3.13" data-where="monster" }
+
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
+
+Designates the monster as part `1`, `2`, or `3` of a Triple Entity (like vanilla Hooded Spirits). The unit loses 1 level in every magic path (except [`tripleentityspellpath`](#tripleentityspellpath)) for each missing part not on its square. Displays **Triple Entity** on the unit stats screen.
+
+- **part:** `1`, `2`, or `3` (`0` or `clearspec` removes it).
+
+Declare all three `newmonster` blocks consecutively with nothing between them (recommended with `unique 1` on each). Pair with [`tripleentityrejoin`](ritual-effects.md#tripleentityrejoin) for a summoning ritual.
+
+=== ".c5m"
+
+    ```c5m
+    newmonster "Trinity One"
+    copystats "Hedge Wizard"
+    unique 1
+    #!@tripleentity 1
+    newmonster "Trinity Two"
+    copystats "Hedge Wizard"
+    unique 1
+    #!@tripleentity 2
+    newmonster "Trinity Three"
+    copystats "Hedge Wizard"
+    unique 1
+    #!@tripleentity 3
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    newmonster "Trinity One"
+    copystats "Hedge Wizard"
+    unique 1
+    tripleentity 1
+    newmonster "Trinity Two"
+    copystats "Hedge Wizard"
+    unique 1
+    tripleentity 2
+    newmonster "Trinity Three"
+    copystats "Hedge Wizard"
+    unique 1
+    tripleentity 3
+    ```
+
+### tripleentityspellpath "&lt;path&gt;"|&lt;nbr&gt; <span class="new-badge">New</span> { #tripleentityspellpath .command data-toc-label="tripleentityspellpath" data-added="3.13" data-where="monster" }
+
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
+
+Sets the one magic path that never drops when a [`tripleentity`](#tripleentity) monster's parts are separated. `clearspec` removes it.
+
+- **path / nbr:** Magic path name in double quotes, or path number.
+
+=== ".c5m"
+
+    ```c5m
+    #!@tripleentityspellpath "Pyromancy"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    tripleentityspellpath "Pyromancy"
+    ```
+
+### tripleentityterrain &lt;terrain nbr&gt; <span class="new-badge">New</span> { #tripleentityterrain .command data-toc-label="tripleentityterrain" data-added="3.13" data-where="monster" }
+
+**Declared in:** [Monster](where-commands-work.md#monster) only
+{: .declared-in }
+
+Sets where an independent [`tripleentity`](#tripleentity) monster's parts gather. Does not move player units. `clearspec` removes it.
+
+- **terrain nbr:** Terrain number or negative terrain group (same as `growterr`).
+
+=== ".c5m"
+
+    ```c5m
+    #!@tripleentityterrain 2
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    tripleentityterrain 2
+    ```
+
 ## Custom tags
 
 ### tag "&lt;name&gt;" { #tag .command data-toc-label="tag" data-added="2.12" data-where="monster item" }
@@ -468,7 +705,7 @@ Writing `0` picks Elysium instead of removing this ability. To remove it, use `c
 **Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
 {: .declared-in }
 
-Applies a custom tag that other commands match. A monster or a magic item can hold multiple tags. `copystats` and `clearspec` affect these. Separate from vanilla numbered `montag`.
+Applies a custom tag that other commands match. A monster or a magic item can hold multiple tags. Separate from vanilla numbered `montag`.
 
 <div class="places" markdown>
 
@@ -553,7 +790,7 @@ Tags the magic item itself, not the unit holding it, for [`randitemloc`](ritual-
 **Declared in:** [Monster](where-commands-work.md#monster) only
 {: .declared-in }
 
-Sets how many equipment slots of an item type the monster has. The first `itemslots` line replaces the monster's vanilla slots completely, so declare a line for every slot type you want it to keep. `copystats` and `clearspec` affect this.
+Sets how many equipment slots of an item type the monster has. The first `itemslots` line replaces the monster's vanilla slots completely, so declare a line for every slot type you want it to keep.
 
 Weapon items follow this order in battle:
 
@@ -564,7 +801,7 @@ Weapon items follow this order in battle:
 On a monster with no damaging melee weapon, the first weapon item does nothing (as in vanilla), and later weapon items add attacks with base damage `0`. Use [`keepweapons`](#keepweapons) if you want extra weapon items to add attacks instead of replacing existing melee weapons.
 
 - **item type:** An [item type](#item-types) by string or number. Case-sensitive.
-- **count:** Number of slots of that type. All `itemslots` lines together must stay within the [slot limit](limits.md#monster-traits). A second line for the same type is ignored <!-- vale CoE5SE.Reports = NO -->(logged in `coe5mod.log`)<!-- vale CoE5SE.Reports = YES -->.
+- **count:** Number of slots of that type. All `itemslots` lines together must stay within the [slot limit](limits.md#monster-traits). A second line for the same type <!-- vale CoE5SE.Reports = NO -->is left out <!-- vale CoE5SE.Reports = YES --><!-- vale CoE5SE.Reports = NO -->(shown in the Mod Error box and `coe5mod.log`)<!-- vale CoE5SE.Reports = YES -->.
 
 === ".c5m"
 
@@ -605,7 +842,7 @@ On a monster with no damaging melee weapon, the first weapon item does nothing (
 **Declared in:** [Monster](where-commands-work.md#monster) only
 {: .declared-in }
 
-Makes every equipped weapon item after the first add a new attack instead of replacing one of the monster's damaging melee weapons. `copystats` and `clearspec` affect this.
+Makes every equipped weapon item after the first add a new attack instead of replacing one of the monster's damaging melee weapons. `clearweapons` leaves this (it goes with item slots rather than weapon attacks); use `clearspec` to remove it.
 
 === ".c5m"
 
@@ -642,7 +879,7 @@ Makes every equipped weapon item after the first add a new attack instead of rep
 **Declared in:** [Monster](where-commands-work.md#monster) only
 {: .declared-in }
 
-Like vanilla `unique`, but every monster with the same group name counts as one unique monster: there can only be one of the group in the entire world. `copystats` and `clearspec` affect this.
+Like vanilla `unique`, but every monster with the same group name counts as one unique monster: there can only be one of the group in the entire world.
 
 Switch a living unit between forms in the group with a ritual's `transformtarg` or `promotion`. As with vanilla `unique`, recruiting, summoning, or spawning another member via events moves the living unit to the new square under the new owner. It then transforms into the new form and loses its items, experience, and afflictions.
 
@@ -679,7 +916,7 @@ Monsters in a group do not need a separate `unique` line, though keeping `unique
 **Declared in:** [Monster](where-commands-work.md#monster) only
 {: .declared-in }
 
-Like `size2x2`, but sets the monster's battlefield footprint to `width` x `height` squares. Overrides the token size from `size1x1`, `size2x2`, `huge`, or the sprite. Use `battlesize 0` to remove it. `copystats` and `clearspec` affect this.
+Like `size2x2`, but sets the monster's battlefield footprint to `width` x `height` squares. Overrides the token size from `size1x1`, `size2x2`, `huge`, or the sprite. Use `battlesize 0` to remove it.
 
 Any footprint of 9 squares or more (such as 3 x 3 or 5 x 2) automatically gives the monster `huge` after the mod pass, so `huge 0` or `clearmove` cannot remove it. Footprints under 9 squares keep any `huge` you declare.
 
@@ -726,12 +963,15 @@ Commands from other pages that work after `newmonster` or `selectmonster`.
 | [`transportterrain`](vehicles.md#transportterrain) | Vehicles | Lets the monster's owner recruit on its square as if it held a citadel of this terrain, once a turn. |
 | [`planeshape`](planes.md#planeshape) | Planes | Makes this monster turn into the named monster on that plane, as elysiumshape does on Elysium. |
 | [`wanderattack`](factions.md#names), [`revertowner`](factions.md#names) | Factions | Takes the faction's name where vanilla takes the player number. |
-| [`spellweapon`](spell-paths.md#spellweapon) | Spell Paths | Takes a path's name in double quotes where vanilla takes its number. Put the line in the .c5se or on a #!@ line. |
+| [`holy`](blessing-pools.md#holy) | Blessing Pools | Grants this pool's blessings to the monster. |
+| [`spellweapon`](spell-paths.md#spellweapon) | Spell Paths | Takes the path's name in double quotes where vanilla takes its number. |
 | [`spellweaponbonus`](spell-paths.md#spellweapon), [`spellweapon50`](spell-paths.md#spellweapon), [`spellweapon50s`](spell-paths.md#spellweapon), [`spellweaponsingle`](spell-paths.md#spellweapon) | Spell Paths | Takes the path's name where vanilla takes its number. |
+| [`keepspellpaths`](spell-paths.md#keepspellpaths) | Spell Paths | On a monster: units transforming into this monster keep their innate and taught magic paths. 0 removes. |
 | [`heal<trait>army`](army-healing.md#heal-trait-army) | Army Healing | This monster heals units with the trait in its army between turns, with no path level needed. |
 | [`healarmy`](army-healing.md#healarmy) | Army Healing | This monster heals units with the trait in its army between turns, with no path level needed. |
+| [`bypassnoheal`](army-healing.md#bypassnoheal) | Army Healing | Follows heal<trait>army or healarmy: also heals noheal units (such as Longdead). |
 | [`corpsetype`](corpses.md#corpsekind) | Corpses | Sets the corpse the active monster leaves when it dies, whatever its traits. |
-| [`affres "<name>" <chance>`](afflictions.md#by-string) | Afflictions | Chance of not receiving the affliction, 0 to 1000. At 100 or more the unit never receives it. The chances of a unit's monster and its items add up. |
+| [`affres "<name>" <chance>`](afflictions.md#by-string) | Afflictions | Resistance against receiving the affliction (`0` to `1000`; `100`+ grants immunity). Monster and item values are additive. |
 | [`spawnoffs`](monster-names.md#spawnoffs) and the rest | Monsters and Rituals by Name | Takes a monster's name in double quotes where vanilla takes an offset. The monster must exist before this line. |
 
 <!-- vale Microsoft.Negative = YES -->
@@ -759,6 +999,12 @@ Commands from other pages that work after `newmonster` or `selectmonster`.
     copystats "Longbowman"
     copyspr "Longbowman"
     #!@rangebonus 1
+    #!@wallrangebonus 2
+
+    newmonster "Citadel Guard"
+    copystats "Heavy Infantry"
+    copyspr "Heavy Infantry"
+    #!@wallcover 2
 
     newmonster "Woses Elder"
     copystats "Druid"
@@ -846,6 +1092,12 @@ Commands from other pages that work after `newmonster` or `selectmonster`.
     copystats "Longbowman"
     copyspr "Longbowman"
     rangebonus 1
+    wallrangebonus 2
+
+    newmonster "Citadel Guard"
+    copystats "Heavy Infantry"
+    copyspr "Heavy Infantry"
+    wallcover 2
 
     newmonster "Woses Elder"
     copystats "Druid"

@@ -5,9 +5,9 @@ status: new
 
 # Weapon Traits
 
-Target weapons and spells at any monster trait or custom tag, set minimum ranges, chain hits to nearby units, widen beams, tint weapon visuals, or choose what slain victims turn into.
+Target weapons and spells at any monster trait or custom tag, set minimum ranges, chain hits to nearby units, widen beams, customize or build visual effects, or choose what slain victims turn into.
 
-Declare these commands after `newweapon` or `selectweapon`. Spells inherit them through their weapon. A `clearwspec` line clears all of the commands on this page. To stop a weapon's damage die from exploding, see [`noexplode`](noexplode.md).
+Declare these commands after `newweapon` or `selectweapon`. Spells inherit them through their weapon. A `clearwspec` line clears all weapon commands on this page except `vfx` and `flyvfx`. `newvfx` and `selectvfx` open blocks of their own and end an open weapon, so put them above the weapon or after its last line. To stop a weapon's damage die from exploding, see [`noexplode`](noexplode.md).
 
 !!! info "More in the CoE5 manual"
     Vanilla weapon commands are documented under ["Weapon Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=4).
@@ -18,7 +18,7 @@ These commands match any vanilla monster trait, movement, or ability command (sp
 
 <!-- vale CoE5SE.Reports = NO -->
 !!! warning "Match the manual's exact spelling and case"
-    Trait names are case-sensitive. An unrecognized trait (like `onlyaffects trolls`) is ignored and logged in `coe5mod.log`. The mod still loads without error, and the weapon behaves as if that line were not there.
+    Trait names are case-sensitive. Unrecognized traits (like `onlyaffects trolls`) are ignored (shown in the Mod Error box and `coe5mod.log`), and the mod still loads as if that line weren't there.
 <!-- vale CoE5SE.Reports = YES -->
 
 ### onlyaffects &lt;trait&gt; { #onlyaffects .command data-toc-label="onlyaffects" data-added="2.5" data-where="weapon" }
@@ -262,52 +262,58 @@ Restricts [`chain`](#chain) to the closest living unit on the attacker's side (i
     chainfriend
     ```
 
-### chainfrom &lt;trait&gt; <span class="new-badge">New</span> { #chainfrom .command data-toc-label="chainfrom" data-added="3.12" data-where="weapon" }
+### chainreq &lt;trait&gt; <span class="new-badge">New</span> { #chainfrom .command data-toc-label="chainreq" data-added="3.13" data-where="weapon" }
 
 **Declared in:** [Weapon](where-commands-work.md#weapon) only
 {: .declared-in }
 
+**Legacy name:** `chainfrom`
+{: .declared-in }
+
 Restricts [`chain`](#chain) so it triggers only from wounded units that had this trait before the hit.
 
-- **trait:** A monster trait, movement or ability command, `small`, `combatcaster`, `fullhp` (at full Hit Points before the hit), or `tag "<name>"`. Repeat `chainfrom` to allow any of several traits.
+- **trait:** A monster trait, movement or ability command, `small`, `combatcaster`, `fullhp` (at full Hit Points before the hit), or `tag "<name>"`. Repeat `chainreq` to allow any of several traits.
 
 <!-- vale CoE5SE.Reports = NO -->
-An unrecognized trait is ignored (logged in `coe5mod.log`), leaving the weapon to chain from every wound if no valid `chainfrom` remains.
+Unrecognized traits are ignored (shown in the Mod Error box and `coe5mod.log`), leaving the weapon to chain from every wound if no valid `chainreq` remains.
 <!-- vale CoE5SE.Reports = YES -->
 
 === ".c5m"
 
     ```c5m
     #!@chain
-    #!@chainfrom undead
+    #!@chainreq undead
     ```
 
     Or from units at full Hit Points before the hit:
 
     ```c5m
     #!@chain
-    #!@chainfrom fullhp
+    #!@chainreq fullhp
     ```
 
 === ".c5se"
 
     ```c5se
     chain
-    chainfrom undead
+    chainreq undead
     ```
 
     Or from units at full Hit Points before the hit:
 
     ```c5se
     chain
-    chainfrom fullhp
+    chainreq fullhp
     ```
 
 ## Beam width
 
-### beamwidth &lt;width&gt; [lines] { #beamwidth .command data-toc-label="beamwidth" data-added="3.0" data-where="weapon" }
+### beamwidth &lt;width&gt; { #beamwidth .command data-toc-label="beamwidth" data-added="3.0" data-where="weapon" }
 
 **Declared in:** [Weapon](where-commands-work.md#weapon) only
+{: .declared-in }
+
+**Legacy form:** `beamwidth <width> lines`
 {: .declared-in }
 
 Widens a beam weapon beyond vanilla's one-square width, for breaths and beam spells that sweep multiple lanes. Works only on beam areas (`aoe` `10xx` or `50xx` in ["Weapon Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=6)) and has no effect on other `aoe` types.
@@ -315,7 +321,6 @@ Widens a beam weapon beyond vanilla's one-square width, for breaths and beam spe
 Like vanilla beams, side lanes hit friendly units unless the weapon has `onlyenemy`. Units aim wide beams as if they were one square wide (for now). Use `beamwidth 1` to restore a single-square beam.
 
 - **width:** Beam width in squares, 1 to 15. Each lane runs the full beam length (`xx` of its `aoe`). Odd widths center on the aim line, and even widths put the extra lane on one side.
-- **lines:** Draws one narrow trail per lane instead of a single wide trail (optional). Best with thin looks like Energy Beam (`flylook 214`), since fire looks (`flylook 95`) blur together. Wide and multi-lane trails require a particle fly mode such as `flymode 4`, while a `flymode 1` sprite flies once down the center at normal size.
 
 === ".c5m"
 
@@ -323,10 +328,11 @@ Like vanilla beams, side lanes hit friendly units unless the weapon has `onlyene
     #!@beamwidth 3
     ```
 
-    Or one trail per lane:
+    Or one narrow trail per lane:
 
     ```c5m
-    #!@beamwidth 3 lines
+    #!@beamwidth 3
+    #!@beamlines
     ```
 
 === ".c5se"
@@ -335,10 +341,39 @@ Like vanilla beams, side lanes hit friendly units unless the weapon has `onlyene
     beamwidth 3
     ```
 
-    Or one trail per lane:
+    Or one narrow trail per lane:
 
     ```c5se
-    beamwidth 3 lines
+    beamwidth 3
+    beamlines
+    ```
+
+### beamlines <span class="new-badge">New</span> { #beamlines .command data-toc-label="beamlines" data-added="3.13" data-where="weapon" }
+
+**Declared in:** [Weapon](where-commands-work.md#weapon) only
+{: .declared-in }
+
+**Legacy form:** `beamwidth <width> lines`
+{: .declared-in }
+
+Draws a separate narrow trail per lane on a `beamwidth 2`+ weapon instead of one wide trail. Suits thin effects like Energy Beam (`flylook 214`), as fire effects (`flylook 95`) blur together. Requires a particle fly mode such as `flymode 4`; `flymode 1` sprites fly once down the center at normal size.
+
+Valid anywhere in the weapon block (a subsequent `beamwidth` preserves it). Cleared by `clearwspec`; no `0` form.
+
+=== ".c5m"
+
+    ```c5m
+    aoe 1008
+    #!@beamwidth 3
+    #!@beamlines
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    aoe 1008
+    beamwidth 3
+    beamlines
     ```
 
 <div class="coe5se-shots" markdown>
@@ -347,105 +382,371 @@ Like vanilla beams, side lanes hit friendly units unless the weapon has `onlyene
 <figcaption><code>beamwidth 3</code>: one wide trail</figcaption>
 </figure>
 <figure markdown>
-![A beamwidth 3 lines beam firing three separate narrow streaks](../assets/weapon-traits/beamwidth-lines.gif)
-<figcaption><code>beamwidth 3 lines</code>: one trail per lane</figcaption>
+![A beamwidth 3 with beamlines firing three separate narrow streaks](../assets/weapon-traits/beamwidth-lines.gif)
+<figcaption><code>beamwidth 3</code> + <code>beamlines</code>: one trail per lane</figcaption>
 </figure>
 </div>
 
 ## Weapon and spell visuals
 
-### lookcolor [smoke] &lt;red&gt; &lt;green&gt; &lt;blue&gt; { #lookcolor .command data-toc-label="lookcolor" data-added="3.5" data-where="weapon" }
+### vfxcolor &lt;red&gt; &lt;green&gt; &lt;blue&gt; <span class="new-badge">New</span> { #lookcolor .command data-toc-label="vfxcolor" data-added="3.13" data-where="weapon vfx" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** [Weapon](where-commands-work.md#weapon), [Visual effect](where-commands-work.md#visual-effect)
 {: .declared-in }
 
-Tints the weapon's strike `look`, including its smoke particles. Dark colors barely show except on smoke.
+**Legacy name:** `lookcolor`
+{: .declared-in }
 
-- **smoke:** Tints only the smoke particles, overriding the color set by a plain `lookcolor` line (optional).
+Tints a weapon's strike `look` or `vfx` (or a `newvfx`/`selectvfx` block), smoke included. Dark colors barely show except on smoke.
+
 - **red, green, blue:** Color channels from 0 to 255, like `playercolor`.
 
 === ".c5m"
 
     ```c5m
-    #!@lookcolor 60 220 60
-    ```
-
-    Or smoke only:
-
-    ```c5m
-    #!@lookcolor smoke 70 110 70
+    #!@vfxcolor 60 220 60
     ```
 
 === ".c5se"
 
     ```c5se
-    lookcolor 60 220 60
+    vfxcolor 60 220 60
     ```
 
-    Or smoke only:
+### vfxsmokecolor &lt;red&gt; &lt;green&gt; &lt;blue&gt; <span class="new-badge">New</span> { #vfxsmokecolor .command data-toc-label="vfxsmokecolor" data-added="3.13" data-where="weapon vfx" }
 
-    ```c5se
-    lookcolor smoke 70 110 70
-    ```
-
-### flylookcolor [smoke] &lt;red&gt; &lt;green&gt; &lt;blue&gt; { #flylookcolor .command data-toc-label="flylookcolor" data-added="3.5" data-where="weapon" }
-
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** [Weapon](where-commands-work.md#weapon), [Visual effect](where-commands-work.md#visual-effect)
 {: .declared-in }
 
-Tints the weapon's flight `flylook`, including its smoke particles. With `flymode 1`, the flying sprite keeps normal colors while its trail takes the tint.
+**Legacy form:** `lookcolor smoke <red> <green> <blue>`
+{: .declared-in }
 
-- **smoke:** Tints only the flight smoke particles, overriding the color set by a plain `flylookcolor` line (optional).
-- **red, green, blue:** Color channels from 0 to 255.
+Tints only the smoke of a strike `look`/`vfx` (or a `newvfx`/`selectvfx` block). Overrides [`vfxcolor`](#lookcolor) for smoke regardless of order; ignored on smoke-free effects.
+
+- **red, green, blue:** Color channels (`0` to `255`).
 
 === ".c5m"
 
     ```c5m
-    #!@flylookcolor 60 220 60
-    ```
-
-    Or smoke only:
-
-    ```c5m
-    #!@flylookcolor smoke 70 110 70
+    #!@vfxcolor 60 220 60
+    #!@vfxsmokecolor 70 110 70
     ```
 
 === ".c5se"
 
     ```c5se
-    flylookcolor 60 220 60
+    vfxcolor 60 220 60
+    vfxsmokecolor 70 110 70
     ```
 
-    Or smoke only:
-
-    ```c5se
-    flylookcolor smoke 70 110 70
-    ```
-
-## Kill transforms
-
-### reanimate [&lt;type&gt;] "&lt;monster&gt;" { #reanimate .command data-toc-label="reanimate" data-added="3.2" data-where="weapon" }
+### flyvfxcolor &lt;red&gt; &lt;green&gt; &lt;blue&gt; <span class="new-badge">New</span> { #flylookcolor .command data-toc-label="flyvfxcolor" data-added="3.13" data-where="weapon" }
 
 **Declared in:** [Weapon](where-commands-work.md#weapon) only
 {: .declared-in }
 
-Turns victims killed by the weapon into this monster instead of a Soulless. Like vanilla `reanimate`, it skips undead, tiny, ethereal, and inanimate victims, and the victim still leaves a corpse.
+**Legacy name:** `flylookcolor`
+{: .declared-in }
 
-- **type:** Restricts this line to victims leaving a specific [corpse type](corpses.md) or group (optional, vanilla or custom in double quotes). Typed lines are checked in order before an untyped fallback, and victims that match no line become Soulless. A second untyped line replaces the first. A word that isn't a type, like `Human`, makes the line a vanilla `reanimate`, and its monster is ignored.
+Tints the weapon's flight `flylook` or `flyvfx`, smoke included. With `flymode 1`, the projectile sprite keeps normal colors while its trail takes the tint.
+
+- **red, green, blue:** Color channels (`0` to `255`).
+
+=== ".c5m"
+
+    ```c5m
+    #!@flyvfxcolor 60 220 60
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    flyvfxcolor 60 220 60
+    ```
+
+### flyvfxsmokecolor &lt;red&gt; &lt;green&gt; &lt;blue&gt; <span class="new-badge">New</span> { #flyvfxsmokecolor .command data-toc-label="flyvfxsmokecolor" data-added="3.13" data-where="weapon" }
+
+**Declared in:** [Weapon](where-commands-work.md#weapon) only
+{: .declared-in }
+
+**Legacy form:** `flylookcolor smoke <red> <green> <blue>`
+{: .declared-in }
+
+Tints only the smoke of a weapon's flight `flylook` or `flyvfx`. Overrides [`flyvfxcolor`](#flylookcolor) for smoke regardless of order; ignored on smoke-free effects.
+
+- **red, green, blue:** Color channels (`0` to `255`).
+
+=== ".c5m"
+
+    ```c5m
+    #!@flyvfxcolor 60 220 60
+    #!@flyvfxsmokecolor 70 110 70
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    flyvfxcolor 60 220 60
+    flyvfxsmokecolor 70 110 70
+    ```
+
+### vfx "&lt;name&gt;"|&lt;nbr&gt; <span class="new-badge">New</span> { #vfx .command data-toc-label="vfx" data-added="3.13" data-where="weapon" }
+
+**Declared in:** [Weapon](where-commands-work.md#weapon) only
+{: .declared-in }
+
+Assigns a strike visual effect by name or number, like vanilla `look`. Your mod's [`newvfx`](#newvfx) name takes priority over vanilla's; declare custom effects above the weapon.
+
+- **name / nbr:** Custom or vanilla effect name in double quotes, or vanilla number `1` to `239`.
+
+=== ".c5m"
+
+    ```c5m
+    #!@vfx "Pink Fire"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    vfx "Pink Fire"
+    ```
+
+### flyvfx "&lt;name&gt;"|&lt;nbr&gt; <span class="new-badge">New</span> { #flyvfx .command data-toc-label="flyvfx" data-added="3.13" data-where="weapon" }
+
+**Declared in:** [Weapon](where-commands-work.md#weapon) only
+{: .declared-in }
+
+Assigns a flight visual effect by name or number, like vanilla `flylook`. Same lookup rules as [`vfx`](#vfx). With `flymode 1`, a vanilla name or number is read as a Fly Sprite (just like `flylook`), so `flyvfx "Flame"` crashes when fired; a `newvfx` effect is safe with any `flymode`.
+
+- **name / nbr:** Custom or vanilla effect name in double quotes, or vanilla number `1` to `239`.
+
+=== ".c5m"
+
+    ```c5m
+    #!@flyvfx "Pink Fire"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    flyvfx "Pink Fire"
+    ```
+
+### newvfx "&lt;name&gt;" <span class="new-badge">New</span> { #newvfx .command data-toc-label="newvfx" data-added="3.13" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
+
+Declares a custom visual effect for your mod. Must begin with [`copyvfx`](#copyvfx) on the next line, followed by optional [VFX properties](#vfx-properties) and an optional `end`.
+
+- **name:** Effect name in double quotes (up to 63 characters, case-insensitive). Reusing a name within your mod resets it; identically named effects in other mods remain separate.
+
+=== ".c5m"
+
+    ```c5m
+    #!@newvfx "Pink Fire"
+    #!@copyvfx 68
+    #!@vfxcolor 255 60 170
+    #!@vfxparticles 400
+    #!@vfxsize 150
+    #!@end
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    newvfx "Pink Fire"
+    copyvfx 68
+    vfxcolor 255 60 170
+    vfxparticles 400
+    vfxsize 150
+    end
+    ```
+
+### copyvfx &lt;nbr&gt;|"&lt;name&gt;" <span class="new-badge">New</span> { #copyvfx .command data-toc-label="copyvfx" data-added="3.13" data-where="vfx" }
+
+**Declared in:** [Visual effect](where-commands-work.md#visual-effect) only
+{: .declared-in }
+
+Required first line inside [`newvfx`](#newvfx). Copies an existing effect as the base; without it, <!-- vale CoE5SE.Reports = NO -->the rest of the block is skipped.<!-- vale CoE5SE.Reports = YES -->
+
+- **nbr / name:** Vanilla effect number (`1` to `239`), vanilla name from the manual's Visual Effects table, or a declared custom effect in double quotes.
+
+=== ".c5m"
+
+    ```c5m
+    #!@copyvfx 68
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    copyvfx 68
+    ```
+
+### selectvfx "&lt;name&gt;"|&lt;nbr&gt; <span class="new-badge">New</span> { #selectvfx .command data-toc-label="selectvfx" data-added="3.13" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
+
+Opens a declared custom effect for editing, or modifies a vanilla effect **globally** across every weapon, wall, and trap that uses it (use [`newvfx`](#newvfx) to affect one weapon).
+
+- **name / nbr:** Custom effect name (your mod takes priority; follow with [`matchmod`](mod-loading.md#matchmod) if ambiguous across other mods), or a vanilla effect name or number (`1` to `239`).
+
+=== ".c5m"
+
+    ```c5m
+    #!@selectvfx "Flame"
+    #!@vfxcolor 60 220 60
+    #!@end
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    selectvfx "Flame"
+    vfxcolor 60 220 60
+    end
+    ```
+
+### vfxparticles, vfxspeed, vfxrise, vfxduration, vfxsize, clearvfx, and smoke lines <span class="new-badge">New</span> { #vfx-properties .command data-toc-label="VFX properties" data-added="3.13" data-where="vfx" data-toc-rows="vfxparticles vfxspeed vfxrise vfxduration vfxsize vfxsmokeparticles vfxsmokespeed vfxsmokerise vfxsmokeduration vfxsmokesize vfxsmokespr clearvfx" }
+
+**Declared in:** [Visual effect](where-commands-work.md#visual-effect) only
+{: .declared-in }
+
+Optional property overrides inside [`newvfx`](#newvfx) (after [`copyvfx`](#copyvfx)) or [`selectvfx`](#selectvfx). Plain lines affect all particles including smoke; `vfxsmoke*` lines target smoke only, override plain lines regardless of order, and <!-- vale CoE5SE.Reports = NO -->are ignored on smoke-free effects<!-- vale CoE5SE.Reports = YES -->. Later lines override earlier ones.
+
+| Command | Range | Property |
+| --- | --- | --- |
+| <span id="vfxparticles"></span>`vfxparticles <nbr>` | 0 to 2000 | Particle count (`0` hides the whole effect, smoke included, unless `vfxsmokeparticles` is set). |
+| <span id="vfxspeed"></span>`vfxspeed <nbr>` | 0 to 500 | Outward speed (vanilla uses `0` to `50`). |
+| <span id="vfxrise"></span>`vfxrise <nbr>` | -500 to 500 | Upward pull (negative pulls down). |
+| <span id="vfxduration"></span>`vfxduration <ms>` | 10 to 10000 | Particle lifetime in milliseconds. |
+| <span id="vfxsize"></span>`vfxsize <percent>` | 10 to 1000 | Particle size (`100` matches the copied effect). |
+| `vfxcolor <r> <g> <b>` | 0 to 255 each | Particle tint. |
+| `spr "./<file>"` or `"./<folder>/"` | `.tga`/`.png`, <= 1024 px, <= 16 files | Replaces particle sprite. A folder plays once as an animation over `vfxduration`. |
+| <span id="vfxsmokeparticles"></span>`vfxsmokeparticles <nbr>` | 0 to 2000 | Smoke particle count (`0` hides smoke). |
+| <span id="vfxsmokespeed"></span>`vfxsmokespeed <nbr>` | 0 to 500 | Smoke outward speed. |
+| <span id="vfxsmokerise"></span>`vfxsmokerise <nbr>` | -500 to 500 | Smoke upward pull (negative pulls down). |
+| <span id="vfxsmokeduration"></span>`vfxsmokeduration <ms>` | 10 to 10000 | Smoke lifetime in milliseconds. |
+| <span id="vfxsmokesize"></span>`vfxsmokesize <percent>` | 10 to 1000 | Smoke size (`100` matches the copied effect). |
+| `vfxsmokecolor <r> <g> <b>` | 0 to 255 each | Smoke tint. |
+| <span id="vfxsmokespr"></span>`vfxsmokespr "./<file>"` or `"./<folder>/"` | Same as `spr` | Replaces smoke sprite. |
+| <span id="clearvfx"></span>`clearvfx` | No arguments | Resets all lines after `copyvfx` (restores vanilla on `selectvfx`). |
+
+=== ".c5m"
+
+    Custom sprite and smoke override:
+
+    ```c5m
+    #!@newvfx "Marsh Smoke"
+    #!@copyvfx 68
+    #!@vfxparticles 4
+    #!@vfxsize 300
+    spr "./flame.tga"
+    #!@vfxsmokeparticles 200
+    #!@vfxsmokeduration 2500
+    #!@vfxsmokecolor 90 0 60
+    #!@end
+    ```
+
+=== ".c5se"
+
+    Custom sprite and smoke override:
+
+    ```c5se
+    newvfx "Marsh Smoke"
+    copyvfx 68
+    vfxparticles 4
+    vfxsize 300
+    spr "./flame.tga"
+    vfxsmokeparticles 200
+    vfxsmokeduration 2500
+    vfxsmokecolor 90 0 60
+    end
+    ```
+
+## Kill transforms
+
+### reanimate "&lt;monster&gt;" { #reanimate .command data-toc-label="reanimate" data-added="3.2" data-where="weapon" }
+
+**Declared in:** [Weapon](where-commands-work.md#weapon) only
+{: .declared-in }
+
+**Legacy form:** `reanimate <type> "<monster>"`
+{: .declared-in }
+
+Turns victims killed by the weapon into this monster instead of a Soulless. Like vanilla `reanimate`, it skips undead, tiny, ethereal, and inanimate victims, and the victim still leaves a corpse. A second line replaces the first. `reanimate 0` turns it off and clears all `reanimate` and `reanimatecorpse` entries on the weapon. To filter by corpse type, use [`reanimatecorpse`](#reanimatecorpse) and [`reanimateinto`](#reanimateinto).
+
 - **monster:** Target monster name in double quotes.
 
 === ".c5m"
 
     ```c5m
     reanimate "Wight"
-    reanimate human "Wraith"
     ```
 
 === ".c5se"
 
     ```c5se
     reanimate "Wight"
-    reanimate human "Wraith"
+    ```
+
+### reanimatecorpse &lt;type&gt; <span class="new-badge">New</span> { #reanimatecorpse .command data-toc-label="reanimatecorpse" data-added="3.13" data-where="weapon" }
+
+**Declared in:** [Weapon](where-commands-work.md#weapon) only
+{: .declared-in }
+
+**Legacy form:** `reanimate <type> "<monster>"`
+{: .declared-in }
+
+Converts slain victims leaving a matching corpse into the monster named by the following [`reanimateinto`](#reanimateinto) (no plain `reanimate` required). <!-- vale CoE5SE.Reports = NO -->Ignored without `reanimateinto` on the next line.<!-- vale CoE5SE.Reports = YES -->
+
+- **type:** Vanilla [corpse type](corpses.md), vanilla group (`humanoid`, `animal`, `all`), or declared custom type or group in double quotes.
+
+Pairs are evaluated in declaration order before any untyped [`reanimate`](#reanimate); unmatched victims become Soulless. `reanimate 0` or `clearwspec` clears all pairs.
+
+=== ".c5m"
+
+    ```c5m
+    #!@reanimatecorpse human
+    #!@reanimateinto "Wraith"
+    #!@reanimatecorpse giant
+    #!@reanimateinto "Wight"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    reanimatecorpse human
+    reanimateinto "Wraith"
+    reanimatecorpse giant
+    reanimateinto "Wight"
+    ```
+
+### reanimateinto "&lt;monster&gt;" <span class="new-badge">New</span> { #reanimateinto .command data-toc-label="reanimateinto" data-added="3.13" data-where="weapon" }
+
+**Declared in:** [Weapon](where-commands-work.md#weapon) only
+{: .declared-in }
+
+**Legacy form:** `reanimate <type> "<monster>"`
+{: .declared-in }
+
+Specifies the replacement monster for the preceding [`reanimatecorpse`](#reanimatecorpse) line. Required immediately after `reanimatecorpse`.
+
+- **monster:** Monster name in double quotes (up to 47 characters; `c*` is not accepted).
+
+=== ".c5m"
+
+    ```c5m
+    #!@reanimatecorpse human
+    #!@reanimateinto "Wraith"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    reanimatecorpse human
+    reanimateinto "Wraith"
     ```
 
 ### mutate "&lt;monster&gt;" { #mutate .command data-toc-label="mutate" data-added="3.2" data-where="weapon" }
@@ -453,7 +754,7 @@ Turns victims killed by the weapon into this monster instead of a Soulless. Like
 **Declared in:** [Weapon](where-commands-work.md#weapon) only
 {: .declared-in }
 
-Turns victims killed by the weapon into this monster instead of the monster after the killer in the monster list. Like vanilla `mutate`, it skips inanimate and ethereal victims. A second `mutate` line replaces the first.
+Turns victims killed by the weapon into this monster instead of the monster after the killer in the monster list. Like vanilla `mutate`, it skips inanimate and ethereal victims. A second `mutate` line replaces the first. `mutate 0` turns it off and drops the named `mutate` monster on the weapon, so a bare `mutate` after it works as in vanilla.
 
 - **monster:** Target monster name in double quotes.
 
@@ -477,6 +778,7 @@ Commands from other pages that work after `newweapon` or `selectweapon`.
 
 | Command | Page | On a weapon |
 | --- | --- | --- |
+| [`dmg "<name>" [<chance>]`](afflictions.md#by-string) | Afflictions | The hit deals no damage and gives the affliction (`chance` 1 to 100, default 100). If the chance misses, the hit does nothing. |
 | [`noexplode`](noexplode.md#noexplode) | Exploding Dice | Caps the weapon's damage die. A spell, a monster's attack and a magic item get it through their weapon. |
 
 <!-- vale Microsoft.Negative = YES -->
@@ -507,11 +809,11 @@ Commands from other pages that work after `newweapon` or `selectweapon`.
     aoe 1010
     flymode 4
     flylook 95
-    #!@flylookcolor 255 90 20
-    #!@flylookcolor smoke 110 30 140
+    #!@flyvfxcolor 255 90 20
+    #!@flyvfxsmokecolor 110 30 140
     look 68
-    #!@lookcolor 255 90 20
-    #!@lookcolor smoke 110 30 140
+    #!@vfxcolor 255 90 20
+    #!@vfxsmokecolor 110 30 140
     #!@beamwidth 15
     onlyenemy
 
@@ -532,7 +834,7 @@ Commands from other pages that work after `newweapon` or `selectweapon`.
     range 6
     dmg 12
     #!@chain
-    #!@chainfrom undead
+    #!@chainreq undead
 
     newweapon "Horn of Helm Hammerhand"
     range 10
@@ -545,7 +847,8 @@ Commands from other pages that work after `newweapon` or `selectweapon`.
     newweapon "Blade of the Witch-king"
     dmg 8
     reanimate "Wight"
-    reanimate human "Wraith"
+    #!@reanimatecorpse human
+    #!@reanimateinto "Wraith"
 
     newweapon "Torment of Angband"
     dmg 10
@@ -558,8 +861,9 @@ Commands from other pages that work after `newweapon` or `selectweapon`.
     aoe 5008
     flymode 4
     flylook 214
-    #!@flylookcolor 150 200 255
-    #!@beamwidth 3 lines
+    #!@flyvfxcolor 150 200 255
+    #!@beamwidth 3
+    #!@beamlines
     #!@doubledmgvs undead
     onlyenemy
     ```
@@ -588,11 +892,11 @@ Commands from other pages that work after `newweapon` or `selectweapon`.
     aoe 1010
     flymode 4
     flylook 95
-    flylookcolor 255 90 20
-    flylookcolor smoke 110 30 140
+    flyvfxcolor 255 90 20
+    flyvfxsmokecolor 110 30 140
     look 68
-    lookcolor 255 90 20
-    lookcolor smoke 110 30 140
+    vfxcolor 255 90 20
+    vfxsmokecolor 110 30 140
     beamwidth 15
     onlyenemy
 
@@ -613,7 +917,7 @@ Commands from other pages that work after `newweapon` or `selectweapon`.
     range 6
     dmg 12
     chain
-    chainfrom undead
+    chainreq undead
 
     newweapon "Horn of Helm Hammerhand"
     range 10
@@ -626,7 +930,8 @@ Commands from other pages that work after `newweapon` or `selectweapon`.
     newweapon "Blade of the Witch-king"
     dmg 8
     reanimate "Wight"
-    reanimate human "Wraith"
+    reanimatecorpse human
+    reanimateinto "Wraith"
 
     newweapon "Torment of Angband"
     dmg 10
@@ -639,8 +944,9 @@ Commands from other pages that work after `newweapon` or `selectweapon`.
     aoe 5008
     flymode 4
     flylook 214
-    flylookcolor 150 200 255
-    beamwidth 3 lines
+    flyvfxcolor 150 200 255
+    beamwidth 3
+    beamlines
     doubledmgvs undead
     onlyenemy
     ```

@@ -5,7 +5,7 @@ status: new
 
 # Afflictions
 
-Add afflictions to your mod, like the game's Diseased or Chest Wound. A unit's afflictions show on its unit stats screen, and you give each one its effect in your mod's Lua script. [Limits](limits.md#afflictions) has how many afflictions mods can add.
+Add custom afflictions to your mod, like vanilla's Diseased or Chest Wound. A unit's afflictions show on its unit stats screen, can change its stats while held, and can run timed outcomes when they end. For effects these commands don't cover, you can still drive an affliction from a Lua script. See [Limits](limits.md#afflictions) for how many afflictions mods can add.
 
 !!! info "More in the game's manual"
     Vanilla affliction commands are in Illwinter's official modding manual, under ["Events"](https://www.illwinter.com/coe5/coe5modding.pdf#page=38) and ["Ritual Modding"](https://www.illwinter.com/coe5/coe5modding.pdf#page=33).
@@ -15,11 +15,11 @@ Add afflictions to your mod, like the game's Diseased or Chest Wound. A unit's a
 **Declared in:** [Anywhere](where-commands-work.md#anywhere)
 {: .declared-in }
 
-Creates an affliction. Its `descr` (the text the player reads by clicking it on the unit stats screen), `icon`, and `battleaff` follow it, then `end`.
+Creates an affliction. Put `descr` (the text the player reads by clicking it on the unit stats screen), [`icon`](#icon), [`battleaff`](#battleaff), [stat changes](#stat-changes), and [timed outcomes](#timed-outcomes) on the lines below. `end` isn't required, but adding it keeps your file clean and makes sure later lines aren't accidentally read as part of this block.
 
-- **name:** In double quotes, as the unit stats screen shows it. Mods using the same name share the affliction.
+- **name:** In double quotes, as shown on the unit stats screen. Reusing a name replaces the earlier affliction entirely across mods (including omitted lines); use [`selectaffliction`](#selectaffliction) to edit an existing one.
 
-A Lua script gives it its effect with `coe5.afflictionEffect` ([`coe5_calls.lua`](https://github.com/musical-pianist/coe5se/blob/main/coe5_calls.lua) documents every call).
+For effects beyond stat changes and timed outcomes, a Lua script can hook the affliction with `coe5.modAfflictionEffect` ([`coe5_calls.lua`](https://github.com/musical-pianist/coe5se/blob/main/coe5_calls.lua) documents every call).
 
 === ".c5m"
 
@@ -36,6 +36,56 @@ A Lua script gives it its effect with `coe5.afflictionEffect` ([`coe5_calls.lua`
     newaffliction "Marsh Fever"
     descr "A fever from the foul airs of the Dead Marshes."
     battleaff
+    end
+    ```
+
+### selectaffliction "&lt;name&gt;" <span class="new-badge">New</span> { #selectaffliction .command data-toc-label="selectaffliction" data-added="3.13" data-where="anywhere" }
+
+**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+{: .declared-in }
+
+Opens a declared mod affliction for editing. `descr`, `icon`, `growtime`, and stat lines override existing values; `killunit`, `newunits`, and `message` append.
+
+- **name:** Declared affliction name in double quotes. <!-- vale CoE5SE.Reports = NO -->Undeclared names skip the block.<!-- vale CoE5SE.Reports = YES -->
+
+=== ".c5m"
+
+    ```c5m
+    #!@selectaffliction "Marsh Fever"
+    str -2
+    #!@end
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    selectaffliction "Marsh Fever"
+    str -2
+    end
+    ```
+
+### clearaffliction <span class="new-badge">New</span> { #clearaffliction .command data-toc-label="clearaffliction" data-added="3.13" data-where="affliction" }
+
+**Declared in:** [Affliction](where-commands-work.md#affliction) only
+{: .declared-in }
+
+Strips `battleaff`, stat modifiers, `growtime`, and timed outcomes from the open affliction while keeping its name, `descr`, and `icon`. Does not alter weapons or items that apply it.
+
+=== ".c5m"
+
+    ```c5m
+    #!@selectaffliction "Marsh Fever"
+    #!@clearaffliction
+    str -2
+    #!@end
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    selectaffliction "Marsh Fever"
+    clearaffliction
+    str -2
     end
     ```
 
@@ -69,7 +119,7 @@ Sets the affliction's icon on the unit stats screen, declared inside a `newaffli
 - **file:** A 32 x 32 `.tga` or `.png` image in your mod's folder, starting with `./`.
 
 <!-- vale CoE5SE.Reports = NO -->
-Outside a `newaffliction` block, a plain `.c5m` `icon` line is vanilla's 256 x 64 mod banner command (so an icon number or 32 x 32 image triggers Mod Error), while a `#!@icon` or `.c5se` line is ignored. An invalid number or missing file falls back to the Diseased icon, and a conflicting `icon` on a later block with the same name is ignored; all silent failures are logged in `coe5mod.log`.
+Outside an affliction block, a plain `.c5m` `icon` line is vanilla's 256 x 64 mod banner command, while a `#!@icon` or `.c5se` line is left out. An invalid number or missing file falls back to the Diseased icon (shown in the Mod Error box and `coe5mod.log`). A later block's `icon` replaces the earlier one.
 <!-- vale CoE5SE.Reports = YES -->
 
 === ".c5m"
@@ -104,24 +154,194 @@ Outside a `newaffliction` block, a plain `.c5m` `icon` line is vanilla's 256 x 6
     end
     ```
 
+## Stat changes { #stat-changes }
+
+Declare any of these inside a `newaffliction` block to change a unit's stats while it holds the affliction. Each takes a value from `-1000` to `1000`.
+
+| Command | Declared in | While held |
+| --- | --- | --- |
+| `str <value>` | An affliction | Changes Strength and damage bonus. |
+| `morale <value>` | An affliction | Changes Morale. |
+| `mr <value>` | An affliction | Changes Magic Resistance. |
+| `rank <value>` | An affliction | Shifts preferred battle rank, staying within back, middle, and front. |
+| `hp <value>` | An affliction | Changes maximum Hit Points, never below 1. |
+| `armor <value>` | An affliction | Changes Armor. |
+
+=== ".c5m"
+
+    ```c5m
+    #!@newaffliction "Morgul Wound"
+    #!@descr "A splinter of a Morgul-blade works toward the heart."
+    #!@str -2
+    #!@morale -3
+    #!@end
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    newaffliction "Morgul Wound"
+    descr "A splinter of a Morgul-blade works toward the heart."
+    str -2
+    morale -3
+    end
+    ```
+
+## Timed outcomes { #timed-outcomes }
+
+Give an affliction a duration with [`growtime`](#growtime), and optionally run [`killunit`](#killunit), [`newunits`](#affliction-newunits), and [`message`](#message) when it ends. All three require `growtime` in the same block. If the affliction is cured before it ends, none of them run.
+
+### growtime &lt;turns&gt; <span class="new-badge">New</span> { #growtime .command data-toc-label="growtime" data-added="3.13" data-where="affliction monster" }
+
+**Declared in:** [Affliction](where-commands-work.md#affliction), [Monster](where-commands-work.md#monster) (vanilla command)
+{: .declared-in }
+
+Ends the affliction after about this many turns (one turn sooner or later). Any `killunit`, `newunits`, and `message` lines in the block then run in the order written. Without any of them, the affliction simply wears off.
+
+- **turns:** Approximate turns before the affliction ends (1 or more).
+
+=== ".c5m"
+
+    ```c5m
+    #!@growtime 3
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    growtime 3
+    ```
+
+### killunit &lt;dmg&gt; <span class="new-badge">New</span> { #killunit .command data-toc-label="killunit" data-added="3.13" data-where="affliction event" }
+
+**Declared in:** [Affliction](where-commands-work.md#affliction), [Event](where-commands-work.md#event) (vanilla command)
+{: .declared-in }
+
+Deals damage to the afflicted unit when [`growtime`](#growtime) ends, like the event command `killunit`.
+
+- **dmg:** Damage dealt (1 or more). `999` kills almost anything; `9999` or more disregards any special abilities, including immortality.
+
+=== ".c5m"
+
+    ```c5m
+    #!@growtime 3
+    #!@killunit 999
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    growtime 3
+    killunit 999
+    ```
+
+### newunits &lt;player&gt; "&lt;monsters&gt;" <span class="new-badge">New</span> { #affliction-newunits .command data-toc-label="newunits" data-added="3.13" data-where="affliction event" }
+
+**Declared in:** [Affliction](where-commands-work.md#affliction), [Event](where-commands-work.md#event) (vanilla command)
+{: .declared-in }
+
+Spawns units on the afflicted unit's square when [`growtime`](#growtime) ends, like the event command [`newunits`](events.md#newunits).
+
+- **player:** `0` and up for that player, `-2` for the giver, `-3` for the square's owner, or `-4` for the unit's owner.
+- **monsters:** Summoning string in double quotes. Follow with [`addstring`](#affliction-addstring) lines to pick one at random.
+
+The giver (`-2`) is the player of the attacker (weapon), caster (ritual), holder (magic item), or event (`makeaff`). If the giver is unknown or out of the game, the units go to the Independents.
+
+=== ".c5m"
+
+    ```c5m
+    #!@growtime 3
+    #!@killunit 999
+    #!@newunits -2 "Wraith"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    growtime 3
+    killunit 999
+    newunits -2 "Wraith"
+    ```
+
+### addstring "&lt;monsters&gt;" <span class="new-badge">New</span> { #affliction-addstring .command data-toc-label="addstring" data-added="3.13" data-where="affliction event" }
+
+**Declared in:** [Affliction](where-commands-work.md#affliction), [Event](where-commands-work.md#event) (vanilla command)
+{: .declared-in }
+
+Adds another summoning option to the preceding [`newunits`](#affliction-newunits), one string per line.
+
+- **monsters:** Summoning string in double quotes.
+
+### message &lt;player&gt; "&lt;text&gt;" <span class="new-badge">New</span> { #message .command data-toc-label="message" data-added="3.13" data-where="affliction event" }
+
+**Declared in:** [Affliction](where-commands-work.md#affliction), [Event](where-commands-work.md#event) (vanilla command)
+{: .declared-in }
+
+Sends a message titled with the affliction's name when [`growtime`](#growtime) ends, like the event command `message`.
+
+- **player:** Same player numbers as [`newunits`](#affliction-newunits), plus `-1` for everyone. If `-2` has no known giver or the giver is out of the game, no message is sent.
+- **text:** Message text in double quotes.
+
+=== ".c5m"
+
+    ```c5m
+    #!@growtime 3
+    #!@message -4 "The Morgul wound claims its victim, who rises as a Wraith."
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    growtime 3
+    message -4 "The Morgul wound claims its victim, who rises as a Wraith."
+    ```
+
 ## An affliction by string { #by-string }
 
-Vanilla `makeaff`, `cureoneaff`, `+hasaffunithere`, `afftarg` and `affres` take your affliction by string, in place of the number. With a number, the command works as in vanilla.
+Vanilla `dmg`, `makeaff`, `cureoneaff`, `+hasaffunithere`, `afftarg` and `affres` take a custom affliction by string in place of a number. With a number, each command works as in vanilla.
 
 | Command | Declared in | With your affliction |
 | --- | --- | --- |
+| `dmg "<name>" [<chance>]` | A weapon | The hit deals no damage and gives the affliction (`chance` 1 to 100, default 100). If the chance misses, the hit does nothing. |
+| `makeaff "<name>" [<chance>]` | A magic item | At each of the holder's turn starts, rolls this chance (1 to 100, default 100) to give the affliction. Unlike `makeaff <number>`, the affliction stays when the item goes. |
 | `makeaff "<name>"` | An event | Gives the affliction to the target unit. |
 | `cureoneaff "<name>"` | An event | Cures it on the target unit. |
 | `+hasaffunithere <player> "<name>"` | An event | True if player has a unit in the current square that has the affliction. Also sets target unit (player `-1` = any player). |
 | `afftarg "<name>"` | A ritual | Gives the affliction to the target unit. |
 | `cureoneaff "<name>" <chance>` | A ritual | Has this chance of curing it on the target unit, 0 to 100. |
-| `affres "<name>" <chance>` | A monster or magic item | Chance of not receiving the affliction, 0 to 1000. At 100 or more the unit never receives it. The chances of a unit's monster and its items add up. |
+| `affres "<name>" <chance>` | A monster or magic item | Resistance against receiving the affliction (`0` to `1000`; `100`+ grants immunity). Monster and item values are additive. |
+
+When arming a unit with a `dmg "<name>"` weapon, use attack value `0` (such as `meleeweapon 0 "Morgul-knife"` or `rangedweapon 0 ...`); any other number also gives vanilla afflictions. `affres "<name>"` protects against every source, including weapons and magic items. `copyritual` carries a ritual's `afftarg` and `cureoneaff` lines.
 
 <!-- vale CoE5SE.Reports = NO -->
-In a monster, magic item or ritual, declare the affliction above the line, or in a mod that loads first. A line naming an affliction no `newaffliction` declares silently does nothing, and as a trigger it is false (logged in `coe5mod.log`).
+In a weapon, monster, magic item, or ritual, declare the affliction earlier in the file or in an earlier-loaded mod. A line naming an undeclared affliction is skipped (shown in the Mod Error box and `coe5mod.log`), and as a trigger it evaluates to false.
 <!-- vale CoE5SE.Reports = YES -->
 
 === ".c5m"
+
+    On a weapon, armed with attack value 0:
+
+    ```c5m
+    newweapon "Morgul-knife"
+    range 1
+    #!@dmg "Morgul Wound"
+    selectmonster "Witch-king of Angmar"
+    meleeweapon 0 "Morgul-knife"
+    ```
+
+    Or with a 50% chance on hit:
+
+    ```c5m
+    #!@dmg "Morgul Wound" 50
+    ```
+
+    On a magic item (25% chance each turn):
+
+    ```c5m
+    #!@makeaff "Fading" 25
+    ```
+
+    In an event:
 
     ```c5m
     #!@makeaff "Marsh Fever"
@@ -158,6 +378,30 @@ In a monster, magic item or ritual, declare the affliction above the line, or in
     ```
 
 === ".c5se"
+
+    On a weapon, armed with attack value 0:
+
+    ```c5se
+    newweapon "Morgul-knife"
+    range 1
+    dmg "Morgul Wound"
+    selectmonster "Witch-king of Angmar"
+    meleeweapon 0 "Morgul-knife"
+    ```
+
+    Or with a 50% chance on hit:
+
+    ```c5se
+    dmg "Morgul Wound" 50
+    ```
+
+    On a magic item (25% chance each turn):
+
+    ```c5se
+    makeaff "Fading" 25
+    ```
+
+    In an event:
 
     ```c5se
     makeaff "Marsh Fever"
@@ -205,7 +449,40 @@ In a monster, magic item or ritual, declare the affliction above the line, or in
 
     #!@newaffliction "Fading"
     #!@descr "A bearer of one of the Nine Rings. In time it will claim him."
+    #!@morale -1
+    #!@mr -1
+    #!@growtime 6
+    #!@killunit 999
+    #!@newunits -2 "c*Wraith"
+    #!@message -4 "The Ring claims its bearer, who fades into a Wraith."
     #!@end
+
+    #!@newaffliction "Morgul Wound"
+    #!@descr "A splinter of a Morgul-blade works toward the heart."
+    #!@str -2
+    #!@morale -3
+    #!@rank -1
+    #!@growtime 3
+    #!@killunit 999
+    #!@newunits -2 "Wraith"
+    #!@message -4 "The Morgul wound claims its victim, who rises as a Wraith."
+    #!@end
+
+    newweapon "Morgul-knife"
+    range 1
+    #!@dmg "Morgul Wound"
+
+    selectmonster "Witch-king of Angmar"
+    meleeweapon 0 "Morgul-knife"
+
+    newitem "Ring of the Nine"
+    copyspr "Ring of Shadows"
+    rarity 3
+    invisible
+    stealth
+    unaging
+    magicboost 1
+    #!@makeaff "Fading" 25
 
     selectitem "Athelas"
     #!@affres "Marsh Fever" 50
@@ -247,7 +524,40 @@ In a monster, magic item or ritual, declare the affliction above the line, or in
 
     newaffliction "Fading"
     descr "A bearer of one of the Nine Rings. In time it will claim him."
+    morale -1
+    mr -1
+    growtime 6
+    killunit 999
+    newunits -2 "c*Wraith"
+    message -4 "The Ring claims its bearer, who fades into a Wraith."
     end
+
+    newaffliction "Morgul Wound"
+    descr "A splinter of a Morgul-blade works toward the heart."
+    str -2
+    morale -3
+    rank -1
+    growtime 3
+    killunit 999
+    newunits -2 "Wraith"
+    message -4 "The Morgul wound claims its victim, who rises as a Wraith."
+    end
+
+    newweapon "Morgul-knife"
+    range 1
+    dmg "Morgul Wound"
+
+    selectmonster "Witch-king of Angmar"
+    meleeweapon 0 "Morgul-knife"
+
+    newitem "Ring of the Nine"
+    copyspr "Ring of Shadows"
+    rarity 3
+    invisible
+    stealth
+    unaging
+    magicboost 1
+    makeaff "Fading" 25
 
     selectitem "Athelas"
     affres "Marsh Fever" 50
