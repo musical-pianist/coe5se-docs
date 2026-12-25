@@ -246,6 +246,7 @@ Commands from other pages that work after `newclass` or `selectclass`.
 | [`recxcom`](recruitment.md#recxcom) | Recruitment Bonuses | Adds a commander to the previous recruitment offer for the same price. Following recxunits join its squad. |
 | [`recname`](recruitment.md#recname) | Recruitment Bonuses | Display name for the previous recruitment offer (up to 47 characters). Required whenever recxunits or recxcom is used. |
 | [`recvariant`](recruitment.md#recvariant) | Recruitment Bonuses | Opens a selectable variant for the previous recruitment offer. Players cycle variants by price; all cost the same. |
+| [`recnobase`](recruitment.md#recnobase) | Recruitment Bonuses | Drops the base offer's units so only recxunits and recxcom are recruited for the same price. Applies per variant or offer; 0 restores. |
 | [`startplane`](planes.md#planereq) | Planes | Takes the plane's name where vanilla takes its number. |
 | [`selectblesspool`](blessing-pools.md#selectblesspool) | Blessing Pools | Inside a class block: selects a pool (custom, "Blessed", "Dark Blessing", or "Magic Tattoo") to customize for that class alone. |
 

@@ -369,7 +369,7 @@ After `recterr -81` to `-84`, the previous entry in the recruitment list can als
 
 Bundle additional troops or commanders into one recruitment offer at a single price, or define selectable variants. Declare immediately after `addunitrec`, `addmercrec`, or `addcomrec` in a class or `selectterr` block (`clearrec` removes them with their offers).
 
-Any offer using `recxunits` or `recxcom` (including inside variants) **requires [`recname`](#recname)**; otherwise players receive only the base offer. The recruit row displays up to three sprites (base unit plus the first two added types) and the total headcount, with the full roster on hover.
+Any offer using `recxunits` or `recxcom` (including inside variants) **requires [`recname`](#recname)**; otherwise players receive only the base offer. The recruit row displays up to three sprites (the first three unit types in the offer) and the total headcount, with the full roster on hover.
 
 ### recxunits "&lt;monster&gt;" &lt;nbr&gt; <span class="new-badge">New</span> { #recxunits .command data-toc-label="recxunits" data-added="3.13" data-where="class terrain" }
 
@@ -450,7 +450,7 @@ Sets the offer's display name on the Recruit screen and monthly Recruitment Offe
 **Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
 {: .declared-in }
 
-Opens a selectable variant of the preceding offer at the same price. Following `recxunits` and `recxcom` lines belong to this variant; lines before the first `recvariant` apply to all variants. Players cycle variants via arrows beside the price (AI selects at random).
+Opens a selectable variant of the preceding offer at the same price. Following `recxunits`, `recxcom`, and `recnobase` lines belong to this variant; lines before the first `recvariant` apply to all variants. Players cycle variants via arrows beside the price (AI selects at random).
 
 - **name:** Variant label in double quotes. Reusing a name appends to that variant.
 
@@ -476,11 +476,52 @@ Opens a selectable variant of the preceding offer at the same price. Following `
     recxunits "Archer" 5
     ```
 
+### recnobase <span class="new-badge">New</span> { #recnobase .command data-toc-label="recnobase" data-added="3.14" data-where="class terrain" }
+
+**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+{: .declared-in }
+
+Drops the base offer's units so only [`recxunits`](#recxunits) and [`recxcom`](#recxcom) are recruited for the same price (still requires [`recname`](#recname)). Under [`recvariant`](#recvariant), applies to that variant; above the first `recvariant`, applies to all variants (`recnobase 0` restores the base offer).
+
+On `addcomrec`, the first `recxcom` replaces the base commander and following `recxunits` join its squad. Requires at least one `recxunits` or `recxcom` line, or the base offer is sold with a Mod Error.
+
+=== ".c5m"
+
+    ```c5m
+    #!@selectclass "Baron"
+    addunitrec "Spearman" 100 10 50 0 5
+    #!@recname "Baron's Muster"
+    #!@recvariant "Spears"
+    #!@recvariant "Lances"
+    #!@recnobase
+    #!@recxunits "Knight" 4
+    #!@recvariant "Bows"
+    #!@recnobase
+    #!@recxunits "Archer" 9
+    #!@recxunits "Crossbowman" 1
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    selectclass "Baron"
+    addunitrec "Spearman" 100 10 50 0 5
+    recname "Baron's Muster"
+    recvariant "Spears"
+    recvariant "Lances"
+    recnobase
+    recxunits "Knight" 4
+    recvariant "Bows"
+    recnobase
+    recxunits "Archer" 9
+    recxunits "Crossbowman" 1
+    ```
+
 ## Terrain Recruitment { #terrain-recruitment }
 
 Give any terrain recruitment offers for every class, like Fortified Hoburg's Hoburg Militia and Hoburg Slingers or Baron's Castle's Pikeneers. Inside a `selectterr` block (vanilla or custom, `500` to `1999`), `addunitrec`, `addmercrec` and `addcomrec` add offers with the same arguments as in a class list. Only terrains with `citadel` allow recruitment.
 
-The commands after an offer change it as in a class list: `recxcost`, `templerec`, `libraryrec`, `atavirec`, [`terrainrec`](#terrainrec), `reclimiter` (including CoE5SE bonus numbers), `recterr`, [`humanrec`](#humanrec), [`nogathererrec`](#nogathererrec), [`priestrec`](#priestrec), [`recxunits`](#recxunits), [`recxcom`](#recxcom), [`recname`](#recname), and [`recvariant`](#recvariant). `clearrec` removes every offer for that terrain, vanilla offers included, keeping only offers added after it.
+The commands after an offer change it as in a class list: `recxcost`, `templerec`, `libraryrec`, `atavirec`, [`terrainrec`](#terrainrec), `reclimiter` (including CoE5SE bonus numbers), `recterr`, [`humanrec`](#humanrec), [`nogathererrec`](#nogathererrec), [`priestrec`](#priestrec), [`recxunits`](#recxunits), [`recxcom`](#recxcom), [`recname`](#recname), [`recvariant`](#recvariant), and [`recnobase`](#recnobase). `clearrec` removes every offer for that terrain, vanilla offers included, keeping only offers added after it.
 
 Each month, an offer rolls for every player holding a citadel of that terrain, or for every player at 100% chance or higher. A player who already has an offer for that monster this month (from class, standard, mercenary, hero, wizard or earlier terrain offers) skips it. The terrain recruitment list holds 99 offers in total across all mods (44 used by vanilla).
 

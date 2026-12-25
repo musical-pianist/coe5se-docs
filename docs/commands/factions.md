@@ -936,7 +936,7 @@ CoE5SE assigns each custom faction a player slot at game start. Vanilla commands
 | `wanderattack`, `revertowner` | Monster |
 | `playercolor` | Anywhere (outside events) |
 | `squareowner`, `armyowner`, `player`, `class`, `humanplayer`, `aiplayer`, `hascom`, `hascomhere`, `ownsloc`, `ownsloctarg`, `hasunit`, `hasunithere`, `hasitem`, `hasitemhere`, `hasaffunithere`, `minunits`, `minunitshere` | Event (`+` or `-` trigger) |
-| `newunits`, `addresources`, `message`, `promoteunits`, `reveal`, `changeowner` | Event (action) |
+| [`newunits`](events.md#newunits), `addresources`, `message`, `promoteunits`, `reveal`, `changeowner` | Event (action) |
 
 === ".c5m"
 

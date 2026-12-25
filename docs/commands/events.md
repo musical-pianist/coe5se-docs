@@ -342,13 +342,13 @@ Commands from other pages that work inside a `playerevent` or `squareevent`.
 | [`+setting`](mod-settings.md#setting) | Mod Settings | Requires the setting to be enabled (or bound to a key, for a `key` setting) for the event to run. `-setting` checks the opposite. Declare inside an event in your `.c5se` or `.c5m`. Naming an undeclared setting fails the event and shows in the Mod Error box. |
 | [`+plane`](planes.md#planereq), [`-plane`](planes.md#planereq), [`randloc`](planes.md#planereq), [`+minterrains`](planes.md#planereq), [`-minterrains`](planes.md#planereq), [`+minunits`](planes.md#planereq), [`-minunits`](planes.md#planereq) | Planes | Takes the plane's name where vanilla takes its number. |
 | [`squareowner`](factions.md#names), [`armyowner`](factions.md#names), [`player`](factions.md#names), [`class`](factions.md#names), [`humanplayer`](factions.md#names), [`aiplayer`](factions.md#names), [`hascom`](factions.md#names), [`hascomhere`](factions.md#names), [`ownsloc`](factions.md#names), [`ownsloctarg`](factions.md#names), [`hasunit`](factions.md#names), [`hasunithere`](factions.md#names), [`hasitem`](factions.md#names), [`hasitemhere`](factions.md#names), [`hasaffunithere`](factions.md#names), [`minunits`](factions.md#names), [`minunitshere`](factions.md#names) | Factions | Takes the faction's name where vanilla takes the player number. |
-| [`newunits`](factions.md#names), [`addresources`](factions.md#names), [`message`](factions.md#names), [`promoteunits`](factions.md#names), [`reveal`](factions.md#names), [`changeowner`](factions.md#names) | Factions | Takes the faction's name where vanilla takes the player number. |
+| [`addresources`](factions.md#names), [`message`](factions.md#names), [`promoteunits`](factions.md#names), [`reveal`](factions.md#names), [`changeowner`](factions.md#names) | Factions | Takes the faction's name where vanilla takes the player number. |
 | [`spellweapon`](spell-paths.md#spellweapon) | Spell Paths | Permanently teaches the target unit (or each matched square's target unit in a `squareevent`). |
 | [`putcorpses`](corpses.md#putcorpses) | Corpses | Creates corpses of the given type on the event's target square, or on every matched square of a `squareevent`. |
 | [`+mincorpses`](corpses.md#mincorpses), [`removecorpses`](corpses.md#mincorpses) | Corpses | With a type: +mincorpses, -mincorpses and removecorpses count and take only that type. |
-| [`makeaff "<name>"`](afflictions.md#by-string) | Afflictions | Gives the affliction to the target unit. |
-| [`cureoneaff "<name>"`](afflictions.md#by-string) | Afflictions | Cures it on the target unit. |
-| [`+hasaffunithere <player> "<name>"`](afflictions.md#by-string) | Afflictions | True if player has a unit in the current square that has the affliction. Also sets target unit (player `-1` = any player). |
+| [`makeaff "<name>"`](afflictions.md#by-string) | Afflictions | Gives the target the affliction. |
+| [`+hasaffunithere <player> "<name>"`](afflictions.md#by-string) | Afflictions | True if the player has a unit with this affliction on the square. Selects a matching unit as the target. Use `-1` for any player. |
+| [`cureoneaff "<name>"`](afflictions.md#by-string) | Afflictions | Cures the target of this affliction. |
 
 <!-- vale Microsoft.Negative = YES -->
 

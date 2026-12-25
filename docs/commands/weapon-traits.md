@@ -778,7 +778,7 @@ Commands from other pages that work after `newweapon` or `selectweapon`.
 
 | Command | Page | On a weapon |
 | --- | --- | --- |
-| [`dmg "<name>" [<chance>]`](afflictions.md#by-string) | Afflictions | The hit deals no damage and gives the affliction (`chance` 1 to 100, default 100). If the chance misses, the hit does nothing. |
+| [`dmg "<name>" [<chance>]`](afflictions.md#by-string) | Afflictions | On a hit, gives the target the affliction without dealing damage. Chance 1 to 100%, default 100%. If the roll fails, the hit does nothing. |
 | [`noexplode`](noexplode.md#noexplode) | Exploding Dice | Caps the weapon's damage die. A spell, a monster's attack and a magic item get it through their weapon. |
 
 <!-- vale Microsoft.Negative = YES -->

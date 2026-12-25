@@ -5,7 +5,7 @@ status: new
 
 # Monster Traits
 
-Give monsters extra traits like Small, Combat Caster, Hates, or Forest and Jungle Move, customize equipment slots, group alternate forms into one unique monster, split on death, build a Triple Entity, or resize battlefield tokens up to 12 x 12 squares. You can also strip individual traits without clearing the rest.
+Give monsters extra traits like Small, Combat Caster, Hates, or Forest and Jungle Move, add a commander order to remove enemy enchantments, customize equipment slots, group alternate forms into one unique monster, split on death, build a Triple Entity, or resize battlefield tokens up to 12 x 12 squares. You can also strip individual traits without clearing the rest.
 
 Declare these after `newmonster` or `selectmonster`. Commands that also work on magic items list **Magic item** under **Declared in**. `copystats` affects every command on this page, and `clearspec` removes all of them except [`forest`](#forest) and [`jungle`](#jungle), which use `clearmove` instead (as vanilla keeps movement commands separate). Adding `0` after a trait removes it from the monster or magic item (for example, `small 0`); the same `0` removes a flag from a weapon, terrain, or ritual. CoE5SE also supports `0` on these vanilla traits:
 
@@ -580,6 +580,68 @@ Writing `0` picks Elysium instead of removing this ability. To remove it, use `c
     banishplane
     ```
 
+## Commander orders
+
+### disenchant <span class="new-badge">New</span> { #disenchant .command data-toc-label="disenchant" data-added="3.14" data-where="monster item" }
+
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+{: .declared-in }
+
+Gives the commander (or magic item holder) a 3 action point commander order that removes every enemy enchantment and guild on its square (friendly and allied ones stay). Always succeeds, costs nothing if there is nothing to remove, and AI commanders use it too. `disenchant 0` removes it. For a per-enchantment version usable by any enemy commander, see [`disenchantable`](ritual-effects.md#disenchantable).
+
+=== ".c5m"
+
+    On:
+
+    ```c5m
+    #!@disenchant
+    ```
+
+    Or off, on a unit that has it:
+
+    ```c5m
+    #!@disenchant 0
+    ```
+
+=== ".c5se"
+
+    On:
+
+    ```c5se
+    disenchant
+    ```
+
+    Or off, on a unit that has it:
+
+    ```c5se
+    disenchant 0
+    ```
+
+### disenchantname "&lt;name&gt;" <span class="new-badge">New</span> { #disenchantname .command data-toc-label="disenchantname" data-added="3.14" data-where="monster item ritual" }
+
+**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item), [Ritual](where-commands-work.md#ritual)
+{: .declared-in }
+
+Renames the [`disenchant`](#disenchant) or [`disenchantable`](ritual-effects.md#disenchantable) order from `Disenchant`. Declare in the same monster, magic item, or ritual block.
+
+- **name:** Order name in double quotes ([length limit](limits.md#monster-traits)).
+
+=== ".c5m"
+
+    ```c5m
+    selectmonster "Grey Wizard"
+    #!@disenchant
+    #!@disenchantname "Break the Spell"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    selectmonster "Grey Wizard"
+    disenchant
+    disenchantname "Break the Spell"
+    ```
+
 ## Splitting and Triple Entity
 
 ### split "&lt;monster&gt;" <span class="new-badge">New</span> { #split .command data-toc-label="split" data-added="3.13" data-where="monster" }
@@ -881,7 +943,7 @@ Makes every equipped weapon item after the first add a new attack instead of rep
 
 Like vanilla `unique`, but every monster with the same group name counts as one unique monster: there can only be one of the group in the entire world.
 
-Switch a living unit between forms in the group with a ritual's `transformtarg` or `promotion`. As with vanilla `unique`, recruiting, summoning, or spawning another member via events moves the living unit to the new square under the new owner. It then transforms into the new form and loses its items, experience, and afflictions.
+Switch a living unit between forms in the group with a ritual's `transformtarg` or `promotion`. As with vanilla `unique`, recruiting another member, spawning it with `farsummon` or event `newunits`, or summoning it without `c*` moves the living unit to the new square under the new owner in the new form, losing its items, experience, and afflictions. A `summoning` with `c*` brings the living unit over as it is, keeping its current form, items, experience, and afflictions. Any `summoning` (with or without `c*`) only pulls a living member that is on another plane and not owned by any player; if it is on the caster's plane or owned by any player, the summoning fails.
 
 Monsters in a group do not need a separate `unique` line, though keeping `unique` lets the mod still work without CoE5SE (where each monster acts as a separate unique).
 
@@ -911,7 +973,7 @@ Monsters in a group do not need a separate `unique` line, though keeping `unique
 
 ## Battlefield size
 
-### battlesize &lt;width&gt; &lt;height&gt; <span class="new-badge">New</span> { #battlesize .command data-toc-label="battlesize" data-added="3.7" data-where="monster" }
+### battlesize &lt;width&gt; &lt;height&gt; { #battlesize .command data-toc-label="battlesize" data-added="3.7" data-where="monster" }
 
 **Declared in:** [Monster](where-commands-work.md#monster) only
 {: .declared-in }
@@ -971,7 +1033,8 @@ Commands from other pages that work after `newmonster` or `selectmonster`.
 | [`healarmy`](army-healing.md#healarmy) | Army Healing | This monster heals units with the trait in its army between turns, with no path level needed. |
 | [`bypassnoheal`](army-healing.md#bypassnoheal) | Army Healing | Follows heal<trait>army or healarmy: also heals noheal units (such as Longdead). |
 | [`corpsetype`](corpses.md#corpsekind) | Corpses | Sets the corpse the active monster leaves when it dies, whatever its traits. |
-| [`affres "<name>" <chance>`](afflictions.md#by-string) | Afflictions | Resistance against receiving the affliction (`0` to `1000`; `100`+ grants immunity). Monster and item values are additive. |
+| [`affres "<name>" <chance>`](afflictions.md#by-string) | Afflictions | Gives the unit a percentage chance to resist this affliction from any source. Values range from `0` to `1000`. |
+| [`startaff`](afflictions.md#startaff) | Afflictions | On a monster: gives every unit created this custom or vanilla affliction by name (0 to 100%, default 100%). Multiple lines stack. |
 | [`spawnoffs`](monster-names.md#spawnoffs) and the rest | Monsters and Rituals by Name | Takes a monster's name in double quotes where vanilla takes an offset. The monster must exist before this line. |
 
 <!-- vale Microsoft.Negative = YES -->
@@ -989,6 +1052,10 @@ Commands from other pages that work after `newmonster` or `selectmonster`.
     selectmonster "Elven Mage"
     #!@combatcaster
     #!@hates 6
+
+    selectmonster "Grey Wizard"
+    #!@disenchant
+    #!@disenchantname "Break the Spell"
 
     newmonster "Mirkwood Spider"
     copystats "Giant Spider"
@@ -1082,6 +1149,10 @@ Commands from other pages that work after `newmonster` or `selectmonster`.
     selectmonster "Elven Mage"
     combatcaster
     hates 6
+
+    selectmonster "Grey Wizard"
+    disenchant
+    disenchantname "Break the Spell"
 
     newmonster "Mirkwood Spider"
     copystats "Giant Spider"

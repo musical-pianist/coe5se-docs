@@ -44,6 +44,7 @@ Every cap CoE5SE sets, in one place. It covers what all enabled mods can add tog
 | --- | --- |
 | [`tag`](monster-traits.md#tag) | 31 characters in a tag's name |
 | [`uniquegroup`](monster-traits.md#uniquegroup) | 31 characters in a group's name |
+| [`disenchantname`](monster-traits.md#disenchantname) | 16 characters in an order's name |
 | [`itemslots`](monster-traits.md#itemslots) | 20 item slots on a monster |
 | [`itemslots`](monster-traits.md#itemslots) | 16 attacks a monster makes, its weapon items' included (the game's) |
 

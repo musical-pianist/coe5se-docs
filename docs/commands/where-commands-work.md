@@ -48,6 +48,7 @@ Each place in **Declared in** matches the start command above the line.
 | [`aionlyplane`](planes.md#planereq) | Planes | Ritual only |
 | [`aiplayer`](factions.md#names) | Factions | Event only |
 | [`alterterrain`](events.md#alterterrain) | Event Logic | Event only |
+| [`andterr`](ritual-effects.md#andterr) | Ritual Effects | Ritual only |
 | [`armor <value>`](afflictions.md#stat-changes) | Afflictions | Affliction only |
 | [`armyowner`](factions.md#names) | Factions | Event only |
 | [`atavirec`](recruitment.md#atavirec) | Recruitment Bonuses | Class, Terrain |
@@ -93,13 +94,18 @@ Each place in **Declared in** matches the start command above the line.
 | [`default`](mod-settings.md#default) | Mod Settings | Setting only |
 | [`descr`](blessing-pools.md#descr) | Blessing Pools | Blessing pool, Monster (vanilla command), Magic item (vanilla command), Ritual (vanilla command) |
 | [`disableevent`](events.md#disableevent) | Event Logic | Anywhere |
+| [`disenchant`](monster-traits.md#disenchant) | Monster Traits | Monster, Magic item |
+| [`disenchantable`](ritual-effects.md#disenchantable) | Ritual Effects | Ritual only |
+| [`disenchantname`](monster-traits.md#disenchantname) | Monster Traits | Monster, Magic item, Ritual |
 | [`dmg "<name>" [<chance>]`](afflictions.md#by-string) | Afflictions | Weapon only |
 | [`doesntaffect`](weapon-traits.md#doesntaffect) | Weapon Traits | Weapon only |
 | [`doubledmgvs`](weapon-traits.md#doubledmgvs) | Weapon Traits | Weapon only |
 | [`else`](events.md#else) | Event Logic | Event only |
 | [`elseif`](events.md#elseif) | Event Logic | Event only |
 | [`enchadventurer`](ritual-effects.md#enchadventurer) | Ritual Effects | Ritual only |
+| [`enchaff`](ritual-effects.md#enchaff) | Ritual Effects | Ritual only |
 | [`enchbrigand`](ritual-effects.md#enchbrigand) | Ritual Effects | Ritual only |
+| [`enchenemyaff`](ritual-effects.md#enchenemyaff) | Ritual Effects | Ritual only |
 | [`enchenemygold`](ritual-effects.md#enchenemygold) | Ritual Effects | Ritual only |
 | [`enchenemyiron`](ritual-effects.md#enchenemyiron) | Ritual Effects | Ritual only |
 | [`enchenemysummon`](ritual-effects.md#enchenemysummon) | Ritual Effects | Ritual only |
@@ -262,7 +268,6 @@ Each place in **Declared in** matches the start command above the line.
 | [`newspritepack`](terrain-scatter.md#newspritepack) | Terrain Scatter | Anywhere |
 | [`newunits`](afflictions.md#affliction-newunits) | Afflictions | Affliction, Event (vanilla command) |
 | [`newunits`](events.md#newunits) | Event Logic | Event only |
-| [`newunits`](factions.md#names) | Factions | Event only |
 | [`newvfx`](weapon-traits.md#newvfx) | Weapon Traits | Anywhere |
 | [`noenchherereq`](ritual-effects.md#noenchherereq) | Ritual Effects | Ritual only |
 | [`noexplode`](noexplode.md#noexplode) | Exploding Dice | Weapon, Ritual, Anywhere |
@@ -277,6 +282,8 @@ Each place in **Declared in** matches the start command above the line.
 | [`option`](mod-settings.md#option) | Mod Settings | Setting only |
 | [`optiontip`](mod-settings.md#optiontip) | Mod Settings | Setting only |
 | [`or`](events.md#or) | Event Logic | Event only |
+| [`ornearby`](ritual-effects.md#ornearby) | Ritual Effects | Ritual only |
+| [`orterr`](ritual-effects.md#orterr) | Ritual Effects | Ritual only |
 | [`ownsloc`](factions.md#names) | Factions | Event only |
 | [`ownsloctarg`](factions.md#names) | Factions | Event only |
 | [`parent`](mod-settings.md#parent) | Mod Settings | Setting only |
@@ -327,6 +334,7 @@ Each place in **Declared in** matches the start command above the line.
 | [`reanimateinto`](weapon-traits.md#reanimateinto) | Weapon Traits | Weapon only |
 | [`reclimiter`](recruitment.md#reclimiter) | Recruitment Bonuses | Class, Terrain |
 | [`recname`](recruitment.md#recname) | Recruitment Bonuses | Class, Terrain |
+| [`recnobase`](recruitment.md#recnobase) | Recruitment Bonuses | Class, Terrain |
 | [`recvariant`](recruitment.md#recvariant) | Recruitment Bonuses | Class, Terrain |
 | [`recxcom`](recruitment.md#recxcom) | Recruitment Bonuses | Class, Terrain |
 | [`recxunits`](recruitment.md#recxunits) | Recruitment Bonuses | Class, Terrain |
@@ -336,6 +344,7 @@ Each place in **Declared in** matches the start command above the line.
 | [`remsquareench`](ritual-effects.md#remsquareench) | Ritual Effects | Ritual only |
 | [`requires`](mod-loading.md#requires) | Mod Loading | Anywhere |
 | [`restart`](mod-settings.md#restart) | Mod Settings | Setting only |
+| [`resurrect`](ritual-effects.md#resurrect) | Ritual Effects | Ritual only |
 | [`reveal`](factions.md#names) | Factions | Event only |
 | [`revertowner`](factions.md#names) | Factions | Monster only |
 | [`ritualmenu`](ritual-effects.md#ritualmenu) | Ritual Effects | Ritual only |
@@ -368,6 +377,7 @@ Each place in **Declared in** matches the start command above the line.
 | [`split`](monster-traits.md#split) | Monster Traits | Monster only |
 | [`squareench`](ritual-effects.md#squareench) | Ritual Effects | Ritual only |
 | [`squareowner`](factions.md#names) | Factions | Event only |
+| [`startaff`](afflictions.md#startaff) | Afflictions | Monster only |
 | [`startplane`](planes.md#planereq) | Planes | Class only |
 | [`str <value>`](afflictions.md#stat-changes) | Afflictions | Affliction only |
 | [`tag`](monster-traits.md#tag) | Monster Traits | Monster, Magic item |

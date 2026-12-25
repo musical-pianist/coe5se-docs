@@ -547,6 +547,8 @@ Commands from other pages that work after `newitem` or `selectitem`.
 | [`homeplane`](monster-traits.md#homeplane) | Monster Traits | Reforms the slain holder on that plane as an independent; slain in battle, the item stays behind as loot. |
 | [`reformplane`](monster-traits.md#reformplane) | Monster Traits | Reforms the slain holder on that plane under its owner's control; slain in battle, the item stays behind as loot. |
 | [`banishplane`](monster-traits.md#banishplane) | Monster Traits | Sends a banished unit (with banishsurv) to this plane and prevents banishment while there. Writing 0 picks Elysium. |
+| [`disenchant`](monster-traits.md#disenchant) | Monster Traits | Gives commanders an order (3 AP) that removes all enemy enchantments and guilds on their square. AI uses it too. 0 removes. |
+| [`disenchantname`](monster-traits.md#disenchantname) | Monster Traits | Sets the label of a disenchant or disenchantable order (up to 16 characters; defaults to Disenchant). Declare on the same monster, item, or ritual. |
 | [`tag`](monster-traits.md#tag) | Monster Traits | Tags the magic item itself, not the unit holding it, for [`randitemloc`](ritual-effects.md#randitemloc). |
 | [`killres`](immunities.md#killres), [`polymorphres`](immunities.md#polymorphres), [`petrifyres`](immunities.md#petrifyres), [`feebleres`](immunities.md#feebleres) | Immunities | Gives the holder the immunity. |
 | [`holy`](blessing-pools.md#holy) | Blessing Pools | Grants this pool's blessings to the holder while equipped. |
@@ -556,8 +558,8 @@ Commands from other pages that work after `newitem` or `selectitem`.
 | [`heal<trait>army`](army-healing.md#heal-trait-army) | Army Healing | The holder heals units with the trait in its army between turns, with no path level needed. |
 | [`healarmy`](army-healing.md#healarmy) | Army Healing | The holder heals units with the trait in its army between turns, with no path level needed. |
 | [`bypassnoheal`](army-healing.md#bypassnoheal) | Army Healing | Follows heal<trait>army or healarmy: also heals noheal units (such as Longdead). |
-| [`makeaff "<name>" [<chance>]`](afflictions.md#by-string) | Afflictions | At each of the holder's turn starts, rolls this chance (1 to 100, default 100) to give the affliction. Unlike `makeaff <number>`, the affliction stays when the item goes. |
-| [`affres "<name>" <chance>`](afflictions.md#by-string) | Afflictions | Resistance against receiving the affliction (`0` to `1000`; `100`+ grants immunity). Monster and item values are additive. |
+| [`makeaff "<name>" [<chance>]`](afflictions.md#by-string) | Afflictions | The holder has a 1 to 100% chance of getting the affliction at the start of each turn (default 100%). |
+| [`affres "<name>" <chance>`](afflictions.md#by-string) | Afflictions | Gives the unit a percentage chance to resist this affliction from any source. Values range from `0` to `1000`. |
 
 <!-- vale Microsoft.Negative = YES -->
 

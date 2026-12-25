@@ -137,6 +137,105 @@ Ritual cannot be cast more than this number of times per commander. Unlike `forg
     castermaxcast 1
     ```
 
+### orterr &lt;terrain nbr&gt;... <span class="new-badge">New</span> { #orterr .command data-toc-label="orterr" data-added="3.14" data-where="ritual" }
+
+**Declared in:** [Ritual](where-commands-work.md#ritual) only
+{: .declared-in }
+
+Adds alternative terrains to the last `terr` or [`andterr`](#andterr) above it. List numbers separated by spaces, on separate `orterr` lines, or both.
+
+- **terrain nbr:** A terrain number or negative terrain group (including custom groups; see Negative Terrain Numbers in ["Monster Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=24)). <!-- vale CoE5SE.Reports = NO -->Invalid numbers (including `-1`) skip the line with a warning.<!-- vale CoE5SE.Reports = YES -->
+
+=== ".c5m"
+
+    Cast in a greater mine (-12), gem deposit (-30), or Old Battlefield (19).
+
+    ```c5m
+    terr -12
+    #!@orterr -30 19
+    ```
+
+=== ".c5se"
+
+    Cast in a greater mine (-12), gem deposit (-30), or Old Battlefield (19).
+
+    ```c5se
+    terr -12
+    orterr -30 19
+    ```
+
+### andterr &lt;terrain nbr&gt; <span class="new-badge">New</span> { #andterr .command data-toc-label="andterr" data-added="3.14" data-where="ritual" }
+
+**Declared in:** [Ritual](where-commands-work.md#ritual) only
+{: .declared-in }
+
+Adds another terrain requirement to the caster's square. The square must match `terr` and every `andterr` (plus any [`orterr`](#orterr) alternatives beneath each).
+
+- **terrain nbr:** One terrain or terrain group number, as for [`orterr`](#orterr). Use a separate line per requirement.
+
+=== ".c5m"
+
+    A temple (-2) or library (-3) in Elysium (-98) or Hades (-78).
+
+    ```c5m
+    terr -2
+    #!@orterr -3
+    #!@andterr -98
+    #!@orterr -78
+    ```
+
+=== ".c5se"
+
+    A temple (-2) or library (-3) in Elysium (-98) or Hades (-78).
+
+    ```c5se
+    terr -2
+    orterr -3
+    andterr -98
+    orterr -78
+    ```
+
+### ornearby &lt;terrain nbr&gt;... <span class="new-badge">New</span> { #ornearby .command data-toc-label="ornearby" data-added="3.14" data-where="ritual" }
+
+**Declared in:** [Ritual](where-commands-work.md#ritual) only
+{: .declared-in }
+
+Adds alternative terrains to the last `nearby` or `nonearby` requirement above it in the same ritual block, at the same range. For `nearby`, any listed terrain satisfies it; for `nonearby`, none may be in range.
+
+- **terrain nbr:** One or more terrain or terrain group numbers, as for [`orterr`](#orterr). <!-- vale CoE5SE.Reports = NO -->Invalid numbers (including `-1`), or no nearby check above it in the block, skip the line with a warning.<!-- vale CoE5SE.Reports = YES -->
+
+=== ".c5m"
+
+    Within 3 squares of a port (-93), town, or city (-28).
+
+    ```c5m
+    nearby3req -93
+    #!@ornearby -28
+    ```
+
+    Or with no town, city (-28), or citadel (-23) within 3 squares.
+
+    ```c5m
+    nonearby3req -28
+    #!@ornearby -23
+    ```
+
+=== ".c5se"
+
+    Within 3 squares of a port (-93), town, or city (-28).
+
+    ```c5se
+    nearby3req -93
+    ornearby -28
+    ```
+
+    Or with no town, city (-28), or citadel (-23) within 3 squares.
+
+    ```c5se
+    nonearby3req -28
+    ornearby -23
+    ```
+
 ### randitemloc <item> <span class="new-badge">New</span> { #randitemloc .command data-toc-label="randitemloc" data-added="3.9" data-where="ritual" }
 
 **Declared in:** [Ritual](where-commands-work.md#ritual) only
@@ -238,6 +337,49 @@ When the commander knows only one of the menu's rituals, the ritual screen lists
     ritualmenu "Elven Treasures"
     ```
 
+### resurrect <span class="new-badge">New</span> { #resurrect .command data-toc-label="resurrect" data-added="3.14" data-where="ritual" }
+
+**Declared in:** [Ritual](where-commands-work.md#ritual) only
+{: .declared-in }
+
+Lets a `summoning` or `farsummon` ritual revive a dead `unique` monster as the same unit (without `resurrect`, `summoning` fails and `farsummon` creates a new one). Does nothing without `summoning` or `farsummon`. `copyritual` carries it; `resurrect 0` removes it.
+
+The unit returns at full Hit Points for the caster's player (on the caster's square for `summoning`, target square for `farsummon`), keeping its experience, kills, afflictions, magic paths (including learned ones), and spells, plus a commander's name, known rituals, and insanity. Dropped items do not return. Commanders return as commanders and non-commanders as non-commanders regardless of `c*`.
+
+The unit must die as that monster or another member of its [`uniquegroup`](monster-traits.md#uniquegroup) (which returns as the summoned monster). If a killing blow or transform turns it into another monster outside the group, or the game creates a temporary copy while it is dead (viewing its unit stats from a recruit offer, or a battle summon), the ritual creates a fresh unit instead. Living uniques follow vanilla rules, never-created ones spawn fresh, and non-`unique` units are unaffected.
+
+=== ".c5m"
+
+    ```c5m
+    newmonster "Lord Aldric"
+    copystats "Grand Necromancer"
+    copyspr "Grand Necromancer"
+    unique 1
+
+    newritual "Recall Lord Aldric"
+    descr "Summons Lord Aldric, or calls him back from death with his spells and rituals intact."
+    level 3
+    summoning
+    addstring "c*Lord Aldric"
+    #!@resurrect
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    newmonster "Lord Aldric"
+    copystats "Grand Necromancer"
+    copyspr "Grand Necromancer"
+    unique 1
+
+    newritual "Recall Lord Aldric"
+    descr "Summons Lord Aldric, or calls him back from death with his spells and rituals intact."
+    level 3
+    summoning
+    addstring "c*Lord Aldric"
+    resurrect
+    ```
+
 ### tripleentityrejoin <span class="new-badge">New</span> { #tripleentityrejoin .command data-toc-label="tripleentityrejoin" data-added="3.13" data-where="ritual" }
 
 **Declared in:** [Ritual](where-commands-work.md#ritual) only
@@ -265,48 +407,139 @@ Summons the caster's other two [`tripleentity`](monster-traits.md#tripleentity) 
 
 ## Custom enchantments { #enchantments }
 
-Create named square enchantments (like guilds) and set their monthly income, summons, recruits, and defenses. Enchantment names (1 to 63 characters) are shared across all mods. Put monthly effect lines on the ritual that creates the enchantment; a player can't cast that ritual twice on the same square. If you copy an enchantment ritual with `copyritual`, clear the copied enchantment with `squareench 0`, `guildsquareench 0`, or `incsquareench 0` before setting a new name.
+Create square enchantments that summon troops, fortify villages or change a settlement's income depending on who holds it. CoE5SE adds mod commands for monthly effects already in CoE5.
 
 ### squareench, guildsquareench, incsquareench, remsquareench, enchherereq, noenchherereq, purgeguilds, enchhide <span class="new-badge">New</span> { #enchantment-setup .command data-toc-label="Enchantment setup" data-added="3.13" data-where="ritual" data-toc-rows="squareench guildsquareench incsquareench remsquareench enchherereq noenchherereq purgeguilds enchhide" }
 
 **Declared in:** [Ritual](where-commands-work.md#ritual) only
 {: .declared-in }
 
-Place, require, or remove named enchantments. The first six also accept a vanilla enchantment number; `squareench 0`, `guildsquareench 0`, `incsquareench 0`, and `enchherereq 0` clear those lines.
+In `squareench "Harvest Shrine"`, the name identifies the enchantment. It goes on the ritual's target square, by default the caster's square. Vanilla `squareench` uses a [number](#vanilla-enchantments) in place of the name.
 
-| Command | On square or cast |
+- **name:** 1 to 63 characters in double quotes. The first use of a name in any mod defines the enchantment. Two mods using the same name refer to the same enchantment.
+
+A square can have several enchantments. A player can normally place each named enchantment only once per square.
+
+| Command | Effect on the ritual or its target |
 | --- | --- |
-| <span id="squareench"></span>`squareench "<name>"` | Places the enchantment on the square; ends if the square changes hands. |
-| <span id="guildsquareench"></span>`guildsquareench "<name>"` | Places the enchantment on the square; persists when the square changes hands. |
-| <span id="incsquareench"></span>`incsquareench "<name>"` | Places the enchantment if absent; extra levels only affect vanilla traps, not a named enchantment's monthly effects. |
-| <span id="remsquareench"></span>`remsquareench "<name>"` | Removes the player's enchantment from the square. |
-| <span id="enchherereq"></span>`enchherereq "<name>"` | Requires the player to have this enchantment on the square (last line wins). |
-| <span id="noenchherereq"></span>`noenchherereq "<name>"` | Requires the player not to have this enchantment on the square (lines stack). |
-| <span id="purgeguilds"></span>`purgeguilds [0]` | Removes every vanilla guild from the square. |
-| <span id="enchhide"></span>`enchhide [0]` | Hides the enchantment's name from other players. |
+| <span id="squareench"></span>`squareench "<name>"` | Enchants the target square. The enchantment ends when a player outside the caster's team takes the square. |
+| <span id="guildsquareench"></span>`guildsquareench "<name>"` | Enchants the target square. As with vanilla guilds, the enchantment still belongs to the caster after an enemy captures the square. |
+| <span id="incsquareench"></span>`incsquareench "<name>"` | Places the enchantment or adds a level if the caster already has it here. Extra levels only affect vanilla traps. |
+| <span id="remsquareench"></span>`remsquareench "<name>"` | Removes this enchantment from the target square only if it belongs to the caster. |
+| <span id="enchherereq"></span>`enchherereq "<name>"` | The caster must have this enchantment on the square to cast the ritual. If you specify several names, only the last applies. With several vanilla numbers, only the first applies. |
+| <span id="noenchherereq"></span>`noenchherereq "<name>"` | Prevents casting where the caster has this enchantment. Each line adds another restriction. |
+| <span id="purgeguilds"></span>`purgeguilds [0]` | Removes all players' vanilla guilds from the square. Named enchantments stay, even those placed with `guildsquareench`. |
+| <span id="enchhide"></span>`enchhide [0]` | Hides the ritual's name from other players in Square terrain info. |
+
+All six commands that take a name also accept a [vanilla enchantment number](#vanilla-enchantments).
+
+**Copying a ritual.** If you want to replace an enchantment after `copyritual`, clear the copied line first or the ritual will place both enchantments.
+
+- `squareench 0` clears only named enchantments. A copied `squareench <number>` can't be cleared.
+- `guildsquareench 0` and `incsquareench 0` clear their respective lines whether they use names or numbers.
+- `enchherereq 0` clears a named requirement.
+
+**Ending an enchantment.** Enchantments never expire, and `remsquareench` removes only enchantments belonging to the caster. To let any enemy commander end a [`guildsquareench`](#guildsquareench) enchantment, add [`disenchantable`](#disenchantable) to the ritual that creates it (or give specific units the [`disenchant`](monster-traits.md#disenchant) order). You can also add the vanilla command `enchreqterr <terrain nbr>` so CoE5 dispels the enchantment at the end of the month if the terrain no longer matches.
+
+### disenchantable <span class="new-badge">New</span> { #disenchantable .command data-toc-label="disenchantable" data-added="3.14" data-where="ritual" }
+
+**Declared in:** [Ritual](where-commands-work.md#ritual) only
+{: .declared-in }
+
+Gives any enemy commander standing on this ritual's square enchantment a 3 action point commander order (always succeeds; AI uses it too) to remove `disenchantable` enemy enchantments there. Pair with [`guildsquareench`](#guildsquareench), as a plain `squareench` already ends on capture.
+
+Add [`disenchantname`](monster-traits.md#disenchantname) `"<name>"` in the same ritual block to rename the order from `Disenchant`. `disenchantable 0` removes it.
+
+=== ".c5m"
+
+    ```c5m
+    newritual "Raise Standing Stones"
+    level 1
+    #!@guildsquareench "Standing Stones"
+    #!@enchgold 10
+    #!@disenchantable
+    #!@disenchantname "Topple Stones"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    newritual "Raise Standing Stones"
+    level 1
+    guildsquareench "Standing Stones"
+    enchgold 10
+    disenchantable
+    disenchantname "Topple Stones"
+    ```
 
 ### Monthly enchantment effects <span class="new-badge">New</span> { #enchantment-effects .command data-toc-label="Monthly enchantment effects" data-added="3.13" data-where="ritual" data-toc-rows="enchgold enchiron enchtrade enchenemygold enchenemyiron enchenemytrade enchlibrary enchsummon enchenemysummon enchitem enchgoldbonus enchironbonus enchtradebonus enchminebonus enchseabonus enchpirate enchadventurer enchbrigand enchmerc enchfort" }
 
 **Declared in:** [Ritual](where-commands-work.md#ritual) only
 {: .declared-in }
 
-Declare on the ritual that creates the enchantment. Later lines override earlier ones across mods; `0` disables the effect. `enchenemy*` lines require [`guildsquareench`](#guildsquareench).
+Put these commands on the ritual that creates the enchantment. If several lines set the same effect on that ritual, the last one applies, even across mods. Use `0` to remove the effect.
 
-| Command | Range | Monthly effect |
+The caster's team loses its monthly benefits when an enemy takes the square. With [`guildsquareench`](#guildsquareench) the benefits return when the team retakes it. All five commands beginning with `enchenemy` require `guildsquareench` because a plain `squareench` ends on capture.
+
+**Summoning**
+
+`enchsummon` and `enchenemysummon` both summon units for the caster. They differ only in who must hold the square. Add at least one `addstring` line to the ritual. Both commands pick from the same list at random.
+
+| Command | Monthly chance (%) | When units appear on the square |
 | --- | --- | --- |
-| <span id="enchgold"></span>`enchgold`, <span id="enchiron"></span>`enchiron`, <span id="enchtrade"></span>`enchtrade` | -1000 to 1000 | Resource income while the owner's team holds the square. |
-| <span id="enchenemygold"></span>`enchenemygold`, <span id="enchenemyiron"></span>`enchenemyiron`, <span id="enchenemytrade"></span>`enchenemytrade` | -1000 to 1000 | Resource income while another team holds the square. |
-| <span id="enchlibrary"></span>`enchlibrary` | 0 to 10 | Library levels on the square. |
-| <span id="enchsummon"></span>`enchsummon` | 0 to 100 | Percent chance to summon one of the ritual's `addstring` lines while the owner's team holds the square. |
-| <span id="enchenemysummon"></span>`enchenemysummon` | 0 to 100 | Same, while another team holds the square. |
-| <span id="enchitem"></span>`enchitem` | 0 to 100 | Percent bonus chance for a magic item for sale. |
-| <span id="enchgoldbonus"></span>`enchgoldbonus`, <span id="enchironbonus"></span>`enchironbonus`, <span id="enchtradebonus"></span>`enchtradebonus` | 0 to 100 | Percent bonus to all owner income of that resource (total caps at 100%). |
-| <span id="enchminebonus"></span>`enchminebonus`, <span id="enchseabonus"></span>`enchseabonus` | -100 to 100 | Percent income modifier on mine squares or sea squares. |
-| <span id="enchpirate"></span>`enchpirate` | 0 to 2 | Pirate Port only: spawns pirates (`2` for a larger crew). |
-| <span id="enchadventurer"></span>`enchadventurer` | 0 or 1 | 50% monthly chance to spawn an adventurer (none while 8 are present). |
-| <span id="enchbrigand"></span>`enchbrigand` | 0 to 4 | Spawns brigands (25% per point each month). |
-| <span id="enchmerc"></span>`enchmerc` | 0 to 4 | Spawns mercenaries (25% per point each month). |
-| <span id="enchfort"></span>`enchfort` | 0 or 1 | Adds walls and a gate on a village or oasis without them; elsewhere upgrades a wooden gate to iron (does nothing with no gate). |
+| <span id="enchsummon"></span>`enchsummon` | 0 to 100 | While the caster's team holds the square. |
+| <span id="enchenemysummon"></span>`enchenemysummon` | 0 to 100 | While the caster's team doesn't hold the square. Requires `guildsquareench`. |
+
+CoE5 already supports summoning on a lost square, though no vanilla ritual does this. If an enemy captures the Standing Stones below, two Wolves appear on that square each month for the caster until the caster's team retakes it.
+
+=== ".c5m"
+
+    ```c5m
+    #!@guildsquareench "Standing Stones"
+    #!@enchenemysummon 100
+    addstring "2*Wolf"
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    guildsquareench "Standing Stones"
+    enchenemysummon 100
+    addstring "2*Wolf"
+    ```
+
+**Income**
+
+To match the vanilla Thieves Guild, use `enchgold 1` and `enchenemygold -2` with `guildsquareench`. The settlement produces 1 extra gold a month for the caster's team and 2 less for an enemy.
+
+| Command | Range | Monthly income |
+| --- | --- | --- |
+| <span id="enchgold"></span>`enchgold`, <span id="enchiron"></span>`enchiron`, <span id="enchtrade"></span>`enchtrade` | -1000 to 1000 | Adds to or subtracts from the square's income while the caster's team holds it. |
+| <span id="enchenemygold"></span>`enchenemygold`, <span id="enchenemyiron"></span>`enchenemyiron`, <span id="enchenemytrade"></span>`enchenemytrade` | -1000 to 1000 | Positive values increase income for the enemy holding the square. Negative values reduce it. The square's income can't fall below 0. |
+| <span id="enchgoldbonus"></span>`enchgoldbonus`, <span id="enchironbonus"></span>`enchironbonus`, <span id="enchtradebonus"></span>`enchtradebonus` | 0 to 100 | Percentage bonus to the caster's total income of that resource. Enchantments can give up to 100% combined per resource. Class bonuses apply on top of that. |
+| <span id="enchminebonus"></span>`enchminebonus`, <span id="enchseabonus"></span>`enchseabonus` | -100 to 100 | Percentage change to the caster's income from mines or sea squares, respectively. |
+
+**Libraries, magic items, troops and defenses**
+
+Pirates, adventurers, brigands and Guild Mercenaries all belong to the caster.
+
+`enchfort` has no monthly effect. Its defenses protect whoever holds the square. With `guildsquareench`, the walls or iron gate also protect an enemy who captures it.
+
+| Command | Range | Enchantment effect |
+| --- | --- | --- |
+| <span id="enchlibrary"></span>`enchlibrary` | 0 to 10 | Adds this many library levels to the square. |
+| <span id="enchitem"></span>`enchitem` | 0 to 100 | Adds this many percentage points to the caster's monthly chance of a magic item offer during recruitment. Bonuses from several enchantments are cumulative. |
+| <span id="enchpirate"></span>`enchpirate` | 0 to 2 | Spawns pirates at a Pirate Port only. Use `2` for a larger crew. |
+| <span id="enchadventurer"></span>`enchadventurer` | 0 or 1 | 50% monthly chance to spawn an adventurer while fewer than 8 are present. |
+| <span id="enchbrigand"></span>`enchbrigand` | 0 to 4 | 25% monthly chance per point to spawn brigands. |
+| <span id="enchmerc"></span>`enchmerc` | 0 to 4 | 25% monthly chance per point to spawn Guild Mercenaries. |
+| <span id="enchfort"></span>`enchfort` | 0 or 1 | Adds walls and a gate to a village or oasis without them. Elsewhere it upgrades a wooden gate to iron and has no effect without a gate. |
+
+To give units on the square an affliction each month, see [`enchaff` and `enchenemyaff`](#enchantment-afflictions).
+
+**Requiring an enchantment**
+
+Bless the Harvest can only be cast where the player has a Harvest Shrine. Square terrain info shows the name of the ritual that created the shrine, Raise Harvest Shrine.
 
 === ".c5m"
 
@@ -340,6 +573,58 @@ Declare on the ritual that creates the enchantment. Later lines override earlier
     gainbless 100
     ```
 
+### enchaff, enchenemyaff <span class="new-badge">New</span> { #enchantment-afflictions .command data-toc-label="enchaff, enchenemyaff" data-added="3.14" data-where="ritual" data-toc-rows="enchaff enchenemyaff" }
+
+**Declared in:** [Ritual](where-commands-work.md#ritual) only
+{: .declared-in }
+
+Rolls once a month for each matching unit on the enchantment's square to inflict a custom [affliction](afflictions.md) (declared above or in an earlier mod) or a named vanilla affliction (such as `"Disease"`). Each unit's team decides, not who holds the square, and the caster stays the owner after capture. The caster counts as inflictor for [`newunits -2`](afflictions.md#affliction-newunits).
+
+A ritual holds one `enchaff` and one `enchenemyaff`: a later line of the same command replaces the earlier one, even for a different affliction. Use `0` (as the command's argument or chance) to remove it.
+
+| Command | Monthly chance (%) | Units affected on the square |
+| --- | --- | --- |
+| <span id="enchaff"></span>`enchaff "<affliction>" <chance>` | 0 to 100 | The caster's units and allies. |
+| <span id="enchenemyaff"></span>`enchenemyaff "<affliction>" <chance>` | 0 to 100 | All other units on the square, including Independents. Requires `guildsquareench`. |
+
+=== ".c5m"
+
+    ```c5m
+    #!@newaffliction "Fell Miasma"
+    #!@descr "A lingering blight that saps strength and turns the dying into Wraiths."
+    #!@battleaff
+    #!@str -2
+    #!@morale -2
+    #!@growtime 6
+    #!@killunit 999
+    #!@newunits -2 "Wraith"
+    #!@end
+
+    newritual "Shroud of the Marshes"
+    level 2
+    #!@guildsquareench "Shroud of the Marshes"
+    #!@enchenemyaff "Fell Miasma" 25
+    ```
+
+=== ".c5se"
+
+    ```c5se
+    newaffliction "Fell Miasma"
+    descr "A lingering blight that saps strength and turns the dying into Wraiths."
+    battleaff
+    str -2
+    morale -2
+    growtime 6
+    killunit 999
+    newunits -2 "Wraith"
+    end
+
+    newritual "Shroud of the Marshes"
+    level 2
+    guildsquareench "Shroud of the Marshes"
+    enchenemyaff "Fell Miasma" 25
+    ```
+
 ### Item groups { #item-groups }
 
 ??? info "Names and numbers of the five item groups"
@@ -352,6 +637,64 @@ Declare on the ritual that creates the enchantment. Later lines override earlier
     | `earth` | 8 | Earth themed |
     | `books` | 16 | Books & scrolls |
 
+### Vanilla enchantments { #vanilla-enchantments }
+
+??? info "Names and numbers"
+
+    | Ritual | Number |
+    | --- | --- |
+    | Incite Revelry | 1 |
+    | Shepherds of the Wood | 2 |
+    | Lord of the Wild | 3 |
+    | Second Sun | 4 |
+    | Create Iron Gate | 5 |
+    | Enchanted Gate, Enchant Gate | 6 |
+    | Mountain Lair | 7 |
+    | Vafur Flames | 8 |
+    | Mirror Wall | 9 |
+    | Wall of Torment | 10 |
+    | Murderous Mist | 11 |
+    | Miasma | 12 |
+    | Eternal Pyre | 13 |
+    | Perpetual Storm | 14 |
+    | Bramble Fort | 15 |
+    | Pyramid Walls | 16 |
+    | Ramparts of Earth | 17 |
+    | Circle of Flames | 18 |
+    | Kobold Hatchery | 19 |
+    | Kobold Stronghold | 20 |
+    | Curtain of Storms | 21 |
+    | Rainbow Curtain | 22 |
+    | Flame Rune Trap | 23 |
+    | Frost Rune Trap | 24 |
+    | Poison Gas Trap | 25 |
+    | Lightning Rune Trap | 26 |
+    | Decay Rune Trap | 27 |
+    | Wall of Unlife | 28 |
+    | Veil Village, Veil of Dreams, Veil Mine, Fata Morgana | 29 |
+    | Shroud of Darkness | 30 |
+    | Traders Guild | 31 |
+    | Merchants Guild | 32 |
+    | Thieves Guild | 33 |
+    | Assassins Guild | 34 |
+    | Shipwrights Guild | 35 |
+    | Cartographers Guild | 36 |
+    | Miners Guild | 37 |
+    | Masons Guild | 38 |
+    | Sages Guild | 39 |
+    | Mages Guild | 40 |
+    | Mercenaries Guild | 41 |
+    | Adventurers Guild | 42 |
+    | Apothecaries Guild | 43 |
+    | Alchemists Guild | 44 |
+    | Bankers Guild | 45 |
+    | Shadow Stalkers Guild | 46 |
+    | Void Pilots Guild | 47 |
+    | Engineers Guild | 48 |
+    | Arcane Guild | 49 |
+    | Beastmasters Guild | 50 |
+    | Alchemist Magus Guild | 51 |
+
 ## Other commands for rituals { #other-commands }
 
 Commands from other pages that work after `newritual` or `selectritual`.
@@ -360,6 +703,7 @@ Commands from other pages that work after `newritual` or `selectritual`.
 
 | Command | Page | In a ritual |
 | --- | --- | --- |
+| [`disenchantname`](monster-traits.md#disenchantname) | Monster Traits | Sets the label of a disenchant or disenchantable order (up to 16 characters; defaults to Disenchant). Declare on the same monster, item, or ritual. |
 | [`planereq`](planes.md#planereq) | Planes | Takes a plane's name in double quotes where vanilla takes its number. Put the line in the .c5se or on a #!@ line. |
 | [`noplanereq`](planes.md#planereq), [`setplane`](planes.md#planereq), [`planeloc`](planes.md#planereq), [`planeswap`](planes.md#planereq), [`aionlyplane`](planes.md#planereq) | Planes | Takes the plane's name where vanilla takes its number. |
 | [`setplayer`](factions.md#names), [`failplayer`](factions.md#names), [`promplayer`](factions.md#names) | Factions | Takes the faction's name where vanilla takes the player number. |
@@ -376,8 +720,8 @@ Commands from other pages that work after `newritual` or `selectritual`.
 | [`needcorpses`](corpses.md#needcorpses) | Corpses | Ritual cannot be cast unless the caster's square has a corpse its raisedead, raiseanimals or raisecorpses commands can use. |
 | [`excludecorpses`](corpses.md#excludecorpses) | Corpses | Stops raise commands in this ritual from using this custom type or group, unless raisecorpses or farraisecorpses names it. |
 | [`putcorpses`](corpses.md#putcorpses) | Corpses | Creates corpses of the given type on the ritual's target square. |
-| [`afftarg "<name>"`](afflictions.md#by-string) | Afflictions | Gives the affliction to the target unit. |
-| [`cureoneaff "<name>" <chance>`](afflictions.md#by-string) | Afflictions | Has this chance of curing it on the target unit, 0 to 100. |
+| [`afftarg "<name>"`](afflictions.md#by-string) | Afflictions | Gives the target the affliction. |
+| [`cureoneaff "<name>" <chance>`](afflictions.md#by-string) | Afflictions | Gives the target a 0 to 100% chance of recovery. |
 | [`noexplode`](noexplode.md#noexplode) | Exploding Dice | Caps the dice in the `addstring` above it, for `summoning` and `farsummon`. |
 | [`gainrit`](monster-names.md#gainrit) | Monsters and Rituals by Name | Takes a ritual's name in double quotes where vanilla takes an offset. The ritual must exist before this line. |
 
@@ -426,6 +770,13 @@ Commands from other pages that work after `newritual` or `selectritual`.
     level 3
     #!@randitemloc "The One Ring"
     scryloc 5
+
+    newritual "Return of the Witch-king"
+    descr "No living man can hinder the Lord of the Nazgul for long. The Dark Lord calls him back from the shadow."
+    level 3
+    #!@resurrect
+    summoning
+    addstring "c*Witch-king of Angmar"
     ```
 
 === ".c5se"
@@ -469,4 +820,11 @@ Commands from other pages that work after `newritual` or `selectritual`.
     level 3
     randitemloc "The One Ring"
     scryloc 5
+
+    newritual "Return of the Witch-king"
+    descr "No living man can hinder the Lord of the Nazgul for long. The Dark Lord calls him back from the shadow."
+    level 3
+    resurrect
+    summoning
+    addstring "c*Witch-king of Angmar"
     ```

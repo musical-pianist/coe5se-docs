@@ -4,7 +4,16 @@
 
 The commands and pages each CoE5SE release added, newest first.
 
+## CoE5SE 3.14 { #v3-14 }
+
+- **[Monster Traits](commands/monster-traits.md)**: [`disenchant`](commands/monster-traits.md#disenchant), [`disenchantname`](commands/monster-traits.md#disenchantname)
+- **[Recruitment Bonuses](commands/recruitment.md)**: [`recnobase`](commands/recruitment.md#recnobase)
+- **[Ritual Effects](commands/ritual-effects.md)**: [`orterr`](commands/ritual-effects.md#orterr), [`andterr`](commands/ritual-effects.md#andterr), [`ornearby`](commands/ritual-effects.md#ornearby), [`resurrect`](commands/ritual-effects.md#resurrect), [`disenchantable`](commands/ritual-effects.md#disenchantable), [`enchaff`](commands/ritual-effects.md#enchaff), [`enchenemyaff`](commands/ritual-effects.md#enchenemyaff)
+- **[Afflictions](commands/afflictions.md)**: [`startaff`](commands/afflictions.md#startaff)
+
 ## CoE5SE 3.13 { #v3-13 }
+
+[Release notes on GitHub](https://github.com/musical-pianist/coe5se/releases/tag/CoE5SE-v3.13.0)
 
 - **[Mod Loading](commands/mod-loading.md)**: [`matchmod`](commands/mod-loading.md#matchmod)
 - **[Mod Files](commands/other-commands.md)**: [`forcesociety`](commands/other-commands.md#forcesociety)
@@ -25,7 +34,7 @@ The commands and pages each CoE5SE release added, newest first.
 - **[Event Logic](commands/events.md)**: [`newunits`](commands/events.md#newunits), [`addstring`](commands/events.md#addstring), [`alterterrain`](commands/events.md#alterterrain), [`disableevent`](commands/events.md#disableevent)
 - **[Army Healing](commands/army-healing.md)**: [`bypassnoheal`](commands/army-healing.md#bypassnoheal)
 - **[Corpses](commands/corpses.md)**: [`addcorpsetype`](commands/corpses.md#addcorpsetype), [`selectcorpsetype`](commands/corpses.md#selectcorpsetype), [`clearcorpsetype`](commands/corpses.md#clearcorpsetype), [`raiseinto`](commands/corpses.md#raiseinto)
-- **[Afflictions](commands/afflictions.md)**: [`selectaffliction`](commands/afflictions.md#selectaffliction), [`clearaffliction`](commands/afflictions.md#clearaffliction), [`growtime`](commands/afflictions.md#growtime), [`killunit`](commands/afflictions.md#killunit), [`newunits`](commands/afflictions.md#affliction-newunits), [`addstring`](commands/afflictions.md#affliction-addstring), [`message`](commands/afflictions.md#message)
+- **[Afflictions](commands/afflictions.md)**: [`growtime`](commands/afflictions.md#growtime), [`killunit`](commands/afflictions.md#killunit), [`newunits`](commands/afflictions.md#affliction-newunits), [`addstring`](commands/afflictions.md#affliction-addstring), [`message`](commands/afflictions.md#message), [`selectaffliction`](commands/afflictions.md#selectaffliction), [`clearaffliction`](commands/afflictions.md#clearaffliction)
 - **Renamed**: [`chainreq`](commands/weapon-traits.md#chainfrom) (was `chainfrom`), [`vfxcolor`](commands/weapon-traits.md#lookcolor) (was `lookcolor`), [`flyvfxcolor`](commands/weapon-traits.md#flylookcolor) (was `flylookcolor`), [`spellpath`](commands/spells.md#path) (was `path`)
 
 ## CoE5SE 3.12 { #v3-12 }
