@@ -11,7 +11,7 @@ A new path's number changes as players add or remove mods, so name it in double 
 
 ### newspellpath "&lt;name&gt;" { #newspellpath .command data-toc-label="newspellpath" data-added="2.0" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Creates a magic path. If a path already has the name, the game's or another mod's, the mods share that path.
@@ -32,7 +32,7 @@ Creates a magic path. If a path already has the name, the game's or another mod'
 
 ### selectspellpath "&lt;name&gt;" | &lt;nbr&gt; { #selectspellpath .command data-toc-label="selectspellpath" data-added="2.0" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Selects a path to rename across all mods. Follow with vanilla's `name` line. `end` isn't required (it works right after `selectspellpath` or after `name`), but adding it keeps your file clean and makes sure later lines aren't accidentally read as part of this block.
@@ -74,7 +74,7 @@ Selects a path to rename across all mods. Follow with vanilla's `name` line. `en
 
 ### spellweapon "&lt;path&gt;"|&lt;nbr&gt; &lt;level&gt; { #spellweapon .command data-toc-label="spellweapon and the rest" data-added="2.0" data-where="monster ritual event item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Ritual](where-commands-work.md#ritual), [Event](where-commands-work.md#event), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Ritual, Event, Magic item
 {: .declared-in }
 
 On a monster, extends vanilla `spellweapon` to take a path name in double quotes (put in `.c5se` or `#!@` lines). In a ritual, event, or magic item, permanently teaches a unit the magic path.
@@ -158,7 +158,7 @@ Other vanilla commands that take a path by string (`.c5se` or `#!@` lines):
 
 ### spellweaponitem "&lt;path&gt;"|&lt;nbr&gt; &lt;level&gt; <span class="new-badge">New</span> { #spellweaponitem .command data-toc-label="spellweaponitem" data-added="3.13" data-where="item" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item) only
+**Declared in:** Magic item only
 {: .declared-in }
 
 Grants the magic path only while held (level `0` removes the path while held). Uses the same path, level, and 7-path rules as [`spellweapon`](#spellweapon); up to 7 lines work per item. `clearspec` removes it.
@@ -182,7 +182,7 @@ Grants the magic path only while held (level `0` removes the path while held). U
 
 ### keepspellpaths [0] <span class="new-badge">New</span> { #keepspellpaths .command data-toc-label="keepspellpaths" data-added="3.13" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Lets a unit keep all of its current magic paths (innate and taught, even past 7) when transforming into this monster through promotion, mastery, growth, or a ritual. Without it, transformations drop taught paths. `copystats` copies it; `keepspellpaths 0` or `clearspec` removes it.

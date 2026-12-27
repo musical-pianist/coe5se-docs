@@ -26,7 +26,7 @@ CoE5SE evaluates branches from top to bottom inside an event:
 
 ### if { #if .command data-toc-label="if" data-added="2.8" data-where="event" }
 
-**Declared in:** [Event](where-commands-work.md#event) only
+**Declared in:** Event only
 {: .declared-in }
 
 Starts the branches of an event. Triggers placed above `if` must pass before any branch is tested. If they fail, no branch runs, `else` included.
@@ -53,7 +53,7 @@ Declare at most one `if` per event, before any actions (`setvar`, `message`, and
 
 ### or { #or .command data-toc-label="or" data-added="2.4" data-where="event" }
 
-**Declared in:** [Event](where-commands-work.md#event) only
+**Declared in:** Event only
 {: .declared-in }
 
 Starts an alternative group of triggers. The section passes if every trigger in any one group passes. Declare `or` between triggers, before the branch's first action (or above `if`).
@@ -82,7 +82,7 @@ In a `playerevent`, the first group that passes locks in the event's target squa
 
 ### elseif { #elseif .command data-toc-label="elseif" data-added="2.4" data-where="event" }
 
-**Declared in:** [Event](where-commands-work.md#event) only
+**Declared in:** Event only
 {: .declared-in }
 
 Starts the next branch, with triggers followed by actions. Runs only if no earlier branch ran.
@@ -107,7 +107,7 @@ Starts the next branch, with triggers followed by actions. Runs only if no earli
 
 ### else { #else .command data-toc-label="else" data-added="2.4" data-where="event" }
 
-**Declared in:** [Event](where-commands-work.md#event) only
+**Declared in:** Event only
 {: .declared-in }
 
 Starts the fallback branch, with no triggers. Its actions run whenever no earlier branch matched.
@@ -228,7 +228,7 @@ Give `newunits` extra random options with following [`addstring`](#addstring) li
 
 ### newunits &lt;player&gt; "&lt;monsters&gt;" <span class="new-badge">New</span> { #newunits .command data-toc-label="newunits" data-added="3.13" data-where="event" }
 
-**Declared in:** [Event](where-commands-work.md#event) only
+**Declared in:** Event only
 {: .declared-in }
 
 Spawns monsters from this string or any following [`addstring`](#addstring) lines with equal odds, setting the target unit to the last unit spawned.
@@ -274,7 +274,7 @@ Spawns monsters from this string or any following [`addstring`](#addstring) line
 
 ### addstring "&lt;monsters&gt;" <span class="new-badge">New</span> { #addstring .command data-toc-label="addstring" data-added="3.13" data-where="event" }
 
-**Declared in:** [Event](where-commands-work.md#event) only
+**Declared in:** Event only
 {: .declared-in }
 
 Adds another summoning option to the preceding [`newunits`](#newunits), one string per line (also works under `newunits` in an [affliction](afflictions.md#affliction-addstring)). Anywhere else in an event, <!-- vale CoE5SE.Reports = NO -->the line is ignored.<!-- vale CoE5SE.Reports = YES -->
@@ -283,7 +283,7 @@ Adds another summoning option to the preceding [`newunits`](#newunits), one stri
 
 ### alterterrain &lt;terrain nbr&gt; [&lt;terrain nbr&gt;] <span class="new-badge">New</span> { #alterterrain .command data-toc-label="alterterrain" data-added="3.13" data-where="event" }
 
-**Declared in:** [Event](where-commands-work.md#event) only
+**Declared in:** Event only
 {: .declared-in }
 
 Changes the square to one random terrain number from the line.
@@ -310,7 +310,7 @@ Changes the square to one random terrain number from the line.
 
 ### disableevent "&lt;event&gt;" <span class="new-badge">New</span> { #disableevent .command data-toc-label="disableevent" data-added="3.13" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Prevents a vanilla random world event from starting while your mod is enabled. Events already underway finish normally.

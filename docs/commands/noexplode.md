@@ -6,7 +6,7 @@ Cap a die at its highest roll, on any weapon your monsters, items and spells use
 
 ### noexplode [parts | start | end] { #noexplode .command data-toc-label="noexplode" data-added="2.8" data-where="weapon ritual anywhere" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon), [Ritual](where-commands-work.md#ritual), [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Weapon, Ritual, Anywhere
 {: .declared-in }
 
 Caps a die at its highest roll. A `clearwspec` below it takes it off a weapon.

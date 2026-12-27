@@ -14,7 +14,7 @@ These go after `newmonster` or `selectmonster`, beside vanilla `transport`, whic
 
 ### transportland { #transportland .command data-toc-label="transportland" data-added="3.6" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Makes the monster carry its army on land, like a ship at sea. The army can move wherever all of its carriers can, using the slowest carrier's action points. Every carried unit must be size 1, and their total count cannot exceed the carriers' combined `transport` value. Carried units start their next turn with full action points. Requires `transport`.
@@ -45,7 +45,7 @@ Makes the monster carry its army on land, like a ship at sea. The army can move 
 
 ### transportair { #transportair .command data-toc-label="transportair" data-added="3.6" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Like `transportland`, for moving an army through the Sky and over water. A flying carrier takes the whole army into the Sky with **Fly Upwards** and back down with **Fly Downwards**. Pair it with `transportland` to carry an army from land onto water. If the army cannot be carried (too many units or any unit larger than size 1), it follows vanilla flying rules and leaves non-flying units behind.
@@ -73,7 +73,7 @@ If no carrier is left alive, or the army cannot be carried, each unit follows va
 
 ### transportmap "&lt;.coem&gt;" { #transportmap .command data-toc-label="transportmap" data-added="3.6" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Gives the monster a deck in battle, as a vanilla ship has at sea. Each one places the map's objects in front of its side, and the side's units board them. On a monster with vanilla `ship` <!-- vale CoE5SE.Reports = NO -->the line is left out<!-- vale CoE5SE.Reports = YES --><!-- vale CoE5SE.Reports = NO --> (shown in the Mod Error box and `coe5mod.log`)<!-- vale CoE5SE.Reports = YES -->, since vanilla gives it a ship's deck. In LAN games, every player needs an identical copy of the map file.
@@ -94,7 +94,7 @@ Gives the monster a deck in battle, as a vanilla ship has at sea. Each one place
 
 ### transportheart "&lt;monster&gt;" { #transportheart .command data-toc-label="transportheart" data-added="3.6" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Names the deck's object the monster is lost with, as a ship sinks with its hull. The monster stays off the field, as a ship does, and is also lost when its side loses. Needs `transportmap`.
@@ -115,7 +115,7 @@ Names the deck's object the monster is lost with, as a ship sinks with its hull.
 
 ### transportterrain "&lt;terrain&gt;" { #transportterrain .command data-toc-label="transportterrain" data-added="3.6" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Lets the monster's owner recruit on its square as if it held a citadel of that terrain: that terrain's recruitment offers, once a turn for each vehicle.

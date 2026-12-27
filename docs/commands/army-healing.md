@@ -9,7 +9,7 @@ Make the units of an army heal faster between turns while one of them knows a sp
 
 ### heal&lt;trait&gt;army { #heal-trait-army .command data-toc-label="heal&lt;trait&gt;army" data-added="3.0" data-where="spell monster item" }
 
-**Declared in:** [Spell](where-commands-work.md#spell), [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Spell, Monster, Magic item
 {: .declared-in }
 
 Makes units with the trait in the army heal half their maximum Hit Points a campaign turn, where they would heal a tenth.
@@ -62,7 +62,7 @@ To heal the undead in battle too, declare a copy of the vanilla Heal weapon ("We
 
 ### healarmy &lt;trait&gt; { #healarmy .command data-toc-label="healarmy" data-added="3.0" data-where="spell monster item" }
 
-**Declared in:** [Spell](where-commands-work.md#spell), [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Spell, Monster, Magic item
 {: .declared-in }
 
 **Legacy form:** `healarmy <trait> bypassnoheal`
@@ -115,7 +115,7 @@ Does everything [`heal<trait>army`](#heal-trait-army) does, and also takes custo
 
 ### bypassnoheal <span class="new-badge">New</span> { #bypassnoheal .command data-toc-label="bypassnoheal" data-added="3.13" data-where="spell monster item" }
 
-**Declared in:** [Spell](where-commands-work.md#spell), [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Spell, Monster, Magic item
 {: .declared-in }
 
 **Legacy form:** `healarmy <trait> bypassnoheal`

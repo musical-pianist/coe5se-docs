@@ -19,7 +19,7 @@ Launch CoE5 once with the `--dumptrees` command-line option (in Steam: **Propert
 
 ### newspritepack "&lt;name&gt;" <span class="new-badge">New</span> { #newspritepack .command data-toc-label="newspritepack" data-added="3.10" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Starts a sprite pack from the following `spr "./<file>"` lines (one file or folder per line; folders end in `/` and load all `.tga` and `.png` images inside). The pack ends at the first line with another command; `end` isn't required, but adding it keeps your file clean and makes sure later lines aren't accidentally read as part of this pack. Declare it above the `terrainscatter` and `terraincenter` lines that use it.
@@ -56,7 +56,7 @@ Starts a sprite pack from the following `spr "./<file>"` lines (one file or fold
 
 ### selectspritepack "&lt;name&gt;" <span class="new-badge">New</span> { #selectspritepack .command data-toc-label="selectspritepack" data-added="3.13" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Replaces all sprites in a declared sprite pack while preserving each terrain's scatter settings. Cannot select Lua-created packs.
@@ -83,7 +83,7 @@ Follow with `spr` lines; if none load, the pack remains unchanged.
 
 ### terrainscatter "&lt;pack&gt;" &lt;count&gt; &lt;size&gt; &lt;sway&gt; &lt;shade&gt; [version] <span class="new-badge">New</span> { #terrainscatter .command data-toc-label="terrainscatter" data-added="3.10" data-where="terrain" }
 
-**Declared in:** [Terrain](where-commands-work.md#terrain) only
+**Declared in:** Terrain only
 {: .declared-in }
 
 **Legacy form:** `terrainscatter "<pack>" <count> <size> <sway> <shade> clearcenter <radius>`
@@ -138,7 +138,7 @@ Scatters the pack's pictures over each square of the terrain selected with `sele
 
 ### terrainclearcenter &lt;radius&gt; <span class="new-badge">New</span> { #terrainclearcenter .command data-toc-label="terrainclearcenter" data-added="3.13" data-where="terrain" }
 
-**Declared in:** [Terrain](where-commands-work.md#terrain) only
+**Declared in:** Terrain only
 {: .declared-in }
 
 **Legacy form:** `terrainscatter "<pack>" <count> <size> <sway> <shade> clearcenter <radius>`
@@ -164,7 +164,7 @@ Keeps sprites from the preceding [`terrainscatter`](#terrainscatter) line clear 
 
 ### terraincenter "&lt;pack&gt;" &lt;size&gt; [version] <span class="new-badge">New</span> { #terraincenter .command data-toc-label="terraincenter" data-added="3.10" data-where="terrain" }
 
-**Declared in:** [Terrain](where-commands-work.md#terrain) only
+**Declared in:** Terrain only
 {: .declared-in }
 
 Draws one piece of the pack standing in the middle of each square of the terrain, still, as the game draws its towers.
@@ -197,7 +197,7 @@ CoE5SE also applies a terrain's vanilla `destroyto` when a square is chopped (Ch
 
 ### heartclaim <span class="new-badge">New</span> { #heartclaim .command data-toc-label="heartclaim" data-added="3.10" data-where="terrain" }
 
-**Declared in:** [Terrain](where-commands-work.md#terrain) only
+**Declared in:** Terrain only
 {: .declared-in }
 
 Lets the Heart of the Forest claim squares of this terrain the way it claims Forest.
@@ -218,7 +218,7 @@ Lets the Heart of the Forest claim squares of this terrain the way it claims For
 
 ### wildspawn <span class="new-badge">New</span> { #wildspawn .command data-toc-label="wildspawn" data-added="3.10" data-where="terrain" }
 
-**Declared in:** [Terrain](where-commands-work.md#terrain) only
+**Declared in:** Terrain only
 {: .declared-in }
 
 Lets Lord of the Wild spawn its animals on squares of this terrain the way it does on Forest and Ancient Forest.
@@ -239,7 +239,7 @@ Lets Lord of the Wild spawn its animals on squares of this terrain the way it do
 
 ### hotconvert &lt;terrain nbr&gt; <span class="new-badge">New</span> { #hotconvert .command data-toc-label="hotconvert" data-added="3.10" data-where="terrain" }
 
-**Declared in:** [Terrain](where-commands-work.md#terrain) only
+**Declared in:** Terrain only
 {: .declared-in }
 
 Turns squares of this terrain into the given terrain when their temperature is above 65, at (temperature - 65)% a turn, as heat turns Forest into Savanna. Above 100, the game first rolls (temperature - 100)% for its change to Desert, and `hotconvert` runs when that roll fails. On Plain, this runs before Plain's change to Savanna or Desert. When several mods give a terrain `hotconvert`, the mod latest in the load order decides.
@@ -262,7 +262,7 @@ Turns squares of this terrain into the given terrain when their temperature is a
 
 ### fullforest <span class="new-badge">New</span> { #fullforest .command data-toc-label="fullforest" data-added="3.10" data-where="terrain" }
 
-**Declared in:** [Terrain](where-commands-work.md#terrain) only
+**Declared in:** Terrain only
 {: .declared-in }
 
 Gives this terrain the `forest` flag, `heartclaim`, `wildspawn`, and `hotconvert 119` (Savanna). A `hotconvert` line after it sets a different terrain for heat to turn it into. Write `forest` in your `.c5m` and `#!@ fullforest` after it if you want the mod to load as a plain forest without CoE5SE.

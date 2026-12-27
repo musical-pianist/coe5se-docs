@@ -26,7 +26,7 @@ Declare a plane with `newplane`, followed by the commands below. Most can appear
 
 ### newplane "&lt;name&gt;" { #newplane .command data-toc-label="newplane" data-added="2.5" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Declares a plane. Every plane needs a size and a base map: pair it with [`planesize`](#planesize) and [`planefill`](#planefill), [`planelike`](#planelike), or [`planefile`](#planefile). In new games, CoE5SE adds a 2-square border of Void outside every plane's edges (unless its outer squares are already Void) to keep ordinary independents on the map; monsters that like Void can still cross it.
@@ -47,7 +47,7 @@ Declares a plane. Every plane needs a size and a base map: pair it with [`planes
 
 ### planesize &lt;w&gt; &lt;h&gt; { #planesize .command data-toc-label="planesize" data-added="2.5" data-where="plane" }
 
-**Declared in:** [Plane](where-commands-work.md#plane) only
+**Declared in:** Plane only
 {: .declared-in }
 
 Sets the plane's dimensions in squares. Required unless `planefile` supplies the size, or `planelike` is `"Sky"`, `"Agartha"`, `"Hades"`, or `"Inferno"`. Those four scale to Elysium's map size (plus 4 squares each way for Inferno), clamped between 32 x 32 and 999 x 159. If used alongside `planefile`, the dimensions must match the file's `mapsize`.
@@ -71,7 +71,7 @@ The automatic 2-square Void border sits outside these dimensions, so no drawn sq
 
 ### planefill &lt;terrain&gt; { #planefill .command data-toc-label="planefill" data-added="2.5" data-where="plane" }
 
-**Declared in:** [Plane](where-commands-work.md#plane) only
+**Declared in:** Plane only
 {: .declared-in }
 
 Fills every square of the plane with this starting terrain. Required unless the plane uses `planelike` or `planefile`.
@@ -108,7 +108,7 @@ Fills every square of the plane with this starting terrain. Required unless the 
 
 ### planelike "&lt;plane&gt;" { #planelike .command data-toc-label="planelike" data-added="2.5" data-where="plane" }
 
-**Declared in:** [Plane](where-commands-work.md#plane) only
+**Declared in:** Plane only
 {: .declared-in }
 
 Clones a vanilla plane's world generation: its map recipe, ground style, and default independents. Generation steps that need more room than `planesize` provides are skipped (a Celestial plane smaller than 26 x 26 stays all Void with no units).
@@ -129,7 +129,7 @@ Clones a vanilla plane's world generation: its map recipe, ground style, and def
 
 ### planefile "./&lt;file&gt;.coem" { #planefile .command data-toc-label="planefile" data-added="2.5" data-where="plane" }
 
-**Declared in:** [Plane](where-commands-work.md#plane) only
+**Declared in:** Plane only
 {: .declared-in }
 
 Loads the plane's terrain, ground, temperature, square names, portals, and square flags from a single-plane `.coem` map file.
@@ -151,7 +151,7 @@ Loads the plane's terrain, ground, temperature, square names, portals, and squar
 
 ### planeicon "./&lt;file&gt;" { #planeicon .command data-toc-label="planeicon" data-added="2.5" data-where="plane" }
 
-**Declared in:** [Plane](where-commands-work.md#plane) only
+**Declared in:** Plane only
 {: .declared-in }
 
 Sets the icon shown on the plane's top-bar button: a `.tga` or `.png` (64 x 64 matches the vanilla plane icons). Without it, the button uses the `planelike` icon, or a solid colored square.
@@ -174,7 +174,7 @@ Set pieces stamp `.coem` fragments onto the plane after base terrain is generate
 
 ### planepiece "./&lt;file&gt;.coem" &lt;place&gt; { #planepiece .command data-toc-label="planepiece" data-added="2.5" data-where="plane" }
 
-**Declared in:** [Plane](where-commands-work.md#plane) only
+**Declared in:** Plane only
 {: .declared-in }
 
 Stamps a `.coem` map fragment into the generated plane. Pieces never overlap, and `random` placements avoid portals (a random piece that cannot fit is skipped).
@@ -239,7 +239,7 @@ Stamps a `.coem` map fragment into the generated plane. Pieces never overlap, an
 
 ### planezone "&lt;name&gt;" around "./&lt;file&gt;.coem" &lt;radius&gt; { #planezone .command data-toc-label="planezone" data-added="2.5" data-where="plane" }
 
-**Declared in:** [Plane](where-commands-work.md#plane) only
+**Declared in:** Plane only
 {: .declared-in }
 
 Defines a zone covering every square within `radius` of each placed copy of that `planepiece` file. Declare the matching `planepiece` before this line. Following zone commands (`planezoneswap`, `planezoneunits`, `planezonepopulate`) apply to the most recent `planezone` above them. Where two zones overlap, the earlier declaration wins.
@@ -260,7 +260,7 @@ Defines a zone covering every square within `radius` of each placed copy of that
 
 ### planezoneswap &lt;terrain&gt; &lt;terrain&gt; { #planezoneswap .command data-toc-label="planezoneswap" data-added="2.5" data-where="plane" }
 
-**Declared in:** [Plane](where-commands-work.md#plane) only
+**Declared in:** Plane only
 {: .declared-in }
 
 Replaces every square of the first terrain with the second inside the active zone, before independents are placed. If two lines target the same terrain, the later one wins.
@@ -281,7 +281,7 @@ Replaces every square of the first terrain with the second inside the active zon
 
 ### planezoneunits "&lt;monster&gt;" &lt;count&gt; &lt;chance&gt; { #planezoneunits .command data-toc-label="planezoneunits" data-added="2.5" data-where="plane" }
 
-**Declared in:** [Plane](where-commands-work.md#plane) only
+**Declared in:** Plane only
 {: .declared-in }
 
 Replaces the active zone's independents with spawns of this monster. Repeatable to build a spawn list for the zone. Skips impassable squares, player squares, and squares that already hold an army. Only `water` monsters spawn on water or flooded squares, and `noland` monsters stay off land. Zone units hold their square.
@@ -303,7 +303,7 @@ Replaces the active zone's independents with spawns of this monster. Repeatable 
 
 ### planezonepopulate off { #planezonepopulate .command data-toc-label="planezonepopulate" data-added="2.5" data-where="plane" }
 
-**Declared in:** [Plane](where-commands-work.md#plane) only
+**Declared in:** Plane only
 {: .declared-in }
 
 Leaves the active zone empty, placing no independents there. Cannot be combined with `planezoneunits` on the same zone.
@@ -324,7 +324,7 @@ Leaves the active zone empty, placing no independents there. Cannot be combined 
 
 ### planepopulate "&lt;plane&gt;" | off { #planepopulate .command data-toc-label="planepopulate" data-added="2.5" data-where="plane" }
 
-**Declared in:** [Plane](where-commands-work.md#plane) only
+**Declared in:** Plane only
 {: .declared-in }
 
 Overrides which vanilla plane's independents populate this plane, or disables vanilla population with `off`. Defaults to the `planelike` plane's independents (or none without `planelike`). Vanilla population only spawns on terrains that exist on that vanilla plane, so a plane filled with unrelated terrain stays mostly empty.
@@ -361,7 +361,7 @@ Overrides which vanilla plane's independents populate this plane, or disables va
 
 ### planeunits "&lt;monster&gt;" &lt;count&gt; &lt;chance&gt; { #planeunits .command data-toc-label="planeunits" data-added="2.5" data-where="plane" }
 
-**Declared in:** [Plane](where-commands-work.md#plane) only
+**Declared in:** Plane only
 {: .declared-in }
 
 Replaces the plane's independents (from `planelike` or `planepopulate`) with spawns of this monster on every square outside zones with `planezoneunits` or `planezonepopulate off`. Repeatable. Uses the same square and water rules as [`planezoneunits`](#planezoneunits).
@@ -383,7 +383,7 @@ Replaces the plane's independents (from `planelike` or `planepopulate`) with spa
 
 ### planeswap &lt;terrain&gt; &lt;terrain&gt; { #planeswap .command data-toc-label="planeswap" data-added="2.5" data-where="plane ritual" }
 
-**Declared in:** [Plane](where-commands-work.md#plane), [Ritual](where-commands-work.md#ritual) (vanilla command)
+**Declared in:** Plane, Ritual (vanilla command)
 {: .declared-in }
 
 Replaces every square of the first terrain with the second across the whole plane, after independents are placed. Only applies inside a `newplane` block; elsewhere `planeswap` is the vanilla ritual command. If two lines target the same terrain, the later one wins.
@@ -406,7 +406,7 @@ Replaces every square of the first terrain with the second across the whole plan
 
 ### planereq "&lt;plane&gt;" { #planereq .command data-toc-label="planereq and the rest" data-added="2.5" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Lets vanilla plane commands accept a plane by string (vanilla or modded) in place of a plane number. Because vanilla cannot parse plane names, write these in `.c5se` or on `#!@` lines.
@@ -463,7 +463,7 @@ In `+minunits` and `-minunits`, a quoted plane name must be followed by the mons
 
 ### planeshape "&lt;plane&gt;" "&lt;monster&gt;" { #planeshape .command data-toc-label="planeshape" data-added="2.5" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Transforms the active monster into another monster while on a modded plane, like `elysiumshape` through `voidshape` do on vanilla planes. Declared after `newmonster` or `selectmonster`. `copystats` and `clearspec` affect this (the copy keeps the same target monster).

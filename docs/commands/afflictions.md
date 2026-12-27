@@ -12,7 +12,7 @@ Choose how a unit gets an affliction, what cures it and what happens if it goes 
 
 ### newaffliction "&lt;name&gt;" { #newaffliction .command data-toc-label="newaffliction" data-added="3.6" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Creates an affliction. The unit stats screen shows its name and [icon](#icon). Clicking the icon shows the text from `descr`. Put the affliction's effects below `newaffliction`. The closing `end` is optional.
@@ -53,7 +53,7 @@ Morgul Wound lowers the victim's [Strength and Morale](#stat-changes). After [ab
 
 ### battleaff { #battleaff .command data-toc-label="battleaff" data-added="3.6" data-where="affliction" }
 
-**Declared in:** [Affliction](where-commands-work.md#affliction) only
+**Declared in:** Affliction only
 {: .declared-in }
 
 Lets units heal and resist this affliction like a vanilla battle wound. **Even with `battleaff`, CoE5 never picks a custom affliction at random.**
@@ -253,7 +253,7 @@ The monster's resistance and its items' bonuses are cumulative. A total of `100`
 
 ### startaff "&lt;affliction&gt;" [&lt;chance&gt;] <span class="new-badge">New</span> { #startaff .command data-toc-label="startaff" data-added="3.14" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Gives every unit of this monster a custom or named vanilla affliction (such as `"Disease"`) when created. Multiple lines stack; repeating an affliction replaces it. The unit's owner counts as inflictor for [`newunits -2`](#affliction-newunits).
@@ -319,7 +319,7 @@ Gives every unit of this monster a custom or named vanilla affliction (such as `
 
 ### growtime &lt;turns&gt; <span class="new-badge">New</span> { #growtime .command data-toc-label="growtime" data-added="3.13" data-where="affliction monster" }
 
-**Declared in:** [Affliction](where-commands-work.md#affliction), [Monster](where-commands-work.md#monster) (vanilla command)
+**Declared in:** Affliction, Monster (vanilla command)
 {: .declared-in }
 
 Sets how long the affliction lasts. Getting the same affliction again doesn't restart the count.
@@ -352,7 +352,7 @@ When the time is up, `killunit`, `newunits` and `message` run in the order you w
 
 ### killunit &lt;dmg&gt; <span class="new-badge">New</span> { #killunit .command data-toc-label="killunit" data-added="3.13" data-where="affliction event" }
 
-**Declared in:** [Affliction](where-commands-work.md#affliction), [Event](where-commands-work.md#event) (vanilla command)
+**Declared in:** Affliction, Event (vanilla command)
 {: .declared-in }
 
 Deals damage to the afflicted unit when [`growtime`](#growtime) ends.
@@ -375,7 +375,7 @@ Deals damage to the afflicted unit when [`growtime`](#growtime) ends.
 
 ### newunits &lt;player&gt; "&lt;monsters&gt;" <span class="new-badge">New</span> { #affliction-newunits .command data-toc-label="newunits" data-added="3.13" data-where="affliction event" }
 
-**Declared in:** [Affliction](where-commands-work.md#affliction), [Event](where-commands-work.md#event) (vanilla command)
+**Declared in:** Affliction, Event (vanilla command)
 {: .declared-in }
 
 Spawns units on the afflicted unit's square when [`growtime`](#growtime) ends. `newunits` alone leaves the victim alive. To replace the victim with a Wraith, put `killunit 999` first.
@@ -415,7 +415,7 @@ In Lua, `coe5.giveAffliction` records no player. Follow it with `coe5.setModAffl
 
 ### addstring "&lt;monsters&gt;" <span class="new-badge">New</span> { #affliction-addstring .command data-toc-label="addstring" data-added="3.13" data-where="affliction event" }
 
-**Declared in:** [Affliction](where-commands-work.md#affliction), [Event](where-commands-work.md#event) (vanilla command)
+**Declared in:** Affliction, Event (vanilla command)
 {: .declared-in }
 
 Adds another option to the preceding [`newunits`](#affliction-newunits). CoE5 picks one string at random from `newunits` and all its `addstring` lines.
@@ -442,7 +442,7 @@ Adds another option to the preceding [`newunits`](#affliction-newunits). CoE5 pi
 
 ### message &lt;player&gt; "&lt;text&gt;" <span class="new-badge">New</span> { #message .command data-toc-label="message" data-added="3.13" data-where="affliction event" }
 
-**Declared in:** [Affliction](where-commands-work.md#affliction), [Event](where-commands-work.md#event) (vanilla command)
+**Declared in:** Affliction, Event (vanilla command)
 {: .declared-in }
 
 Sends a message when [`growtime`](#growtime) ends. The affliction's name is the title.
@@ -505,7 +505,7 @@ For other effects, use `coe5.modAfflictionEffect` in a Lua script. See [`coe5_ca
 
 ### selectaffliction "&lt;name&gt;" <span class="new-badge">New</span> { #selectaffliction .command data-toc-label="selectaffliction" data-added="3.13" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Edits an existing custom affliction, including one from another mod. Each `descr`, `icon`, `growtime` or stat line replaces just that value. New `killunit`, `newunits` and `message` lines run after the existing ones.
@@ -530,7 +530,7 @@ Edits an existing custom affliction, including one from another mod. Each `descr
 
 ### clearaffliction <span class="new-badge">New</span> { #clearaffliction .command data-toc-label="clearaffliction" data-added="3.13" data-where="affliction" }
 
-**Declared in:** [Affliction](where-commands-work.md#affliction) only
+**Declared in:** Affliction only
 {: .declared-in }
 
 Removes `battleaff`, stat changes, `growtime` and all actions that run when it ends. The name, `descr` and `icon` stay. Weapons and items that give the affliction still do so.
@@ -557,7 +557,7 @@ To remove `battleaff` from Marsh Fever and keep the Strength penalty, clear the 
 
 ### icon &lt;nbr&gt; | "./&lt;file&gt;" <span class="new-badge">New</span> { #icon .command data-toc-label="icon" data-added="3.10" data-where="affliction anywhere" }
 
-**Declared in:** [Affliction](where-commands-work.md#affliction), [Anywhere](where-commands-work.md#anywhere) (vanilla command)
+**Declared in:** Affliction, Anywhere (vanilla command)
 {: .declared-in }
 
 Sets the affliction's icon on the unit stats screen. The default is the Diseased icon.

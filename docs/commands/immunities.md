@@ -8,7 +8,7 @@ These go after `newmonster`, `selectmonster`, `newitem` or `selectitem`. A `0` a
 
 ### killres, polymorphres, petrifyres, feebleres { #immunities .command data-toc-label="Immunities" data-added="2.12" data-where="monster item" data-toc-rows="killres polymorphres petrifyres feebleres" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 <div class="places" markdown>

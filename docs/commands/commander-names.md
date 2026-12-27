@@ -14,7 +14,7 @@ A name list starts with `newnametype`, with its `addname` commands on the lines 
 
 ### newnametype "&lt;list&gt;" { #newnametype .command data-toc-label="newnametype" data-added="2.4" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Creates a list of commander names. Using a list's name again replaces it, from this mod or another. Use [`selectnametype`](#selectnametype) to add to an existing list.
@@ -35,7 +35,7 @@ Creates a list of commander names. Using a list's name again replaces it, from t
 
 ### addname "&lt;name&gt;" { #addname .command data-toc-label="addname" data-added="2.4" data-where="namelist" }
 
-**Declared in:** [Name list](where-commands-work.md#name-list) only
+**Declared in:** Name list only
 {: .declared-in }
 
 Adds a name to the list.
@@ -54,7 +54,7 @@ Adds a name to the list.
 
 ### selectnametype "&lt;list&gt;" <span class="new-badge">New</span> { #selectnametype .command data-toc-label="selectnametype" data-added="3.13" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Opens a declared mod name list so subsequent `addname` lines append to it. Does not create new lists or open vanilla numbered lists.
@@ -75,7 +75,7 @@ Opens a declared mod name list so subsequent `addname` lines append to it. Does 
 
 ### clearnametype <span class="new-badge">New</span> { #clearnametype .command data-toc-label="clearnametype" data-added="3.13" data-where="namelist" }
 
-**Declared in:** [Name list](where-commands-work.md#name-list) only
+**Declared in:** Name list only
 {: .declared-in }
 
 Clears all names from the open list across all mods.
@@ -94,7 +94,7 @@ Clears all names from the open list across all mods.
 
 ### fixedname "&lt;name&gt;" { #fixedname .command data-toc-label="fixedname" data-added="2.4" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Gives every commander of this monster this name. Goes after `newmonster` or `selectmonster`.

@@ -26,7 +26,7 @@ Pool blocks (`newblesspool`, `selectglobalblesspool`, `selectblesspool`) take po
 
 ### newblesspool "&lt;name&gt;" <span class="new-badge">New</span> { #newblesspool .command data-toc-label="newblesspool" data-added="3.11" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Creates a custom blessing pool.
@@ -53,7 +53,7 @@ Creates a custom blessing pool.
 
 ### selectglobalblesspool "&lt;name&gt;" <span class="new-badge">New</span> { #selectglobalblesspool .command data-toc-label="selectglobalblesspool" data-added="3.13" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Edits an existing pool globally for every class. Closes any open class block.
@@ -86,7 +86,7 @@ Undeclared pool names are ignored (shown in the Mod Error box and `coe5mod.log`)
 
 ### selectblesspool "&lt;name&gt;" <span class="new-badge">New</span> { #selectblesspool .command data-toc-label="selectblesspool" data-added="3.11" data-where="class" }
 
-**Declared in:** [Class](where-commands-work.md#class) only
+**Declared in:** Class only
 {: .declared-in }
 
 Overrides an existing pool for the active class alone (after `newclass` or `selectclass`).
@@ -129,7 +129,7 @@ Outside a class block, or for an undeclared pool, the block is skipped (shown in
 
 ### addbless &lt;effect&gt; &lt;chance&gt; [&lt;amount&gt; &lt;cap&gt;] <span class="new-badge">New</span> { #addbless .command data-toc-label="addbless" data-added="3.11" data-where="blesspool" }
 
-**Declared in:** [Blessing pool](where-commands-work.md#blessing-pool) only
+**Declared in:** Blessing pool only
 {: .declared-in }
 
 Adds an effect to the open pool.
@@ -167,7 +167,7 @@ Include `<amount>` and `<cap>` for additive effects (marked **Yes** in the [bles
 
 ### removebless &lt;effect&gt; <span class="new-badge">New</span> { #removebless .command data-toc-label="removebless" data-added="3.11" data-where="blesspool" }
 
-**Declared in:** [Blessing pool](where-commands-work.md#blessing-pool) only
+**Declared in:** Blessing pool only
 {: .declared-in }
 
 Removes every entry for an effect from the pool, including duplicates like the two Strength entries in `"Blessed"`.
@@ -188,7 +188,7 @@ Removes every entry for an effect from the pool, including duplicates like the t
 
 ### clearblesspool <span class="new-badge">New</span> { #clearblesspool .command data-toc-label="clearblesspool" data-added="3.11" data-where="blesspool" }
 
-**Declared in:** [Blessing pool](where-commands-work.md#blessing-pool) only
+**Declared in:** Blessing pool only
 {: .declared-in }
 
 Removes all entries from the open pool, including vanilla entries and earlier mods' entries. The pool's name, icon, and description stay.
@@ -207,7 +207,7 @@ Removes all entries from the open pool, including vanilla entries and earlier mo
 
 ### copyblesspool "&lt;pool&gt;" <span class="new-badge">New</span> { #copyblesspool .command data-toc-label="copyblesspool" data-added="3.13" data-where="blesspool" }
 
-**Declared in:** [Blessing pool](where-commands-work.md#blessing-pool) only
+**Declared in:** Blessing pool only
 {: .declared-in }
 
 Replaces the open pool's entries with another pool's (including vanilla `"Blessed"` or `"Dark Blessing"`), without copying name, icon, or description. Place before any `addbless` or `removebless` lines you want to keep. Inside `selectblesspool`, copies the source's finalized global entries rather than another class's overrides.
@@ -234,7 +234,7 @@ Naming an undeclared pool, the open pool itself, or using `copyblesspool` inside
 
 ### holy "&lt;blessingpoolname&gt;" [0] <span class="new-badge">New</span> { #holy .command data-toc-label="holy" data-added="3.13" data-where="monster item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 Assigns a custom blessing pool to the active monster or magic item (after `newmonster`, `selectmonster`, `newitem`, or `selectitem`). `copystats` and `clearspec` affect these pools.
@@ -345,7 +345,7 @@ Set the icon inside a pool block with [`icon`](afflictions.md#icon) `<nbr>` (`0`
 
 ### blessname "&lt;name&gt;" <span class="new-badge">New</span> { #blessname .command data-toc-label="blessname" data-added="3.13" data-where="blesspool" }
 
-**Declared in:** [Blessing pool](where-commands-work.md#blessing-pool) only
+**Declared in:** Blessing pool only
 {: .declared-in }
 
 Sets the player-facing display name (unit stats label, window title, and gain messages for vanilla or isolated pools; section header in Bless Effects for shared pools). Commands still reference the declared pool name.
@@ -366,7 +366,7 @@ Sets the player-facing display name (unit stats label, window title, and gain me
 
 ### descr "&lt;text&gt;" <span class="new-badge">New</span> { #descr .command data-toc-label="descr" data-added="3.13" data-where="blesspool monster item ritual" }
 
-**Declared in:** [Blessing pool](where-commands-work.md#blessing-pool), [Monster](where-commands-work.md#monster) (vanilla command), [Magic item](where-commands-work.md#magic-item) (vanilla command), [Ritual](where-commands-work.md#ritual) (vanilla command)
+**Declared in:** Blessing pool, Monster (vanilla command), Magic item (vanilla command), Ritual (vanilla command)
 {: .declared-in }
 
 Sets the one-line description shown in the pool's window (or under its header in Bless Effects for shared pools). Custom pools omit it by default; vanilla pools keep their vanilla text. Long lines widen the window.
@@ -389,7 +389,7 @@ Sets the one-line description shown in the pool's window (or under its header in
 
 ### gainbless "&lt;pool&gt;" &lt;percent&gt; <span class="new-badge">New</span> { #gainbless .command data-toc-label="gainbless" data-added="3.11" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Like vanilla `gainbless`, but grants a random effect from the named pool instead of `"Blessed"`.

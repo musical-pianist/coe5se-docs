@@ -11,7 +11,7 @@ Pick any mod's class by string, hide it from players and AI, or add alternate st
 
 ### selectclass "&lt;class&gt;" { #selectclass .command data-toc-label="selectclass" data-added="2.10" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Picks a class by string, as a mod's class number changes with the mods a player has on, since CoE5SE gives mods 50 more class slots.
@@ -34,7 +34,7 @@ A name no class has stops the game with its Mod Error at that line, naming the c
 
 ### aiclass 2 { #aiclass .command data-toc-label="aiclass" data-added="2.10" data-where="class" }
 
-**Declared in:** [Class](where-commands-work.md#class) only
+**Declared in:** Class only
 {: .declared-in }
 
 Takes the class away from every player, human and AI: Choose Class leaves it out, and no Random player gets it. Goes after `newclass` or `selectclass`. Clear the game's classes out of a total rework with it, so no Baron or Senator turns up in Middle-earth.
@@ -63,7 +63,7 @@ Leave enough classes for every Random player. With "unique random players" on an
 
 ### variantcom "&lt;monster&gt;" <span class="new-badge">New</span> { #variantcom .command data-toc-label="variantcom" data-added="3.13" data-where="class" }
 
-**Declared in:** [Class](where-commands-work.md#class) only
+**Declared in:** Class only
 {: .declared-in }
 
 Adds an alternate starting commander. Each player gets `setmaincom` or a `variantcom` line at random, with equal odds.
@@ -86,7 +86,7 @@ Variants stack across mods. `clearstartunits` clears them too, so put `variantco
 
 ### variantunit "&lt;from&gt;" <span class="new-badge">New</span> { #variantunit .command data-toc-label="variantunit" data-added="3.13" data-where="class" }
 
-**Declared in:** [Class](where-commands-work.md#class) only
+**Declared in:** Class only
 {: .declared-in }
 
 Replaces every starting unit of one type when the preceding [`variantcom`](#variantcom) is picked. Requires [`variantinto`](#variantinto) on the next line.
@@ -111,7 +111,7 @@ Swaps don't chain, so two units can trade places.
 
 ### variantinto "&lt;to&gt;" <span class="new-badge">New</span> { #variantinto .command data-toc-label="variantinto" data-added="3.13" data-where="class" }
 
-**Declared in:** [Class](where-commands-work.md#class) only
+**Declared in:** Class only
 {: .declared-in }
 
 Sets the replacement monster for the preceding [`variantunit`](#variantunit).
@@ -134,7 +134,7 @@ Sets the replacement monster for the preceding [`variantunit`](#variantunit).
 
 ### nomercs [0] <span class="new-badge">New</span> { #nomercs .command data-toc-label="nomercs" data-added="3.11" data-where="class" }
 
-**Declared in:** [Class](where-commands-work.md#class) only
+**Declared in:** Class only
 {: .declared-in }
 
 Removes generic hired recruitment offers from the class, even when the player owns guilds. Use `nomercs 0` to turn them back on.
@@ -168,7 +168,7 @@ No vanilla command blocks guild offers or guild human heroes.
 
 ### classhero "&lt;monster&gt;" [&lt;terrain&gt;] [&lt;terrain&gt;] <span class="new-badge">New</span> { #classhero .command data-toc-label="classhero" data-added="3.11" data-where="class" }
 
-**Declared in:** [Class](where-commands-work.md#class) only
+**Declared in:** Class only
 {: .declared-in }
 
 Adds a random hero to the class, like the Dwarf Queen's Chosen of Dvalin. Each turn, one of the class's heroes has a chance to arrive on Elysium on one of its allowed terrains, following the same placement rules. Heroes from all enabled mods are added after any vanilla heroes for that class.
@@ -208,7 +208,7 @@ Unknown monsters or terrains are ignored (shown in the Mod Error box and `coe5mo
 
 ### clearclasshero <span class="new-badge">New</span> { #clearclasshero .command data-toc-label="clearclasshero" data-added="3.11" data-where="class" }
 
-**Declared in:** [Class](where-commands-work.md#class) only
+**Declared in:** Class only
 {: .declared-in }
 
 Clears all random heroes from the class, including vanilla heroes and any added by mods loaded before yours. Put this before `classhero` if you want to replace a class's roster instead of adding to it. A class left with no random heroes goes back to getting the Unexpected Hero and Old Weapon Master.

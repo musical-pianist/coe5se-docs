@@ -211,7 +211,7 @@ Missing: "Once per game. Dunedain Rangers or Rohirrim Riders join Gandalf." (Ist
 
 ### language "&lt;tag&gt;" { #language .command data-toc-label="language" data-added="3.6" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 **Legacy form:** `language "<tag>" "<name>"`
@@ -241,7 +241,7 @@ Set the display name shown in Mod Settings with [`languagename`](#languagename) 
 
 ### languagename "&lt;name&gt;" <span class="new-badge">New</span> { #languagename .command data-toc-label="languagename" data-added="3.13" data-where="language" }
 
-**Declared in:** [Language](where-commands-work.md#language) only
+**Declared in:** Language only
 {: .declared-in }
 
 **Legacy form:** `language "<tag>" "<name>"`
@@ -267,7 +267,7 @@ Sets the language's display name in Mod Settings, written in that language. Vali
 
 ### fallbackfont "&lt;file&gt;" { #fallbackfont .command data-toc-label="fallbackfont" data-added="3.6" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 **Legacy form:** `fallbackfont "<file>" "<tag>"`
@@ -295,7 +295,7 @@ Follow with [`fontlanguage`](#fontlanguage) to prioritize this font for a specif
 
 ### fontlanguage "&lt;tag&gt;" <span class="new-badge">New</span> { #fontlanguage .command data-toc-label="fontlanguage" data-added="3.13" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 **Legacy form:** `fallbackfont "<file>" "<tag>"`

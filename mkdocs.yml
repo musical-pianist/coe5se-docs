@@ -38,7 +38,6 @@ extra_css:
 extra_javascript:
   - javascripts/collapse_toc_sections.js
   - javascripts/mod_explorer.js
-  - javascripts/where_commands.js
 validation:
   anchors: warn
 markdown_extensions:
@@ -101,7 +100,6 @@ nav:
           - Afflictions: commands/afflictions.md
           - Exploding Dice: commands/noexplode.md
           - Monsters and Rituals by Name: commands/monster-names.md
-      - Where Commands Work: commands/where-commands-work.md
       - Limits: commands/limits.md
   - Lua:
       - Overview: lua/index.md

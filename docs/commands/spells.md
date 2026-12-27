@@ -14,7 +14,7 @@ Each new spell needs [`newspell`](#newspell), [`spellpath`](#path), [`level`](#l
 
 ### newspell "&lt;name&gt;" { #newspell .command data-toc-label="newspell" data-added="1.2" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Creates a spell. Reusing an existing name creates a second spell rather than replacing the first; use [`selectspell`](#selectspell) to edit an existing spell.
@@ -35,7 +35,7 @@ Creates a spell. Reusing an existing name creates a second spell rather than rep
 
 ### selectspell "&lt;name&gt;" [&lt;offset&gt;] <span class="new-badge">New</span> { #selectspell .command data-toc-label="selectspell" data-added="3.13" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Opens an existing vanilla or earlier-mod spell for editing across all casters. `spellpath`, `level`, and `weapon` override existing values; [modifiers](spell-modifiers.md) append.
@@ -65,7 +65,7 @@ If no spell matches, <!-- vale CoE5SE.Reports = NO -->the block is skipped<!-- v
 
 ### matchspellpath "&lt;path&gt;" <span class="new-badge">New</span> { #matchspellpath .command data-toc-label="matchspellpath" data-added="3.13" data-where="spell" }
 
-**Declared in:** [Spell](where-commands-work.md#spell) only
+**Declared in:** Spell only
 {: .declared-in }
 
 Filters [`selectspell`](#selectspell) to the matching spell in this magic path (useful for shared vanilla names like the 14 spells named Sleep; omitted, `selectspell` opens the first match). Declare once immediately after `selectspell`; `offset` then indexes within this path.
@@ -92,7 +92,7 @@ Filters [`selectspell`](#selectspell) to the matching spell in this magic path (
 
 ### clearspell <span class="new-badge">New</span> { #clearspell .command data-toc-label="clearspell" data-added="3.13" data-where="spell" }
 
-**Declared in:** [Spell](where-commands-work.md#spell) only
+**Declared in:** Spell only
 {: .declared-in }
 
 Removes all [modifiers](spell-modifiers.md) and [army healing](army-healing.md) lines from the open spell. Keeps its path, level, and weapon.
@@ -117,7 +117,7 @@ Removes all [modifiers](spell-modifiers.md) and [army healing](army-healing.md) 
 
 ### spellpath "&lt;name&gt;" | &lt;nbr&gt; <span class="new-badge">New</span> { #path .command data-toc-label="spellpath" data-added="3.13" data-where="spell" }
 
-**Declared in:** [Spell](where-commands-work.md#spell) only
+**Declared in:** Spell only
 {: .declared-in }
 
 **Legacy name:** `path`
@@ -170,7 +170,7 @@ Sets the spell's magic path.
 
 ### level &lt;level&gt; { #level .command data-toc-label="level" data-added="1.2" data-where="spell ritual" }
 
-**Declared in:** [Spell](where-commands-work.md#spell), [Ritual](where-commands-work.md#ritual) (vanilla command)
+**Declared in:** Spell, Ritual (vanilla command)
 {: .declared-in }
 
 Sets the spell's level. Inside a spell only; elsewhere `level` is the game's ritual level.
@@ -191,7 +191,7 @@ Sets the spell's level. Inside a spell only; elsewhere `level` is the game's rit
 
 ### weapon &lt;dmg&gt; "&lt;weapon&gt;" | &lt;nbr&gt; { #weapon .command data-toc-label="weapon" data-added="1.2" data-where="spell" }
 
-**Declared in:** [Spell](where-commands-work.md#spell) only
+**Declared in:** Spell only
 {: .declared-in }
 
 Sets the weapon the spell casts and its damage, as `meleeweapon` does for a monster.

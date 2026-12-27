@@ -23,7 +23,7 @@ These commands match any vanilla monster trait, movement, or ability command (sp
 
 ### onlyaffects &lt;trait&gt; { #onlyaffects .command data-toc-label="onlyaffects" data-added="2.5" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 Restricts the weapon so it affects only units with this trait, like vanilla `affectundead`. Every other unit takes no damage and no effect.
@@ -56,7 +56,7 @@ Restricts the weapon so it affects only units with this trait, like vanilla `aff
 
 ### doesntaffect &lt;trait&gt; { #doesntaffect .command data-toc-label="doesntaffect" data-added="2.5" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 Prevents the weapon from affecting units with this trait, like vanilla `inanimate`. If a unit matches both `onlyaffects` and `doesntaffect`, it is unaffected.
@@ -89,7 +89,7 @@ Prevents the weapon from affecting units with this trait, like vanilla `inanimat
 
 ### doubledmgvs &lt;trait&gt; { #doubledmgvs .command data-toc-label="doubledmgvs" data-added="2.5" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 Doubles the weapon's damage against units with this trait, like vanilla `stonekill`. Stacks with vanilla `holykill`, `undkill`, or `stonekill` on the same weapon.
@@ -124,7 +124,7 @@ Doubles the weapon's damage against units with this trait, like vanilla `stoneki
 
 ### minrange &lt;squares&gt; <span class="new-badge">New</span> { #minrange .command data-toc-label="minrange" data-added="3.12" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 Sets the minimum range of the weapon, like the counterpart to vanilla `range`. The weapon never aims at a unit closer than this and skips firing if every target is too close, though an `aoe` can still catch nearer units. Pair a `range 4` weapon with a `minrange 5` weapon on the same monster for seamless close and long range with no gap; each fires when it has a target.
@@ -151,7 +151,7 @@ Chain a weapon's attack to a nearby unit whenever it wounds, like chain lightnin
 
 ### chain <span class="new-badge">New</span> { #chain .command data-toc-label="chain" data-added="3.12" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 Chains the weapon once whenever it wounds a target, firing the same weapon from the wounded unit to the closest living enemy within the weapon's range (never the attacker or the same unit). An `aoe` weapon can chain once per wounded unit, and each extra hit strikes a single target without parrying or evasion. Extra hits never chain again, and vanilla `next` triggers only on the initial hit.
@@ -174,7 +174,7 @@ Chains the weapon once whenever it wounds a target, firing the same weapon from 
 
 ### chainrange &lt;squares&gt; <span class="new-badge">New</span> { #chainrange .command data-toc-label="chainrange" data-added="3.12" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 Sets how far from the wounded unit [`chain`](#chain) can reach, replacing the weapon's `range`.
@@ -197,7 +197,7 @@ Sets how far from the wounded unit [`chain`](#chain) can reach, replacing the we
 
 ### chainchance &lt;percent&gt; <span class="new-badge">New</span> { #chainchance .command data-toc-label="chainchance" data-added="3.12" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 Sets the percent chance for [`chain`](#chain) to trigger on each wound. Without this line, `chain` always triggers.
@@ -220,7 +220,7 @@ Sets the percent chance for [`chain`](#chain) to trigger on each wound. Without 
 
 ### chainall <span class="new-badge">New</span> { #chainall .command data-toc-label="chainall" data-added="3.12" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 Lets [`chain`](#chain) jump to the closest living unit on either side, never the attacker. If both `chainall` and [`chainfriend`](#chainfriend) appear on the same weapon, the later line wins.
@@ -241,7 +241,7 @@ Lets [`chain`](#chain) jump to the closest living unit on either side, never the
 
 ### chainfriend <span class="new-badge">New</span> { #chainfriend .command data-toc-label="chainfriend" data-added="3.12" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 Restricts [`chain`](#chain) to the closest living unit on the attacker's side (including allies), never the attacker. Pairs with vanilla `onlyfriend` for chaining blessings and heals.
@@ -264,7 +264,7 @@ Restricts [`chain`](#chain) to the closest living unit on the attacker's side (i
 
 ### chainreq &lt;trait&gt; <span class="new-badge">New</span> { #chainfrom .command data-toc-label="chainreq" data-added="3.13" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 **Legacy name:** `chainfrom`
@@ -310,7 +310,7 @@ Unrecognized traits are ignored (shown in the Mod Error box and `coe5mod.log`), 
 
 ### beamwidth &lt;width&gt; { #beamwidth .command data-toc-label="beamwidth" data-added="3.0" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 **Legacy form:** `beamwidth <width> lines`
@@ -350,7 +350,7 @@ Like vanilla beams, side lanes hit friendly units unless the weapon has `onlyene
 
 ### beamlines <span class="new-badge">New</span> { #beamlines .command data-toc-label="beamlines" data-added="3.13" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 **Legacy form:** `beamwidth <width> lines`
@@ -391,7 +391,7 @@ Valid anywhere in the weapon block (a subsequent `beamwidth` preserves it). Clea
 
 ### vfxcolor &lt;red&gt; &lt;green&gt; &lt;blue&gt; <span class="new-badge">New</span> { #lookcolor .command data-toc-label="vfxcolor" data-added="3.13" data-where="weapon vfx" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon), [Visual effect](where-commands-work.md#visual-effect)
+**Declared in:** Weapon, Visual effect
 {: .declared-in }
 
 **Legacy name:** `lookcolor`
@@ -415,7 +415,7 @@ Tints a weapon's strike `look` or `vfx` (or a `newvfx`/`selectvfx` block), smoke
 
 ### vfxsmokecolor &lt;red&gt; &lt;green&gt; &lt;blue&gt; <span class="new-badge">New</span> { #vfxsmokecolor .command data-toc-label="vfxsmokecolor" data-added="3.13" data-where="weapon vfx" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon), [Visual effect](where-commands-work.md#visual-effect)
+**Declared in:** Weapon, Visual effect
 {: .declared-in }
 
 **Legacy form:** `lookcolor smoke <red> <green> <blue>`
@@ -441,7 +441,7 @@ Tints only the smoke of a strike `look`/`vfx` (or a `newvfx`/`selectvfx` block).
 
 ### flyvfxcolor &lt;red&gt; &lt;green&gt; &lt;blue&gt; <span class="new-badge">New</span> { #flylookcolor .command data-toc-label="flyvfxcolor" data-added="3.13" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 **Legacy name:** `flylookcolor`
@@ -465,7 +465,7 @@ Tints the weapon's flight `flylook` or `flyvfx`, smoke included. With `flymode 1
 
 ### flyvfxsmokecolor &lt;red&gt; &lt;green&gt; &lt;blue&gt; <span class="new-badge">New</span> { #flyvfxsmokecolor .command data-toc-label="flyvfxsmokecolor" data-added="3.13" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 **Legacy form:** `flylookcolor smoke <red> <green> <blue>`
@@ -491,7 +491,7 @@ Tints only the smoke of a weapon's flight `flylook` or `flyvfx`. Overrides [`fly
 
 ### vfx "&lt;name&gt;"|&lt;nbr&gt; <span class="new-badge">New</span> { #vfx .command data-toc-label="vfx" data-added="3.13" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 Assigns a strike visual effect by name or number, like vanilla `look`. Your mod's [`newvfx`](#newvfx) name takes priority over vanilla's; declare custom effects above the weapon.
@@ -512,7 +512,7 @@ Assigns a strike visual effect by name or number, like vanilla `look`. Your mod'
 
 ### flyvfx "&lt;name&gt;"|&lt;nbr&gt; <span class="new-badge">New</span> { #flyvfx .command data-toc-label="flyvfx" data-added="3.13" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 Assigns a flight visual effect by name or number, like vanilla `flylook`. Same lookup rules as [`vfx`](#vfx). With `flymode 1`, a vanilla name or number is read as a Fly Sprite (just like `flylook`), so `flyvfx "Flame"` crashes when fired; a `newvfx` effect is safe with any `flymode`.
@@ -533,7 +533,7 @@ Assigns a flight visual effect by name or number, like vanilla `flylook`. Same l
 
 ### newvfx "&lt;name&gt;" <span class="new-badge">New</span> { #newvfx .command data-toc-label="newvfx" data-added="3.13" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Declares a custom visual effect for your mod. Must begin with [`copyvfx`](#copyvfx) on the next line, followed by optional [VFX properties](#vfx-properties) and an optional `end`.
@@ -564,7 +564,7 @@ Declares a custom visual effect for your mod. Must begin with [`copyvfx`](#copyv
 
 ### copyvfx &lt;nbr&gt;|"&lt;name&gt;" <span class="new-badge">New</span> { #copyvfx .command data-toc-label="copyvfx" data-added="3.13" data-where="vfx" }
 
-**Declared in:** [Visual effect](where-commands-work.md#visual-effect) only
+**Declared in:** Visual effect only
 {: .declared-in }
 
 Required first line inside [`newvfx`](#newvfx). Copies an existing effect as the base; without it, <!-- vale CoE5SE.Reports = NO -->the rest of the block is skipped.<!-- vale CoE5SE.Reports = YES -->
@@ -585,7 +585,7 @@ Required first line inside [`newvfx`](#newvfx). Copies an existing effect as the
 
 ### selectvfx "&lt;name&gt;"|&lt;nbr&gt; <span class="new-badge">New</span> { #selectvfx .command data-toc-label="selectvfx" data-added="3.13" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Opens a declared custom effect for editing, or modifies a vanilla effect **globally** across every weapon, wall, and trap that uses it (use [`newvfx`](#newvfx) to affect one weapon).
@@ -610,7 +610,7 @@ Opens a declared custom effect for editing, or modifies a vanilla effect **globa
 
 ### vfxparticles, vfxspeed, vfxrise, vfxduration, vfxsize, clearvfx, and smoke lines <span class="new-badge">New</span> { #vfx-properties .command data-toc-label="VFX properties" data-added="3.13" data-where="vfx" data-toc-rows="vfxparticles vfxspeed vfxrise vfxduration vfxsize vfxsmokeparticles vfxsmokespeed vfxsmokerise vfxsmokeduration vfxsmokesize vfxsmokespr clearvfx" }
 
-**Declared in:** [Visual effect](where-commands-work.md#visual-effect) only
+**Declared in:** Visual effect only
 {: .declared-in }
 
 Optional property overrides inside [`newvfx`](#newvfx) (after [`copyvfx`](#copyvfx)) or [`selectvfx`](#selectvfx). Plain lines affect all particles including smoke; `vfxsmoke*` lines target smoke only, override plain lines regardless of order, and <!-- vale CoE5SE.Reports = NO -->are ignored on smoke-free effects<!-- vale CoE5SE.Reports = YES -->. Later lines override earlier ones.
@@ -669,7 +669,7 @@ Optional property overrides inside [`newvfx`](#newvfx) (after [`copyvfx`](#copyv
 
 ### reanimate "&lt;monster&gt;" { #reanimate .command data-toc-label="reanimate" data-added="3.2" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 **Legacy form:** `reanimate <type> "<monster>"`
@@ -693,7 +693,7 @@ Turns victims killed by the weapon into this monster instead of a Soulless. Like
 
 ### reanimatecorpse &lt;type&gt; <span class="new-badge">New</span> { #reanimatecorpse .command data-toc-label="reanimatecorpse" data-added="3.13" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 **Legacy form:** `reanimate <type> "<monster>"`
@@ -725,7 +725,7 @@ Pairs are evaluated in declaration order before any untyped [`reanimate`](#reani
 
 ### reanimateinto "&lt;monster&gt;" <span class="new-badge">New</span> { #reanimateinto .command data-toc-label="reanimateinto" data-added="3.13" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 **Legacy form:** `reanimate <type> "<monster>"`
@@ -751,7 +751,7 @@ Specifies the replacement monster for the preceding [`reanimatecorpse`](#reanima
 
 ### mutate "&lt;monster&gt;" { #mutate .command data-toc-label="mutate" data-added="3.2" data-where="weapon" }
 
-**Declared in:** [Weapon](where-commands-work.md#weapon) only
+**Declared in:** Weapon only
 {: .declared-in }
 
 Turns victims killed by the weapon into this monster instead of the monster after the killer in the monster list. Like vanilla `mutate`, it skips inanimate and ethereal victims. A second `mutate` line replaces the first. `mutate 0` turns it off and drops the named `mutate` monster on the weapon, so a bare `mutate` after it works as in vanilla.

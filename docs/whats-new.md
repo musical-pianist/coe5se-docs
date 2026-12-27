@@ -6,9 +6,11 @@ The commands and pages each CoE5SE release added, newest first.
 
 ## CoE5SE 3.14 { #v3-14 }
 
+[Release notes on GitHub](https://github.com/musical-pianist/coe5se/releases/tag/CoE5SE-v3.14.0)
+
 - **[Monster Traits](commands/monster-traits.md)**: [`disenchant`](commands/monster-traits.md#disenchant), [`disenchantname`](commands/monster-traits.md#disenchantname)
 - **[Recruitment Bonuses](commands/recruitment.md)**: [`recnobase`](commands/recruitment.md#recnobase)
-- **[Ritual Effects](commands/ritual-effects.md)**: [`orterr`](commands/ritual-effects.md#orterr), [`andterr`](commands/ritual-effects.md#andterr), [`ornearby`](commands/ritual-effects.md#ornearby), [`resurrect`](commands/ritual-effects.md#resurrect), [`disenchantable`](commands/ritual-effects.md#disenchantable), [`enchaff`](commands/ritual-effects.md#enchaff), [`enchenemyaff`](commands/ritual-effects.md#enchenemyaff)
+- **[Ritual Effects](commands/ritual-effects.md)**: [`orterr`](commands/ritual-effects.md#orterr), [`andterr`](commands/ritual-effects.md#andterr), [`ornearby`](commands/ritual-effects.md#ornearby), [`randomloc`](commands/ritual-effects.md#randomloc), [`resurrect`](commands/ritual-effects.md#resurrect), [`disenchantable`](commands/ritual-effects.md#disenchantable), [`enchaff`](commands/ritual-effects.md#enchaff), [`enchenemyaff`](commands/ritual-effects.md#enchenemyaff)
 - **[Afflictions](commands/afflictions.md)**: [`startaff`](commands/afflictions.md#startaff)
 
 ## CoE5SE 3.13 { #v3-13 }

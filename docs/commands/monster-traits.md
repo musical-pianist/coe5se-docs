@@ -22,7 +22,7 @@ To set the corpse a monster leaves, use `corpsetype` on [Corpses](corpses.md). T
 
 ### small { #small .command data-toc-label="small" data-added="2.3" data-where="monster item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 Makes the unit small, like vanilla Goblins.
@@ -69,7 +69,7 @@ A humanoid holder leaves a `small` corpse, but a holder slain and raised as a So
 
 ### combatcaster { #combatcaster .command data-toc-label="combatcaster" data-added="2.3" data-where="monster item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 Makes the unit a Combat Caster, like vanilla Paladins.
@@ -104,7 +104,7 @@ Makes the unit a Combat Caster, like vanilla Paladins.
 
 ### hates "&lt;kind&gt;" { #hates .command data-toc-label="hates" data-added="2.11" data-where="monster item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 Makes the unit hate a kind. Each turn, it has a 15% chance to kill one unit on its square that is `hated` as that kind. Only units on the same team can die this way, making `hates` a drawback to mixing both kinds in one army rather than a weapon.
@@ -160,7 +160,7 @@ Makes the unit hate a kind. Each turn, it has a 15% chance to kill one unit on i
 
 ### hated "&lt;kind&gt;" { #hated .command data-toc-label="hated" data-added="2.11" data-where="monster item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 Marks the unit as hated as that kind, so friendly units on the same square with matching `hates` may kill it. Vanilla Cultists are hated as `"witches & cultists"`, and Fire Elementals as `"fire beings"`.
@@ -199,7 +199,7 @@ Marks the unit as hated as that kind, so friendly units on the same square with 
 
 ### forest <span class="new-badge">New</span> { #forest .command data-toc-label="forest" data-added="3.12" data-where="monster item terrain" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item), [Terrain](where-commands-work.md#terrain) (vanilla command)
+**Declared in:** Monster, Magic item, Terrain (vanilla command)
 {: .declared-in }
 
 Gives the unit Forest Move, like vanilla `swamp`: an army pays 2 fewer action points to enter a forest square, to a minimum of 1. Every living unit in the army must have Forest Move (from the monster or a held item); flying, floating, and teleporting units count toward this, though an all-flying army still uses vanilla's air cost. `clearspec` leaves this, as vanilla keeps movement commands separate; use `clearmove` to remove it.
@@ -234,7 +234,7 @@ Gives the unit Forest Move, like vanilla `swamp`: an army pays 2 fewer action po
 
 ### jungle <span class="new-badge">New</span> { #jungle .command data-toc-label="jungle" data-added="3.12" data-where="monster item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 Gives the unit Jungle Move. Works like [`forest`](#forest), but for jungle squares (`clearspec` leaves it; use `clearmove`).
@@ -273,7 +273,7 @@ Abilities that vanilla monsters already use, exposed here because the base game 
 
 ### rangebonus &lt;value&gt; <span class="new-badge">New</span> { #rangebonus .command data-toc-label="rangebonus" data-added="3.11" data-where="monster item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 Increases the range of the unit's weapons and battle spells that have range 2 or higher, like Silver Mirrors.
@@ -294,7 +294,7 @@ Increases the range of the unit's weapons and battle spells that have range 2 or
 
 ### wallcover &lt;value&gt; <span class="new-badge">New</span> { #wallcover .command data-toc-label="wallcover" data-added="3.13" data-where="monster item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 Adds Wall Cover while standing on a battlefield wall piece (parapet, rampart, or ship deck), stacking with the piece's cover. Does nothing off a wall. On a magic item, the holder receives the bonus. Displays **Wall Cover** on the unit stats screen.
@@ -321,7 +321,7 @@ Before armor, each incoming ranged hit deals `0` to `3 x value` less damage, and
 
 ### wallrangebonus &lt;value&gt; <span class="new-badge">New</span> { #wallrangebonus .command data-toc-label="wallrangebonus" data-added="3.13" data-where="monster item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 Adds Wall Range Bonus while standing on a battlefield wall piece (parapet, rampart, or ship deck) during a siege, stacking with the piece's bonus for weapons with range 3 or higher. Does nothing off a wall or outside sieges. On a magic item, the holder receives the bonus. Displays **Wall Range Bonus** on the unit stats screen.
@@ -346,7 +346,7 @@ Adds Wall Range Bonus while standing on a battlefield wall piece (parapet, rampa
 
 ### mirrorcloaking &lt;value&gt; <span class="new-badge">New</span> { #mirrorcloaking .command data-toc-label="mirrorcloaking" data-added="3.11" data-where="monster item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 Disguises units on the same square as Vanara, like Rakshasas. The disguise applies at the end of the owner's turn for other players, while the owner still sees the real units. Front-rank units look like Vanara Soldiers, and back-rank units look like Vanara Archers.
@@ -369,7 +369,7 @@ Units larger than 1 square cannot be cloaked. If a mod renames or removes either
 
 ### magictattoo <span class="new-badge">New</span> { #magictattoo .command data-toc-label="magictattoo" data-added="3.11" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Like `darkbless 1`, except the unit stats screen displays **Magic Tattoo** (as on Painted Amazons). The unit receives all tattoos its owner has designed, along with every other active [blessing](blessing-pools.md).
@@ -410,7 +410,7 @@ Monsters only; ignored inside a magic item block (shown in the Mod Error box and
 
 ### bringerofplenty &lt;terrain nbr&gt; <span class="new-badge">New</span> { #bringerofplenty .command data-toc-label="bringerofplenty" data-added="3.11" data-where="monster item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 Gives the unit's square a one-time Blessing of Plenty at the start of the owner's turn if it matches the given terrain, like the Cow of Plenty. The square permanently gains +1 gold income, even after the unit leaves, unless its terrain turns into one without gold. Squares with no gold income are unaffected.
@@ -434,7 +434,7 @@ Gives the unit's square a one-time Blessing of Plenty at the start of the owner'
 
 ### limitgem &lt;value&gt; <span class="new-badge">New</span> { #limitgem .command data-toc-label="limitgem" data-added="3.11" data-where="monster item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 Adds bonus gem income to the unit's square, like the Onyx Oracle. It can at most double the gem income the square already has before this bonus. Multiple units on the same team and square stack, just like `limitgold`.
@@ -455,7 +455,7 @@ Adds bonus gem income to the unit's square, like the Onyx Oracle. It can at most
 
 ### homeplane "&lt;plane&gt;" <span class="new-badge">New</span> { #homeplane .command data-toc-label="homeplane" data-added="3.13" data-where="monster item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 Like vanilla `homeplane <plane nbr>`, reforms the unit on the chosen plane when slain elsewhere and turns it over to that plane's independents (Inferno's faction for Inferno). Takes a vanilla or [modded](planes.md) plane by string, and works on magic items as well as monsters. Because vanilla cannot parse plane names, write this in a `.c5se` or on `#!@` lines.
@@ -508,7 +508,7 @@ Unknown plane names are ignored (shown in the Mod Error box and `coe5mod.log`).
 
 ### reformplane ["&lt;plane&gt;"] <span class="new-badge">New</span> { #reformplane .command data-toc-label="reformplane" data-added="3.11" data-where="monster item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 Like [`homeplane`](#homeplane), reforms the unit on the chosen plane when slain elsewhere. Unlike `homeplane`, the unit stays under its owner's control (like the Renatus) instead of turning independent or joining the plane's faction. Dying on the named plane is permanent death; if set to Elysium, the Sky, or Agartha, dying on any of those three planes kills the unit permanently.
@@ -545,7 +545,7 @@ Writing `0` picks Elysium instead of removing this ability. To remove it, add `h
 
 ### banishplane ["&lt;plane&gt;"] <span class="new-badge">New</span> { #banishplane .command data-toc-label="banishplane" data-added="3.11" data-where="monster item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 Sets which plane an `undead` or `demonic` unit with `banishsurv` is sent to when banished, like the Tzitzimitl returning to Aztlan. The unit cannot be banished while already standing on that plane.
@@ -584,7 +584,7 @@ Writing `0` picks Elysium instead of removing this ability. To remove it, use `c
 
 ### disenchant <span class="new-badge">New</span> { #disenchant .command data-toc-label="disenchant" data-added="3.14" data-where="monster item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 Gives the commander (or magic item holder) a 3 action point commander order that removes every enemy enchantment and guild on its square (friendly and allied ones stay). Always succeeds, costs nothing if there is nothing to remove, and AI commanders use it too. `disenchant 0` removes it. For a per-enchantment version usable by any enemy commander, see [`disenchantable`](ritual-effects.md#disenchantable).
@@ -619,7 +619,7 @@ Gives the commander (or magic item holder) a 3 action point commander order that
 
 ### disenchantname "&lt;name&gt;" <span class="new-badge">New</span> { #disenchantname .command data-toc-label="disenchantname" data-added="3.14" data-where="monster item ritual" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item), [Ritual](where-commands-work.md#ritual)
+**Declared in:** Monster, Magic item, Ritual
 {: .declared-in }
 
 Renames the [`disenchant`](#disenchant) or [`disenchantable`](ritual-effects.md#disenchantable) order from `Disenchant`. Declare in the same monster, magic item, or ritual block.
@@ -646,7 +646,7 @@ Renames the [`disenchant`](#disenchant) or [`disenchantable`](ritual-effects.md#
 
 ### split "&lt;monster&gt;" <span class="new-badge">New</span> { #split .command data-toc-label="split" data-added="3.13" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Splits the unit on death into one or more monsters at full Hit Points. The unit transforms into the first line's monster (retaining items, XP, afflictions, and army); each additional line spawns a separate unit at full Hit Points for the same owner without items. Leaves no corpse, and bypasses death explosions and Extra Life. Vanilla `split <value>` is unchanged.
@@ -675,7 +675,7 @@ Lines are additive across mods. `copystats` replaces them; `split 0` or `clearsp
 
 ### tripleentity &lt;part&gt; <span class="new-badge">New</span> { #tripleentity .command data-toc-label="tripleentity" data-added="3.13" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Designates the monster as part `1`, `2`, or `3` of a Triple Entity (like vanilla Hooded Spirits). The unit loses 1 level in every magic path (except [`tripleentityspellpath`](#tripleentityspellpath)) for each missing part not on its square. Displays **Triple Entity** on the unit stats screen.
@@ -720,7 +720,7 @@ Declare all three `newmonster` blocks consecutively with nothing between them (r
 
 ### tripleentityspellpath "&lt;path&gt;"|&lt;nbr&gt; <span class="new-badge">New</span> { #tripleentityspellpath .command data-toc-label="tripleentityspellpath" data-added="3.13" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Sets the one magic path that never drops when a [`tripleentity`](#tripleentity) monster's parts are separated. `clearspec` removes it.
@@ -741,7 +741,7 @@ Sets the one magic path that never drops when a [`tripleentity`](#tripleentity) 
 
 ### tripleentityterrain &lt;terrain nbr&gt; <span class="new-badge">New</span> { #tripleentityterrain .command data-toc-label="tripleentityterrain" data-added="3.13" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Sets where an independent [`tripleentity`](#tripleentity) monster's parts gather. Does not move player units. `clearspec` removes it.
@@ -764,7 +764,7 @@ Sets where an independent [`tripleentity`](#tripleentity) monster's parts gather
 
 ### tag "&lt;name&gt;" { #tag .command data-toc-label="tag" data-added="2.12" data-where="monster item" }
 
-**Declared in:** [Monster](where-commands-work.md#monster), [Magic item](where-commands-work.md#magic-item)
+**Declared in:** Monster, Magic item
 {: .declared-in }
 
 Applies a custom tag that other commands match. A monster or a magic item can hold multiple tags. Separate from vanilla numbered `montag`.
@@ -849,7 +849,7 @@ Tags the magic item itself, not the unit holding it, for [`randitemloc`](ritual-
 
 ### itemslots "&lt;item type&gt;" &lt;count&gt; { #itemslots .command data-toc-label="itemslots" data-added="3.4" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Sets how many equipment slots of an item type the monster has. The first `itemslots` line replaces the monster's vanilla slots completely, so declare a line for every slot type you want it to keep.
@@ -901,7 +901,7 @@ On a monster with no damaging melee weapon, the first weapon item does nothing (
 
 ### keepweapons { #keepweapons .command data-toc-label="keepweapons" data-added="3.4" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Makes every equipped weapon item after the first add a new attack instead of replacing one of the monster's damaging melee weapons. `clearweapons` leaves this (it goes with item slots rather than weapon attacks); use `clearspec` to remove it.
@@ -938,7 +938,7 @@ Makes every equipped weapon item after the first add a new attack instead of rep
 
 ### uniquegroup "&lt;name&gt;" { #uniquegroup .command data-toc-label="uniquegroup" data-added="3.6" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Like vanilla `unique`, but every monster with the same group name counts as one unique monster: there can only be one of the group in the entire world.
@@ -975,7 +975,7 @@ Monsters in a group do not need a separate `unique` line, though keeping `unique
 
 ### battlesize &lt;width&gt; &lt;height&gt; { #battlesize .command data-toc-label="battlesize" data-added="3.7" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 Like `size2x2`, but sets the monster's battlefield footprint to `width` x `height` squares. Overrides the token size from `size1x1`, `size2x2`, `huge`, or the sprite. Use `battlesize 0` to remove it.

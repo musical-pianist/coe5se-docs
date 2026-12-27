@@ -9,7 +9,7 @@ Split your mod across files, set its Lua storage limit, or lock random worlds to
 
 ### forcesociety "&lt;society&gt;" <span class="new-badge">New</span> { #forcesociety .command data-toc-label="forcesociety" data-added="3.13" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Locks new random worlds to this society. Map files are unaffected. Last mod to load wins.
@@ -41,7 +41,7 @@ Locks new random worlds to this society. Map files are unaffected. Last mod to l
 
 ### maxdata &lt;megabytes&gt; { #maxdata .command data-toc-label="maxdata" data-added="2.4" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Sets the storage limit for data files written by your mod's Lua script. Declare once in your `.c5se` or on a `#!@` line in your `.c5m`.
@@ -62,7 +62,7 @@ Sets the storage limit for data files written by your mod's Lua script. Declare 
 
 ### include "&lt;file&gt;" { #include .command data-toc-label="include" data-added="2.10" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 Lets you arrange your mod in as many `.c5m` or `.c5se` files and folders as you wish: by faction, by region, or by units, spells, events, and [languages](languages.md). Put `include` lines only in your mod's ROOT files: [its `.c5se`](../index.md#files), or `#!@` lines in its `.c5m`.

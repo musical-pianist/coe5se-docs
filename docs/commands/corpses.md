@@ -16,7 +16,7 @@ Every corpse has a [type](#corpse-kinds), either one of the eight vanilla types 
 
 ### newcorpsetype "&lt;name&gt;" &lt;type&gt;|bypassvanillacorpse { #newcorpsekind .command data-toc-label="newcorpsetype" data-added="3.1" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 **Legacy name:** `newcorpsekind`
@@ -79,7 +79,7 @@ A later group with the same name replaces the earlier one; use [`selectcorpsetyp
 
 ### addcorpsetype "&lt;type&gt;" <span class="new-badge">New</span> { #addcorpsetype .command data-toc-label="addcorpsetype" data-added="3.13" data-where="corpsetype" }
 
-**Declared in:** [Corpse type](where-commands-work.md#corpse-type) only
+**Declared in:** Corpse type only
 {: .declared-in }
 
 Appends a custom corpse type (or all members of another group) to the preceding [`newcorpsetype`](#newcorpsekind) or [`selectcorpsetype`](#selectcorpsetype) group. Repeatable; duplicates are ignored.
@@ -106,7 +106,7 @@ Appends a custom corpse type (or all members of another group) to the preceding 
 
 ### selectcorpsetype "&lt;name&gt;" [&lt;type&gt;|bypassvanillacorpse] <span class="new-badge">New</span> { #selectcorpsetype .command data-toc-label="selectcorpsetype" data-added="3.13" data-where="anywhere" }
 
-**Declared in:** [Anywhere](where-commands-work.md#anywhere)
+**Declared in:** Anywhere
 {: .declared-in }
 
 <!-- vale CoE5SE.Reports = NO -->
@@ -136,7 +136,7 @@ For groups, follow with [`addcorpsetype`](#addcorpsetype) to append or [`clearco
 
 ### clearcorpsetype <span class="new-badge">New</span> { #clearcorpsetype .command data-toc-label="clearcorpsetype" data-added="3.13" data-where="corpsetype" }
 
-**Declared in:** [Corpse type](where-commands-work.md#corpse-type) only
+**Declared in:** Corpse type only
 {: .declared-in }
 
 Empties the group opened with [`selectcorpsetype`](#selectcorpsetype) across all mods. Not valid for single corpse types.
@@ -161,7 +161,7 @@ Empties the group opened with [`selectcorpsetype`](#selectcorpsetype) across all
 
 ### corpsetype &lt;type&gt; { #corpsekind .command data-toc-label="corpsetype" data-added="2.10" data-where="monster" }
 
-**Declared in:** [Monster](where-commands-work.md#monster) only
+**Declared in:** Monster only
 {: .declared-in }
 
 **Legacy name:** `corpsekind`
@@ -216,7 +216,7 @@ Corpse commands inside a ritual run in file order, so earlier lines consume corp
 
 ### raisecorpses &lt;type&gt; [&lt;cap&gt;] { #raisecorpses .command data-toc-label="raisecorpses" data-added="2.10" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 **Legacy form:** `raisecorpses <type> "<monster>" [<cap>]`
@@ -271,7 +271,7 @@ Like `raisedead`, but turns matching corpses on the caster's square into the mon
 
 ### raiseinto "&lt;monster&gt;" <span class="new-badge">New</span> { #raiseinto .command data-toc-label="raiseinto" data-added="3.13" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 **Legacy forms:** `raisecorpses <type> "<monster>" [<cap>]`, `farraisecorpses <type> "<monster>" [<cap>]`
@@ -297,7 +297,7 @@ Specifies the monster raised by the preceding [`raisecorpses`](#raisecorpses) or
 
 ### raisedead &lt;type&gt; [&lt;cap&gt;] { #raisedead .command data-toc-label="raisedead and raiseanimals" data-added="2.10" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Restricts `raisedead` to corpses of this type, raising the normal undead for that type (see the [corpse types](#corpse-kinds) table). Works the same way for `raiseanimals` and animal corpses. Use [`raisecorpses`](#raisecorpses) for custom corpse types and groups.
@@ -343,7 +343,7 @@ Restricts `raisedead` to corpses of this type, raising the normal undead for tha
 
 ### farraisedead [&lt;type&gt; [&lt;cap&gt;]] { #farraisedead .command data-toc-label="farraisedead" data-added="3.5" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Like `raisedead`, but raises corpses at the ritual's target square instead of the caster's square (as `farsummon` does for `summoning`). Set the target with targeting commands like `chooseloc 1` (plus `aitarg` for AI players). Use `chooseloc 1` rather than `chooseloc 2` to target the exact chosen square, since `chooseloc 2` shifts toward nearby human corpses and misses squares holding only `bypassvanillacorpse` types. Without a targeting command, it targets the caster's square. Raised units belong to the caster's player (or the player named by a `setplayer` above this line) and follow no commander.
@@ -376,7 +376,7 @@ Like `raisedead`, but raises corpses at the ritual's target square instead of th
 
 ### farraiseanimals [&lt;type&gt; [&lt;cap&gt;]] { #farraiseanimals .command data-toc-label="farraiseanimals" data-added="3.5" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Like `raiseanimals`, but at the ritual's target square, following the same targeting and ownership rules as [`farraisedead`](#farraisedead).
@@ -397,7 +397,7 @@ Like `raiseanimals`, but at the ritual's target square, following the same targe
 
 ### farraisecorpses &lt;type&gt; [&lt;cap&gt;] { #farraisecorpses .command data-toc-label="farraisecorpses" data-added="3.5" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 **Legacy form:** `farraisecorpses <type> "<monster>" [<cap>]`
@@ -425,7 +425,7 @@ Like [`raisecorpses`](#raisecorpses), but at the ritual's target square, followi
 
 ### maxraise &lt;amount&gt; { #maxraise .command data-toc-label="maxraise" data-added="3.2" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Caps the total units a single cast can raise across all `raisedead`, `raiseanimals`, and `raisecorpses` commands in the ritual (including their far forms). Commands run in file order and stop raising once the cap is reached. Per-line caps still apply to individual lines. Also applies to AI players. A second `maxraise` line replaces the first.
@@ -446,7 +446,7 @@ Caps the total units a single cast can raise across all `raisedead`, `raiseanima
 
 ### needcorpses { #needcorpses .command data-toc-label="needcorpses" data-added="3.2" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Prevents casting unless the caster's square has at least one corpse usable by the ritual's `raisedead`, `raiseanimals`, or `raisecorpses` commands (respecting [`excludecorpses`](#excludecorpses)). When none are available, the ritual is greyed out with the standard `"Not possible to cast this ritual now"` message. Has no effect on rituals with no raise commands, on AI players (for now), or on rituals using `farraisedead`, `farraiseanimals`, or `farraisecorpses` (whose target square is picked on cast).
@@ -465,7 +465,7 @@ Prevents casting unless the caster's square has at least one corpse usable by th
 
 ### excludecorpses "&lt;type&gt;" { #excludecorpses .command data-toc-label="excludecorpses" data-added="3.2" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Prevents `raisedead`, `raiseanimals`, `raisecorpses`, and their far forms in this ritual from consuming corpses of this custom type or group, unless a `raisecorpses` or `farraisecorpses` line names it explicitly. Useful when a custom corpse type counts as `human` for vanilla purposes but should be reserved for a dedicated `raisecorpses` line. Does not affect AI players (for now).
@@ -488,7 +488,7 @@ Prevents `raisedead`, `raiseanimals`, `raisecorpses`, and their far forms in thi
 
 ### putcorpses &lt;amount&gt; &lt;type&gt; { #putcorpses .command data-toc-label="putcorpses" data-added="2.10" data-where="ritual event" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual), [Event](where-commands-work.md#event)
+**Declared in:** Ritual, Event
 {: .declared-in }
 
 Creates corpses of this type instead of human corpses.
@@ -568,7 +568,7 @@ Creates corpses of the given type on the event's target square, or on every matc
 
 ### +mincorpses &lt;amount&gt; &lt;type&gt; { #mincorpses .command data-toc-label="+mincorpses and removecorpses" data-added="2.10" data-where="event" }
 
-**Declared in:** [Event](where-commands-work.md#event) only
+**Declared in:** Event only
 {: .declared-in }
 
 Restricts `+mincorpses`, `-mincorpses`, and `removecorpses` in events so they count or remove only corpses of this type or group.

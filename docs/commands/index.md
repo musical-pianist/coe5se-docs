@@ -5,7 +5,7 @@
 Mod commands CoE5SE adds to `.c5m` and `.c5se` files, plus vanilla commands CoE5SE extends to accept names by string or extra options. See [The .c5m and the .c5se](../index.md#files) for file syntax and layouts.
 {: #where }
 
-Each command's entry opens with a **Declared in** line showing where it works (for example, Magic item means after `newitem` or `selectitem`). [Where Commands Work](where-commands-work.md) lists the commands by place.
+Each command's entry opens with a **Declared in** line showing where it works (for example, Magic item means after `newitem` or `selectitem`).
 
 <!-- vale CoE5SE.Reports = NO -->
 Invalid or refused mod lines do not halt loading (except a bad `include` or unknown `selectclass`, which still trigger vanilla's Mod Error): CoE5SE skips them, reports them once per new error in the **CoE5SE: Mod Error** box at the main menu, and lists all of them under **Lines left out** on the mod's Mod Settings page and in `coe5mod.log`. When a shared table fills across mods, **CoE5SE: Content left out** names the affected mods. For afflictions, factions, corpse types, commander nametypes, and blessing pools, a subsequent `new...` with the same name replaces the earlier one while `select...` edits it in place (`newvfx` and `newspritepack` replace only within one mod; `newspell` creates a second spell, and duplicate `newsetting` blocks in one mod are ignored).
@@ -42,5 +42,4 @@ Invalid or refused mod lines do not halt loading (except a bad `include` or unkn
 | | [Afflictions](afflictions.md) | Defining custom afflictions and wiring them into monsters, rituals, events, and Lua |
 | | [Exploding Dice](noexplode.md) | Capping damage and summoning dice so they do not explode on max rolls |
 | | [Monsters and Rituals by Name](monster-names.md) | Referencing monsters and rituals by string where vanilla expects a number |
-| Reference | [Where Commands Work](where-commands-work.md) | CoE5SE and extended vanilla commands, listed by where each is declared |
-| | [Limits](limits.md) | Every table slot, count, and text length cap in CoE5SE |
+| Reference | [Limits](limits.md) | Every table slot, count, and text length cap in CoE5SE |

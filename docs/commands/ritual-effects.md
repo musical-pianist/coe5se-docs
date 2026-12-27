@@ -14,7 +14,7 @@ These go after `newritual` or `selectritual`. To cap a summoning string's dice a
 
 ### randomequip { #randomequip .command data-toc-label="randomequip" data-added="2.7" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Gives the caster one item, picked at random from the ritual's `addstring "|<item>"` lines, like the game's Enter Soul Contract.
@@ -40,7 +40,7 @@ Gives the caster one item, picked at random from the ritual's `addstring "|<item
 
 ### randartifact [group] { #randartifact .command data-toc-label="randartifact" data-added="2.7" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Gives the caster a random magic item, like the game's Create Artifact.
@@ -77,7 +77,7 @@ Gives the caster a random magic item, like the game's Create Artifact.
 
 ### itemgrouponly <span class="new-badge">New</span> { #itemgrouponly .command data-toc-label="itemgrouponly" data-added="3.13" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Restricts all preceding [`randartifact`](#randartifact) lines in the ritual to grouped items, excluding ungrouped ones. With plain `randartifact` (no group named), any grouped item can roll. Any `randartifact` placed after `itemgrouponly` still allows ungrouped items.
@@ -118,7 +118,7 @@ Also works on a vanilla Create Artifact ritual via `selectritual` or `copyritual
 
 ### castermaxcast <value> { #castermaxcast .command data-toc-label="castermaxcast" data-added="3.4" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Ritual cannot be cast more than this number of times per commander. Unlike `forgetcurrit`, the commander keeps the ritual greyed out, and a mastery ritual that teaches it again doesn't reset his count.
@@ -139,7 +139,7 @@ Ritual cannot be cast more than this number of times per commander. Unlike `forg
 
 ### orterr &lt;terrain nbr&gt;... <span class="new-badge">New</span> { #orterr .command data-toc-label="orterr" data-added="3.14" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Adds alternative terrains to the last `terr` or [`andterr`](#andterr) above it. List numbers separated by spaces, on separate `orterr` lines, or both.
@@ -166,7 +166,7 @@ Adds alternative terrains to the last `terr` or [`andterr`](#andterr) above it. 
 
 ### andterr &lt;terrain nbr&gt; <span class="new-badge">New</span> { #andterr .command data-toc-label="andterr" data-added="3.14" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Adds another terrain requirement to the caster's square. The square must match `terr` and every `andterr` (plus any [`orterr`](#orterr) alternatives beneath each).
@@ -197,7 +197,7 @@ Adds another terrain requirement to the caster's square. The square must match `
 
 ### ornearby &lt;terrain nbr&gt;... <span class="new-badge">New</span> { #ornearby .command data-toc-label="ornearby" data-added="3.14" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Adds alternative terrains to the last `nearby` or `nonearby` requirement above it in the same ritual block, at the same range. For `nearby`, any listed terrain satisfies it; for `nonearby`, none may be in range.
@@ -236,83 +236,116 @@ Adds alternative terrains to the last `nearby` or `nonearby` requirement above i
     ornearby -23
     ```
 
-### randitemloc <item> <span class="new-badge">New</span> { #randitemloc .command data-toc-label="randitemloc" data-added="3.9" data-where="ritual" }
+### randitemloc [<player>] <item> <span class="new-badge">New</span> { #randitemloc .command data-toc-label="randitemloc" data-added="3.9" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
-Like `randterrloc`, but sets loc to a random square on active plane where this magic item is, lying on the ground or carried by a commander of an enemy player. Ritual fails when no such item is there.
+Like `randterrloc`, but sets loc to a random square on active plane holding this magic item. Without `player`, matches items on the ground or carried by an enemy player's commander (never independent factions). With `player`, matches any living unit of that player carrying the item, commander or non-commander. Only `-1` (or omitting `player`) also matches items on the ground. Ritual fails when nothing matches.
 
+- **player:** Optional. Player number (`0`-`23` players, `24`-`30` independent factions such as `24` for Independents), or a [faction by string](factions.md#names). Use `-1` for any player (caster included) or `-2` for the caster's player.
 - **item:** `tag "<name>"` for any item with that [`tag`](monster-traits.md#tag), a magic item command like [`indestructible`](magic-items.md#indestructible) or `extralife` for any item that has it, or `"<item name>"` for that one item.
 
 === ".c5m"
 
+    Any holder (including independent factions) or on the ground:
+
     ```c5m
-    #!@randitemloc tag "Rings of Power"
+    #!@randitemloc -1 tag "Rings of Power"
     scryloc 5
     ```
 
-    Or any item with a command:
+    Enemy players' commanders or on the ground:
 
     ```c5m
     #!@randitemloc indestructible
     scryloc 5
     ```
 
-    Or one item, by name:
+    One item carried by an Independents unit:
 
     ```c5m
-    #!@randitemloc "The One Ring"
+    #!@randitemloc 24 "The One Ring"
     scryloc 5
     ```
 
 === ".c5se"
 
+    Any holder (including independent factions) or on the ground:
+
     ```c5se
-    randitemloc tag "Rings of Power"
+    randitemloc -1 tag "Rings of Power"
     scryloc 5
     ```
 
-    Or any item with a command:
+    Enemy players' commanders or on the ground:
 
     ```c5se
     randitemloc indestructible
     scryloc 5
     ```
 
-    Or one item, by name:
+    One item carried by an Independents unit:
 
     ```c5se
-    randitemloc "The One Ring"
+    randitemloc 24 "The One Ring"
     scryloc 5
     ```
 
-### randnewitemloc <item> <span class="new-badge">New</span> { #randnewitemloc .command data-toc-label="randnewitemloc" data-added="3.9" data-where="ritual" }
+### randnewitemloc [<player>] <item> <span class="new-badge">New</span> { #randnewitemloc .command data-toc-label="randnewitemloc" data-added="3.9" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Like [`randitemloc`](#randitemloc), but tries to find a square the caster's player cannot see first.
 
+- **player:** Optional. As for [`randitemloc`](#randitemloc).
 - **item:** As for [`randitemloc`](#randitemloc).
 
 === ".c5m"
 
     ```c5m
-    #!@randnewitemloc tag "Rings of Power"
+    #!@randnewitemloc -1 tag "Rings of Power"
     scryloc 5
     ```
 
 === ".c5se"
 
     ```c5se
-    randnewitemloc tag "Rings of Power"
+    randnewitemloc -1 tag "Rings of Power"
     scryloc 5
     ```
 
-### ritualmenu "<name>" <span class="new-badge">New</span> { #ritualmenu .command data-toc-label="ritualmenu" data-added="3.8" data-where="ritual" }
+### randomloc 3 <player> <span class="new-badge">New</span> { #randomloc .command data-toc-label="randomloc" data-added="3.14" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
+{: .declared-in }
+
+Extends vanilla `randomloc 3` to target a random commander of `player` on the active plane, never the caster. Prefers a commander the caster's player cannot see, falling back to one in view. Only `randomloc 3` accepts a player. Without one, it follows vanilla and picks an enemy player's commander. Ritual fails when no matching commander exists.
+
+- **player:** As for [`randitemloc`](#randitemloc).
+
+=== ".c5m"
+
+    Find a neutral warlord (Independents):
+
+    ```c5m
+    randomloc 3 24
+    scryloc 5
+    ```
+
+=== ".c5se"
+
+    Find a neutral warlord (Independents):
+
+    ```c5se
+    randomloc 3 24
+    scryloc 5
+    ```
+
+### ritualmenu "<name>" { #ritualmenu .command data-toc-label="ritualmenu" data-added="3.8" data-where="ritual" }
+
+**Declared in:** Ritual only
 {: .declared-in }
 
 Puts the ritual in a menu, which the ritual screen shows as one line, `<name> ▸`. A click on the line opens the menu's rituals, each cast as if picked from the list.
@@ -339,7 +372,7 @@ When the commander knows only one of the menu's rituals, the ritual screen lists
 
 ### resurrect <span class="new-badge">New</span> { #resurrect .command data-toc-label="resurrect" data-added="3.14" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Lets a `summoning` or `farsummon` ritual revive a dead `unique` monster as the same unit (without `resurrect`, `summoning` fails and `farsummon` creates a new one). Does nothing without `summoning` or `farsummon`. `copyritual` carries it; `resurrect 0` removes it.
@@ -382,7 +415,7 @@ The unit must die as that monster or another member of its [`uniquegroup`](monst
 
 ### tripleentityrejoin <span class="new-badge">New</span> { #tripleentityrejoin .command data-toc-label="tripleentityrejoin" data-added="3.13" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Summons the caster's other two [`tripleentity`](monster-traits.md#tripleentity) parts onto the caster's square under the caster's control (followers remain behind). Only Triple Entity parts can learn or cast it.
@@ -411,7 +444,7 @@ Create square enchantments that summon troops, fortify villages or change a sett
 
 ### squareench, guildsquareench, incsquareench, remsquareench, enchherereq, noenchherereq, purgeguilds, enchhide <span class="new-badge">New</span> { #enchantment-setup .command data-toc-label="Enchantment setup" data-added="3.13" data-where="ritual" data-toc-rows="squareench guildsquareench incsquareench remsquareench enchherereq noenchherereq purgeguilds enchhide" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 In `squareench "Harvest Shrine"`, the name identifies the enchantment. It goes on the ritual's target square, by default the caster's square. Vanilla `squareench` uses a [number](#vanilla-enchantments) in place of the name.
@@ -443,7 +476,7 @@ All six commands that take a name also accept a [vanilla enchantment number](#va
 
 ### disenchantable <span class="new-badge">New</span> { #disenchantable .command data-toc-label="disenchantable" data-added="3.14" data-where="ritual" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Gives any enemy commander standing on this ritual's square enchantment a 3 action point commander order (always succeeds; AI uses it too) to remove `disenchantable` enemy enchantments there. Pair with [`guildsquareench`](#guildsquareench), as a plain `squareench` already ends on capture.
@@ -474,7 +507,7 @@ Add [`disenchantname`](monster-traits.md#disenchantname) `"<name>"` in the same 
 
 ### Monthly enchantment effects <span class="new-badge">New</span> { #enchantment-effects .command data-toc-label="Monthly enchantment effects" data-added="3.13" data-where="ritual" data-toc-rows="enchgold enchiron enchtrade enchenemygold enchenemyiron enchenemytrade enchlibrary enchsummon enchenemysummon enchitem enchgoldbonus enchironbonus enchtradebonus enchminebonus enchseabonus enchpirate enchadventurer enchbrigand enchmerc enchfort" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Put these commands on the ritual that creates the enchantment. If several lines set the same effect on that ritual, the last one applies, even across mods. Use `0` to remove the effect.
@@ -575,7 +608,7 @@ Bless the Harvest can only be cast where the player has a Harvest Shrine. Square
 
 ### enchaff, enchenemyaff <span class="new-badge">New</span> { #enchantment-afflictions .command data-toc-label="enchaff, enchenemyaff" data-added="3.14" data-where="ritual" data-toc-rows="enchaff enchenemyaff" }
 
-**Declared in:** [Ritual](where-commands-work.md#ritual) only
+**Declared in:** Ritual only
 {: .declared-in }
 
 Rolls once a month for each matching unit on the enchantment's square to inflict a custom [affliction](afflictions.md) (declared above or in an earlier mod) or a named vanilla affliction (such as `"Disease"`). Each unit's team decides, not who holds the square, and the caster stays the owner after capture. The caster counts as inflictor for [`newunits -2`](afflictions.md#affliction-newunits).

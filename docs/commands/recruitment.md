@@ -18,7 +18,7 @@ Give offers the conditions vanilla recruitment lists use and no vanilla command 
 
 ### templerec &lt;amount&gt; [&lt;cap&gt;] { #templerec .command data-toc-label="templerec" data-added="2.10" data-where="class terrain" }
 
-**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+**Declared in:** Class, Terrain
 {: .declared-in }
 
 The game's `templerec` adds a fixed amount for each temple the player owns, set by the offer's chance, up to 5 temples:
@@ -68,7 +68,7 @@ With CoE5SE you set the amount, and every temple counts.
 
 ### libraryrec &lt;amount&gt; [&lt;cap&gt;] { #libraryrec .command data-toc-label="libraryrec" data-added="2.10" data-where="class terrain" }
 
-**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+**Declared in:** Class, Terrain
 {: .declared-in }
 
 The game's `libraryrec` adds a fixed amount for each library level on the squares the player owns, up to 10 levels:
@@ -118,7 +118,7 @@ With CoE5SE you set the amount, and every level counts.
 
 ### atavirec &lt;amount&gt; [&lt;cap&gt;] { #atavirec .command data-toc-label="atavirec" data-added="2.10" data-where="class terrain" }
 
-**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+**Declared in:** Class, Terrain
 {: .declared-in }
 
 The game's `atavirec` adds a fixed amount for each Atavi Tribe Village the player owns, with no limit:
@@ -168,7 +168,7 @@ With CoE5SE you set the amount.
 
 ### terrainrec &lt;terrain&gt; &lt;amount&gt; [&lt;cap&gt;] <span class="new-badge">New</span> { #terrainrec .command data-toc-label="terrainrec" data-added="3.13" data-where="class terrain" }
 
-**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+**Declared in:** Class, Terrain
 {: .declared-in }
 
 Raises the preceding recruitment offer's chance per owned square of this terrain, like `libraryrec` does for libraries. Distinct terrains are additive; repeating a terrain replaces the earlier line.
@@ -213,7 +213,7 @@ Raises the preceding recruitment offer's chance per owned square of this terrain
 
 ### reclimiter "$&lt;monster&gt;" &lt;amount&gt; [&lt;cap&gt;] { #reclimiter .command data-toc-label="reclimiter" data-added="2.10" data-where="class terrain" }
 
-**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+**Declared in:** Class, Terrain
 {: .declared-in }
 
 The game's `reclimiter` with a `$` adds a fixed amount for each unit of that monster the player has, anywhere, with no limit:
@@ -277,7 +277,7 @@ Invalid arguments, or an inapplicable `towerrec` line, are ignored (shown in the
 
 ### humanrec <span class="new-badge">New</span> { #humanrec .command data-toc-label="humanrec" data-added="3.9" data-where="class terrain" }
 
-**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+**Declared in:** Class, Terrain
 {: .declared-in }
 
 Marks the previous entry in the recruitment list as human recruitment, like Castle's Heavy Infantry and Desert Palace's Desert Warrior. Multiplies the offer's gold price by the recruiting player's class's `humancost` divided by 100 (100 when unset). A class with `humancost 999` or higher, like the Kobold King or Dryad Queen, gets a 0% chance.
@@ -300,7 +300,7 @@ Marks the previous entry in the recruitment list as human recruitment, like Cast
 
 ### nogathererrec <span class="new-badge">New</span> { #nogathererrec .command data-toc-label="nogathererrec" data-added="3.9" data-where="class terrain" }
 
-**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+**Declared in:** Class, Terrain
 {: .declared-in }
 
 The previous entry in the recruitment list gains twice its chance, up to 10%, while no living commander of the player gathers a special resource. A commander with a gathering `power` or a `gather` command counts as a gatherer, a priest or a Necromancer included, as in the apprentices' offers.
@@ -321,7 +321,7 @@ The previous entry in the recruitment list gains twice its chance, up to 10%, wh
 
 ### priestrec &lt;level&gt; <span class="new-badge">New</span> { #priestrec .command data-toc-label="priestrec" data-added="3.9" data-where="class terrain" }
 
-**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+**Declared in:** Class, Terrain
 {: .declared-in }
 
 Requires the player's class or a living unit they own to have this priest level or higher (`power 25`), like the Voice of El's Temple Guard and Templar. Otherwise the previous entry in the recruitment list gets a 0% chance. A later `priestrec` on the same offer replaces an earlier one.
@@ -344,7 +344,7 @@ Requires the player's class or a living unit they own to have this priest level 
 
 ### towerrec <span class="new-badge">New</span> { #towerrec .command data-toc-label="towerrec" data-added="3.9" data-where="class" }
 
-**Declared in:** [Class](where-commands-work.md#class) only
+**Declared in:** Class only
 {: .declared-in }
 
 After `recterr -81` to `-84`, the previous entry in the recruitment list can also be recruited at towers once the player owns a location of that gem. Class lists only, like the Kobold King's kobolds: the offer uses `-88` to `-91` ("ruby locations and towers", in ["Monster Modding Numbers"](https://www.illwinter.com/coe5/coe5modding.pdf#page=24)).
@@ -373,7 +373,7 @@ Any offer using `recxunits` or `recxcom` (including inside variants) **requires 
 
 ### recxunits "&lt;monster&gt;" &lt;nbr&gt; <span class="new-badge">New</span> { #recxunits .command data-toc-label="recxunits" data-added="3.13" data-where="class terrain" }
 
-**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+**Declared in:** Class, Terrain
 {: .declared-in }
 
 Appends extra units to the preceding offer at no extra cost. Multiple lines are additive.
@@ -399,7 +399,7 @@ Appends extra units to the preceding offer at no extra cost. Multiple lines are 
 
 ### recxcom "&lt;monster&gt;" <span class="new-badge">New</span> { #recxcom .command data-toc-label="recxcom" data-added="3.13" data-where="class terrain" }
 
-**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+**Declared in:** Class, Terrain
 {: .declared-in }
 
 Appends one commander to the preceding offer at no extra cost. Subsequent `recxunits` lines join that commander's squad (in `addcomrec` offers, units join the offer's commander until another `recxcom`; before any commander, they spawn unattached).
@@ -426,7 +426,7 @@ Appends one commander to the preceding offer at no extra cost. Subsequent `recxu
 
 ### recname "&lt;name&gt;" <span class="new-badge">New</span> { #recname .command data-toc-label="recname" data-added="3.13" data-where="class terrain" }
 
-**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+**Declared in:** Class, Terrain
 {: .declared-in }
 
 Sets the offer's display name on the Recruit screen and monthly Recruitment Offer message. Required whenever [`recxunits`](#recxunits) or [`recxcom`](#recxcom) is present.
@@ -447,7 +447,7 @@ Sets the offer's display name on the Recruit screen and monthly Recruitment Offe
 
 ### recvariant "&lt;name&gt;" <span class="new-badge">New</span> { #recvariant .command data-toc-label="recvariant" data-added="3.13" data-where="class terrain" }
 
-**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+**Declared in:** Class, Terrain
 {: .declared-in }
 
 Opens a selectable variant of the preceding offer at the same price. Following `recxunits`, `recxcom`, and `recnobase` lines belong to this variant; lines before the first `recvariant` apply to all variants. Players cycle variants via arrows beside the price (AI selects at random).
@@ -478,7 +478,7 @@ Opens a selectable variant of the preceding offer at the same price. Following `
 
 ### recnobase <span class="new-badge">New</span> { #recnobase .command data-toc-label="recnobase" data-added="3.14" data-where="class terrain" }
 
-**Declared in:** [Class](where-commands-work.md#class), [Terrain](where-commands-work.md#terrain)
+**Declared in:** Class, Terrain
 {: .declared-in }
 
 Drops the base offer's units so only [`recxunits`](#recxunits) and [`recxcom`](#recxcom) are recruited for the same price (still requires [`recname`](#recname)). Under [`recvariant`](#recvariant), applies to that variant; above the first `recvariant`, applies to all variants (`recnobase 0` restores the base offer).

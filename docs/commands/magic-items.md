@@ -16,7 +16,7 @@ Declare these commands after `newitem` or `selectitem`.
 
 ### clearspec { #clearspec .command data-toc-label="clearspec" data-added="3.3" data-where="item monster terrain" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item), [Monster](where-commands-work.md#monster) (vanilla command), [Terrain](where-commands-work.md#terrain) (vanilla command)
+**Declared in:** Magic item, Monster (vanilla command), Terrain (vanilla command)
 {: .declared-in }
 
 Clears all special abilities from the active magic item: item flags, stat bonuses, `combatspell` and `combatsum`, afflictions, special benefits, `hates` and `hated`, CoE5SE immunities, `affres`, `tag`, `healarmy` (and `heal<trait>army`), `indestructible`, and any `newspell1` to `newspell3`, `spellweapon`, and `spellweaponitem` lines. It also removes every Use and passive ability on this page, so put `clearspec` before anything you add back. The item's name, sprite, slot type, rarity, and item groups are kept. Movement abilities and the `itemwep` weapon stay untouched; use [`clearmove`](#clearmove) and [`clearweapons`](#clearweapons) for those.
@@ -39,7 +39,7 @@ Clears all special abilities from the active magic item: item flags, stat bonuse
 
 ### clearmove { #clearmove .command data-toc-label="clearmove" data-added="3.3" data-where="item monster" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item), [Monster](where-commands-work.md#monster) (vanilla command)
+**Declared in:** Magic item, Monster (vanilla command)
 {: .declared-in }
 
 Clears all movement abilities from the active magic item, such as `flying` and `swamp`.
@@ -60,7 +60,7 @@ Clears all movement abilities from the active magic item, such as `flying` and `
 
 ### clearweapons { #clearweapons .command data-toc-label="clearweapons" data-added="3.3" data-where="item monster" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item), [Monster](where-commands-work.md#monster) (vanilla command)
+**Declared in:** Magic item, Monster (vanilla command)
 {: .declared-in }
 
 Removes the `itemwep` weapon from the active magic item, leaving the holder to fight with normal attacks. `combatspell` and `combatsum` stay; use [`clearspec`](#clearspec) for those.
@@ -83,7 +83,7 @@ Removes the `itemwep` weapon from the active magic item, leaving the holder to f
 
 ### makeaff &lt;aff&gt; { #makeaff .command data-toc-label="makeaff" data-added="3.3" data-where="item event" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item), [Event](where-commands-work.md#event) (vanilla command)
+**Declared in:** Magic item, Event (vanilla command)
 {: .declared-in }
 
 Applies one or more afflictions to the holder while the item is equipped, like the Crystal Heart's Chest Wound. Repeatable to combine afflictions. Always supply a number (omitting it sets every affliction bit). `makeaff 0` removes nothing. Use [`clearspec`](#clearspec) to clear afflictions. For a custom affliction by string, see [Afflictions](afflictions.md#by-string).
@@ -104,7 +104,7 @@ Applies one or more afflictions to the holder while the item is equipped, like t
 
 ### makeben &lt;ben&gt; { #makeben .command data-toc-label="makeben" data-added="3.3" data-where="item event" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item), [Event](where-commands-work.md#event) (vanilla command)
+**Declared in:** Magic item, Event (vanilla command)
 {: .declared-in }
 
 Applies one or more special benefits to the holder while the item is equipped, like the Sword of No Weight's Quickness. Repeatable to combine benefits. Always supply a number (omitting it sets every benefit bit). `makeben 0` removes nothing. Use [`clearspec`](#clearspec) to clear benefits.
@@ -125,7 +125,7 @@ Applies one or more special benefits to the holder while the item is equipped, l
 
 ### extralife { #extralife .command data-toc-label="extralife" data-added="3.3" data-where="item" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item) only
+**Declared in:** Magic item only
 {: .declared-in }
 
 Grants Extra Life, like the Soul Stone: when the holder dies, the item is destroyed and the holder revives at full Hit Points. Use `extralife 0` to remove it.
@@ -144,7 +144,7 @@ Grants Extra Life, like the Soul Stone: when the holder dies, the item is destro
 
 ### indestructible <span class="new-badge">New</span> { #indestructible .command data-toc-label="indestructible" data-added="3.9" data-where="item" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item) only
+**Declared in:** Magic item only
 {: .declared-in }
 
 Item is never destroyed. Where the game would destroy it, like a `nodrop` item whose holder dies, it lies on that square instead. The next commander to enter the square or win a battle there picks it up. Square terrain info (`i`) lists the items lying on it. An item used up, taken by `removeitem`, or an [`extralife`](#extralife) item that saves its holder, is still spent. Use `indestructible 0` when desired.
@@ -163,7 +163,7 @@ Item is never destroyed. Where the game would destroy it, like a `nodrop` item w
 
 ### eyeitem { #eyeitem .command data-toc-label="eyeitem" data-added="3.3" data-where="item" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item) only
+**Declared in:** Magic item only
 {: .declared-in }
 
 Marks the item as an eye, like the Spirit Eye. The AI and the Recruit screen never give it to a `noeyes` unit, though a player still can with "Give item to". Vanilla eyes also pair this with `makeaff 1048576` (Lost an Eye). Use `eyeitem 0` to remove it.
@@ -182,7 +182,7 @@ Marks the item as an eye, like the Spirit Eye. The AI and the Recruit screen nev
 
 ### heartitem [&lt;nbr&gt;] { #heartitem .command data-toc-label="heartitem" data-added="3.3" data-where="item" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item) only
+**Declared in:** Magic item only
 {: .declared-in }
 
 Marks the item as a heart, like the Crystal Heart. The AI and the Recruit screen never give it to an `inanimate` unit, though a player still can with "Give item to". Vanilla hearts also pair this with `makeaff 4194304` (Chest Wound).
@@ -217,7 +217,7 @@ Marks the item as a heart, like the Crystal Heart. The AI and the Recruit screen
 
 ### consumableitem { #consumableitem .command data-toc-label="consumableitem" data-added="3.3" data-where="item" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item) only
+**Declared in:** Magic item only
 {: .declared-in }
 
 Gives the holding commander a Use button and destroys the item once used, like spell scrolls and maps. Pair with one or more use effects below. Use `consumableitem 0` to remove it.
@@ -236,7 +236,7 @@ Gives the holding commander a Use button and destroys the item once used, like s
 
 ### useableitem { #useableitem .command data-toc-label="useableitem" data-added="3.3" data-where="item" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item) only
+**Declared in:** Magic item only
 {: .declared-in }
 
 Gives the holding commander a Use button and keeps the item after use, like the Tome of Afterlife. Pair with one or more use effects below. Use `useableitem 0` to remove it.
@@ -255,7 +255,7 @@ Gives the holding commander a Use button and keeps the item after use, like the 
 
 ### useonlyin &lt;terrain nbr&gt; { #useonlyin .command data-toc-label="useonlyin" data-added="3.3" data-where="item" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item) only
+**Declared in:** Magic item only
 {: .declared-in }
 
 Restricts the Use button so the item can only be used on this terrain, like the Magic Bean and Portable Pit.
@@ -280,7 +280,7 @@ Pair these commands with [`consumableitem`](#consumableitem) or [`useableitem`](
 
 ### cureoneaff &lt;chance&gt; { #cureoneaff .command data-toc-label="cureoneaff" data-added="3.3" data-where="item ritual event" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item), [Ritual](where-commands-work.md#ritual) (vanilla command), [Event](where-commands-work.md#event) (vanilla command)
+**Declared in:** Magic item, Ritual (vanilla command), Event (vanilla command)
 {: .declared-in }
 
 Cures afflictions on the user when activated, like the Elixir of Health. Every full 100 guarantees one cured affliction, and any remainder is the percent chance to cure one more.
@@ -301,7 +301,7 @@ Cures afflictions on the user when activated, like the Elixir of Health. Every f
 
 ### newspell1 &lt;nbr&gt; ["&lt;path&gt;"] { #newspell1 .command data-toc-label="newspell1, newspell2, newspell3" data-added="3.3" data-where="item ritual" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item), [Ritual](where-commands-work.md#ritual) (vanilla command)
+**Declared in:** Magic item, Ritual (vanilla command)
 {: .declared-in }
 
 Teaches the user random unknown level 1 combat spells from the path given, or from the path of the user's first spell weapon, like Spell Scroll Level 1. `newspell2` and `newspell3` do the same for level 2 and level 3 spells. A unit with no spell weapon learns nothing. The user casts a learned spell only with its path at the spell's level or higher.
@@ -351,7 +351,7 @@ Teaches the user random unknown level 1 combat spells from the path given, or fr
 
 ### usereveal &lt;terrain nbr&gt; { #usereveal .command data-toc-label="usereveal" data-added="3.3" data-where="item" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item) only
+**Declared in:** Magic item only
 {: .declared-in }
 
 Reveals part of this terrain across the map, like the Map of Inferno. Each of its squares has a 10% chance to come into view for the turn, with the 8 squares around it.
@@ -372,7 +372,7 @@ Reveals part of this terrain across the map, like the Map of Inferno. Each of it
 
 ### useteleport &lt;terrain nbr&gt; { #useteleport .command data-toc-label="useteleport" data-added="3.3" data-where="item" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item) only
+**Declared in:** Magic item only
 {: .declared-in }
 
 Teleports the user and the entire army to a random square of this terrain, like the Scroll of Hades Journey.
@@ -393,7 +393,7 @@ Teleports the user and the entire army to a random square of this terrain, like 
 
 ### useplanetravel &lt;terrain nbr&gt; { #useplanetravel .command data-toc-label="useplanetravel" data-added="3.3" data-where="item" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item) only
+**Declared in:** Magic item only
 {: .declared-in }
 
 Teleports the user and the entire army to a random square of this terrain from Elysium, or back to Elysium from any other plane, like the Tome of Afterlife. Costs 1 action point.
@@ -414,7 +414,7 @@ Teleports the user and the entire army to a random square of this terrain from E
 
 ### usebeanstalk { #usebeanstalk .command data-toc-label="usebeanstalk" data-added="3.3" data-where="item" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item) only
+**Declared in:** Magic item only
 {: .declared-in }
 
 Grows a giant beanstalk on the user's square, creating a portal to the matching square in the Sky, like the Magic Bean. Fails if the destination square has incompatible terrain. Use `usebeanstalk 0` to remove it.
@@ -433,7 +433,7 @@ Grows a giant beanstalk on the user's square, creating a portal to the matching 
 
 ### usepit { #usepit .command data-toc-label="usepit" data-added="3.3" data-where="item" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item) only
+**Declared in:** Magic item only
 {: .declared-in }
 
 Creates a deep pit on the user's square, creating a portal to the matching square on a plane below, like the Portable Pit. Fails if the destination square has incompatible terrain. Use `usepit 0` to remove it.
@@ -452,7 +452,7 @@ Creates a deep pit on the user's square, creating a portal to the matching squar
 
 ### usebreakseal { #usebreakseal .command data-toc-label="usebreakseal" data-added="3.3" data-where="item" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item) only
+**Declared in:** Magic item only
 {: .declared-in }
 
 Breaks one of the seven seals, like the Heavenly Seal. Has no further effect once all seven seals are broken. Use `usebreakseal 0` to remove it.
@@ -473,7 +473,7 @@ Breaks one of the seven seals, like the Heavenly Seal. Has no further effect onc
 
 ### itemgroup &lt;group&gt; <span class="new-badge">New</span> { #itemgroup .command data-toc-label="itemgroup" data-added="3.13" data-where="item" }
 
-**Declared in:** [Magic item](where-commands-work.md#magic-item) only
+**Declared in:** Magic item only
 {: .declared-in }
 
 Adds the active magic item to one or more [item groups](ritual-effects.md#item-groups) for [`randartifact`](ritual-effects.md#randartifact) rituals. Multiple lines are additive, allowing an item in several groups.

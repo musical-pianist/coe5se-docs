@@ -6,7 +6,7 @@ Give your spells the limits and effects vanilla spells have: a slow cast, no cas
 
 ### slowcast { #slowcast .command data-toc-label="slowcast" data-added="1.2" data-where="spell" }
 
-**Declared in:** [Spell](where-commands-work.md#spell) only
+**Declared in:** Spell only
 {: .declared-in }
 
 Makes the spell slow to cast: the caster prepares it with one attack and casts it with the next.
@@ -25,7 +25,7 @@ Makes the spell slow to cast: the caster prepares it with one attack and casts i
 
 ### notsea { #notsea .command data-toc-label="notsea" data-added="1.2" data-where="spell" }
 
-**Declared in:** [Spell](where-commands-work.md#spell) only
+**Declared in:** Spell only
 {: .declared-in }
 
 Stops units casting the spell at sea.
@@ -44,7 +44,7 @@ Stops units casting the spell at sea.
 
 ### notunderground { #notunderground .command data-toc-label="notunderground" data-added="1.2" data-where="spell" }
 
-**Declared in:** [Spell](where-commands-work.md#spell) only
+**Declared in:** Spell only
 {: .declared-in }
 
 Stops units casting the spell underground.
@@ -63,7 +63,7 @@ Stops units casting the spell underground.
 
 ### prioritylearn { #prioritylearn .command data-toc-label="prioritylearn" data-added="1.2" data-where="spell" }
 
-**Declared in:** [Spell](where-commands-work.md#spell) only
+**Declared in:** Spell only
 {: .declared-in }
 
 Makes a unit that starts with spells learn this one before the others of its path and level.
@@ -82,7 +82,7 @@ Makes a unit that starts with spells learn this one before the others of its pat
 
 ### burnforest { #burnforest .command data-toc-label="burnforest" data-added="1.2" data-where="spell monster item" }
 
-**Declared in:** [Spell](where-commands-work.md#spell), [Monster](where-commands-work.md#monster) (vanilla command), [Magic item](where-commands-work.md#magic-item) (vanilla command)
+**Declared in:** Spell, Monster (vanilla command), Magic item (vanilla command)
 {: .declared-in }
 
 Gives the caster Burn Forest while it knows the spell. Inside a spell only; elsewhere `burnforest` is the game's monster ability.
